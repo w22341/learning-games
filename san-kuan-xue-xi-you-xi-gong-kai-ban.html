@@ -1,0 +1,2290 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>四款学习游戏 · 五成基础 + 六七成进阶 · 元器件图鉴</title>
+<style>
+*{box-sizing:border-box}html{-webkit-tap-highlight-color:transparent}
+:root{--bg:#eaf6ff;--ink:#233044;--mut:#68758a;--card:#fff;--line:#dbe7f2;--py:#7ac74f;--plc:#ffb703;--el:#ff8a5b;--blue:#3a86ff;--red:#ef476f;--shadow:0 10px 28px rgba(35,64,110,.13)}
+@media(prefers-color-scheme:dark){:root{--bg:#101827;--ink:#eef4ff;--mut:#a7b4c8;--card:#1a2639;--line:#2b3c57;--shadow:0 10px 28px rgba(0,0,0,.35)}}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;border:0;min-height:44px}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 42px}
+.hero{text-align:center;padding:14px 6px 6px}
+.hero h1{font-size:clamp(28px,6vw,46px);margin:0;letter-spacing:.02em}
+.hero p{color:var(--mut);margin:8px 0 0;font-size:15px}
+.total{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin-top:14px;font-weight:700;box-shadow:var(--shadow)}
+.total b{color:#f59e0b;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);text-align:left;padding:0;color:var(--ink);transition:transform .15s}
+.card:active{transform:scale(.985)}
+.scene{height:190px;position:relative;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.card .body{padding:16px 18px 18px}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;color:#fff}
+.card h2{margin:9px 0 5px;font-size:22px}
+.card p{margin:0;color:var(--mut);font-size:14px;line-height:1.55}
+.bar{height:10px;background:var(--line);border-radius:99px;margin:14px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-weight:600}
+.play{margin-top:13px;width:100%;border-radius:14px;color:#fff;font-weight:800;font-size:16px;padding:12px;text-align:center}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:26px;line-height:1.7}
+.reset{background:none;color:var(--mut);text-decoration:underline;font-size:13px;min-height:36px}
+/* game */
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.back{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 16px;font-weight:700}
+.topbar h2{margin:0;font-size:20px;flex:1;white-space:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.dot{width:36px;height:36px;min-height:36px;border-radius:50%;background:var(--card);border:2px solid var(--line);color:var(--mut);font-weight:800;font-size:14px;padding:0}
+.dot.done{background:#ffd166;border-color:#ffd166;color:#7a5200}
+.dot.now{border-color:var(--blue);color:var(--blue);transform:scale(1.12)}
+.dot:disabled{opacity:.45;cursor:not-allowed}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.stageArt{height:215px;position:relative}
+.stageArt svg{width:100%;height:100%;display:block}
+.bubble{position:absolute;left:14px;top:12px;max-width:72%;background:#fff;color:#233044;border-radius:16px;padding:9px 13px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.15);line-height:1.45}
+.bubble:after{content:"";position:absolute;left:34px;bottom:-7px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.qbox{padding:18px}
+.lv{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.06em}
+.qbox h3{margin:6px 0 10px;font-size:19px;line-height:1.5}
+pre{background:#17233a;color:#c8f7c5;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.65;overflow-x:auto;margin:0 0 14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre .k{color:#ffd166}pre .s{color:#ff9ecb}pre .n{color:#7dd3fc}
+.opts{display:grid;gap:10px}
+.opt{background:var(--bg);border:2px solid var(--line);color:var(--ink);border-radius:15px;padding:13px 16px;text-align:left;font-size:16px;font-weight:600;line-height:1.45}
+.opt:active{transform:scale(.99)}
+.opt.right{background:#e3f7e0;border-color:#57b24a;color:#1d5c17}
+.opt.wrong{background:#ffe3e3;border-color:#ef476f;color:#8c1d3a;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feed{margin-top:14px;border-radius:15px;padding:13px 16px;line-height:1.65;font-size:15px;display:none}
+.feed.ok{display:block;background:#e9f9e5;color:#1d5c17}
+.feed.no{display:block;background:#fff0f0;color:#8c1d3a}
+@media(prefers-color-scheme:dark){.feed.ok{background:#17351d;color:#b9f0b2}.feed.no{background:#3d1a26;color:#ffc2d1}.opt.right{background:#17351d;color:#b9f0b2}.opt.wrong{background:#3d1a26;color:#ffc2d1}}
+.next{width:100%;margin-top:14px;background:var(--blue);color:#fff;border-radius:15px;padding:14px;font-size:17px;font-weight:800;display:none}
+.next.show{display:block}
+/* sim panels */
+.sim{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:16px;margin-bottom:14px;text-align:center}
+.sim .hint{font-weight:700;margin-bottom:12px;line-height:1.55}
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bigbtn{border-radius:50%;width:78px;height:78px;min-height:78px;color:#fff;font-weight:900;font-size:15px;box-shadow:0 6px 0 rgba(0,0,0,.22);line-height:1.25}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.green{background:#35b558}.redb{background:#e63946}.amber{background:#f59e0b}.blueb{background:#3a86ff}
+.lamp{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:0 10px;font-size:13px;font-weight:700;color:var(--mut)}
+.lamp i{width:34px;height:34px;border-radius:50%;background:#cbd5e1;border:3px solid #94a3b8;display:block;transition:.2s}
+.lamp.on i{background:#ffd60a;border-color:#d97706;box-shadow:0 0 0 5px rgba(255,214,10,.35),0 0 24px #ffd60a}
+.lamp.on{color:var(--ink)}
+.belt{height:16px;background:repeating-linear-gradient(90deg,#64748b 0 22px,#475569 22px 44px);border-radius:8px;margin:16px 4px 4px;position:relative}
+.belt.run{animation:belt .5s linear infinite}
+@keyframes belt{to{background-position:44px 0}}
+.count{font-size:34px;font-weight:900;margin:6px 0}
+.seq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.seq span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;color:var(--mut)}
+.seq span.hit{background:#e3f7e0;border-color:#57b24a;color:#1d5c17}
+.finish{text-align:center;padding:34px 20px}
+.finish .big{font-size:56px}
+.finish h3{font-size:24px;margin:10px 0}
+.finish p{color:var(--mut);line-height:1.7}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(640deg);opacity:.15}}
+.bounce{animation:bounce .7s ease}
+@keyframes bounce{30%{transform:translateY(-12px)}55%{transform:translateY(0)}75%{transform:translateY(-6px)}}
+.hidden{display:none!important}
+/* 元器件图鉴 */
+.jumpRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.jump{border-radius:999px;padding:11px 20px;font-weight:800;font-size:15px;background:var(--card);border:2px solid var(--line);color:var(--ink);box-shadow:var(--shadow)}
+.jump.main{background:#233044;color:#ffd166;border-color:#233044}
+@media(prefers-color-scheme:dark){.jump.main{background:#ffd166;color:#233044;border-color:#ffd166}}
+.atlas{margin-top:40px;scroll-margin-top:12px}
+.atlasHead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.atlasHead h2{font-size:clamp(24px,5vw,34px);margin:0}
+.atlasHead p{color:var(--mut);margin:6px 0 0;font-size:14px;line-height:1.6;flex:1;min-width:220px}
+.atlasCount{background:#233044;color:#ffd166;font-weight:900;border-radius:14px;padding:9px 14px;font-size:14px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.atlasCount{background:#ffd166;color:#233044}}
+.searchBox{display:flex;gap:10px;margin:16px 0 12px;flex-wrap:wrap}
+.searchBox input{flex:1;min-width:200px;font:inherit;font-size:16px;padding:13px 16px;border-radius:15px;border:2px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.searchBox input:focus{border-color:var(--blue)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{border-radius:999px;padding:8px 15px;min-height:40px;font-weight:700;font-size:14px;background:var(--card);border:2px solid var(--line);color:var(--mut)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.found{color:var(--mut);font-size:13px;font-weight:600;margin:10px 2px 12px}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.parts{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.parts{grid-template-columns:repeat(2,1fr);gap:10px}}
+.part{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;padding:0;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}
+.part:active{transform:scale(.98)}
+.partArt{height:128px;background:radial-gradient(circle,#c9d8ea 1.6px,transparent 1.7px) 0 0/18px 18px,linear-gradient(180deg,#f4f9ff,#e2eefb);display:flex;align-items:center;justify-content:center;padding:8px}
+@media(prefers-color-scheme:dark){.partArt{background:radial-gradient(circle,#33465f 1.6px,transparent 1.7px) 0 0/18px 18px,linear-gradient(180deg,#22314a,#1a2639)}}
+.partArt svg{width:100%;height:100%;max-width:190px}
+.partBody{padding:11px 13px 13px}
+.partBody h3{margin:0;font-size:16px;line-height:1.35}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:12px;background:#fff3d6;color:#8a5a00;border-radius:7px;padding:2px 8px;margin:6px 0}
+@media(prefers-color-scheme:dark){.code{background:#3d3418;color:#ffd166}}
+.partBody p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
+.emptyParts{grid-column:1/-1;text-align:center;color:var(--mut);padding:36px 10px;line-height:1.8}
+/* 详情弹层 */
+.sheetWrap{position:fixed;inset:0;z-index:20;display:none}
+.sheetWrap.show{display:block}
+.sheetBg{position:absolute;inset:0;background:rgba(15,25,45,.55)}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--card);color:var(--ink);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.sheetArt{height:240px;background:radial-gradient(circle,#c9d8ea 1.8px,transparent 1.9px) 0 0/20px 20px,linear-gradient(180deg,#f4f9ff,#dcebf9);display:flex;align-items:center;justify-content:center;padding:14px;position:relative}
+@media(prefers-color-scheme:dark){.sheetArt{background:radial-gradient(circle,#33465f 1.8px,transparent 1.9px) 0 0/20px 20px,linear-gradient(180deg,#22314a,#1a2639)}}
+.sheetArt svg{width:100%;height:100%;max-width:340px}
+.sheetClose{position:absolute;top:12px;right:12px;width:42px;height:42px;min-height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:18px;font-weight:900;box-shadow:var(--shadow)}
+.sheetBody{padding:18px 20px 24px}
+.sheetBody h3{margin:0;font-size:25px}
+.sheetMeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0 4px}
+.catTag{font-size:12px;font-weight:800;background:var(--blue);color:#fff;border-radius:999px;padding:3px 11px}
+.spec{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:13px 16px}
+.spec b{display:block;font-size:13px;color:var(--blue);margin-bottom:5px;letter-spacing:.04em}
+.spec p{margin:0;line-height:1.7;font-size:15px}
+.spec.warn b{color:#d97706}
+.prevNext{display:flex;gap:10px;margin-top:16px}
+.prevNext button{flex:1;border-radius:14px;padding:12px;font-weight:800;background:var(--bg);border:2px solid var(--line);color:var(--ink)}
+@media(max-width:620px){.partArt{height:108px}.sheetArt{height:205px}.sheet{top:auto;bottom:0;transform:translate(-50%,0);width:100vw;max-height:92dvh;border-radius:26px 26px 0 0}}
+/* 亮灯工厂大冒险 · PLC24关 */
+.p24map{display:grid;gap:14px}
+.p24chap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 17px;box-shadow:var(--shadow)}
+.p24chap h3{margin:0 0 3px;font-size:17px}
+.p24chap p{margin:0 0 12px;color:var(--mut);font-size:13px;line-height:1.55}
+.p24nodes{display:flex;gap:9px;flex-wrap:wrap}
+.p24node{width:62px;min-height:62px;border-radius:16px;background:var(--bg);border:2px solid var(--line);color:var(--ink);font-weight:900;font-size:17px;line-height:1.15;padding:6px 2px}
+.p24node small{display:block;font-size:11px;color:#f59e0b;letter-spacing:1px;min-height:14px}
+.p24node.done{background:#fff6db;border-color:#ffd166;color:#7a5200}
+.p24node.now{border-color:#e8a100;box-shadow:0 0 0 3px rgba(255,183,3,.35)}
+.p24node:disabled{opacity:.45;cursor:not-allowed}
+@media(prefers-color-scheme:dark){.p24node.done{background:#3d3418;color:#ffd166}}
+.p24head{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.p24head .grow{flex:1;min-width:200px}
+.p24head h3{margin:0 0 4px;font-size:19px}
+.p24head p{margin:0;color:var(--mut);font-size:14px;line-height:1.6}
+.p24go{background:#e8a100;color:#fff;border-radius:14px;padding:13px 22px;font-weight:900;font-size:16px}
+.teach{background:#fff6db;border:2px solid #ffd166;color:#6b4e00;border-radius:15px;padding:12px 15px;line-height:1.65;font-size:15px;margin-bottom:14px}
+@media(prefers-color-scheme:dark){.teach{background:#3d3418;color:#ffe9a8;border-color:#8a6d1a}}
+.teach b{color:#b97e00}
+pre.ladder{font-size:13.5px;line-height:1.55;white-space:pre}
+.swrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.sw{border-radius:14px;padding:12px 18px;font-weight:900;font-size:15px;background:var(--card);border:3px solid var(--line);color:var(--mut)}
+.sw.on{background:#e3f7e0;border-color:#57b24a;color:#1d5c17}
+@media(prefers-color-scheme:dark){.sw.on{background:#17351d;color:#b9f0b2}}
+.cert{background:linear-gradient(160deg,#fffdf4,#fff3d6);border:3px double #d9a400;border-radius:22px;padding:30px 24px;text-align:center;color:#4a3800;box-shadow:var(--shadow)}
+.cert .seal{font-size:52px}
+.cert h3{font-size:26px;margin:8px 0 4px;letter-spacing:.08em}
+.cert .who{font-size:22px;font-weight:900;margin:14px 0 6px;border-bottom:2px dashed #d9a400;display:inline-block;padding:0 18px 4px;min-width:160px}
+.cert p{line-height:1.8;margin:8px 0;font-size:15px}
+.cert .stars{font-size:19px;font-weight:900;color:#b97e00}
+.certName{width:100%;max-width:320px;font:inherit;font-size:16px;padding:12px 15px;border-radius:13px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:center;margin:14px auto 0;display:block}
+/* 五成扩展：真代码判题 / 流程排序 / 接线配对 / 滑杆实操 */
+.halfTag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#fff3d6;color:#8a5a00;margin-left:6px}
+@media(prefers-color-scheme:dark){.halfTag{background:#3d3418;color:#ffd166}}
+.roadmap{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:20px 22px}
+.roadmap h2{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px)}
+.roadmap>p{color:var(--mut);line-height:1.7;margin:0 0 14px;font-size:15px}
+.roadRow{display:grid;grid-template-columns:130px 1fr 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line);line-height:1.65;font-size:14.5px}
+.roadRow b{font-size:15px}
+.roadRow span{color:var(--mut)}
+.roadRow span strong{color:var(--ink)}
+@media(max-width:680px){.roadRow{grid-template-columns:1fr;gap:3px}}
+.codeEd{width:100%;min-height:150px;background:#17233a;color:#e8f6e8;border:2px solid #2b3c57;border-radius:14px;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.65;resize:vertical;outline:none}
+.codeEd:focus{border-color:var(--blue)}
+.console{background:#0d1526;color:#b9f0b2;border-radius:14px;padding:13px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;margin-top:12px;display:none}
+.console.show{display:block}
+.console.err{color:#ffc2d1}
+.runBtn{width:100%;margin-top:12px;background:#35b558;color:#fff;border-radius:15px;padding:14px;font-size:17px;font-weight:800}
+.taskNote{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px 14px;line-height:1.65;font-size:14.5px;margin-bottom:12px}
+.taskNote b{color:var(--blue)}
+.seqBtns{display:grid;gap:10px}
+.seqBtn{background:var(--bg);border:2px solid var(--line);color:var(--ink);border-radius:15px;padding:13px 16px;text-align:left;font-size:15.5px;font-weight:600;line-height:1.5}
+.seqBtn.hit{background:#e3f7e0;border-color:#57b24a;color:#1d5c17}
+.seqBtn.bad{animation:shake .35s;border-color:#ef476f}
+@media(prefers-color-scheme:dark){.seqBtn.hit{background:#17351d;color:#b9f0b2}}
+.wireGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wireCol{display:grid;gap:10px;align-content:start}
+.wireCol h4{margin:0 0 2px;font-size:13px;color:var(--mut)}
+.wireBtn{background:var(--bg);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 13px;text-align:left;font-size:14.5px;font-weight:700;line-height:1.45;min-height:52px}
+.wireBtn.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,134,255,.3)}
+.wireBtn.done{background:#e3f7e0;border-color:#57b24a;color:#1d5c17;opacity:.85}
+.wireBtn.bad{animation:shake .35s;border-color:#ef476f}
+@media(prefers-color-scheme:dark){.wireBtn.done{background:#17351d;color:#b9f0b2}}
+.sliderBox input[type=range]{width:100%;height:44px;accent-color:#f59e0b}
+.sliderVal{font-size:38px;font-weight:900;line-height:1.2}
+.sliderSub{color:var(--mut);font-weight:700;line-height:1.6}
+/* 六七成进阶区 / 拖梯形图 */
+.zone{margin-top:34px;scroll-margin-top:12px}
+.zoneHead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.zoneHead h2{font-size:clamp(24px,5vw,34px);margin:0}
+.zoneHead p{color:var(--mut);margin:6px 0 0;font-size:14.5px;line-height:1.65;flex:1;min-width:230px}
+.zoneTag{font-weight:900;border-radius:14px;padding:9px 14px;font-size:14px;white-space:nowrap;background:#233044;color:#ffd166}
+.zone.adv .zoneTag{background:#7c3aed;color:#fff}
+@media(prefers-color-scheme:dark){.zoneTag{background:#ffd166;color:#233044}.zone.adv .zoneTag{background:#7c3aed;color:#fff}}
+.zone .cards{margin-top:16px}
+.advTag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#ede9fe;color:#5b21b6;margin-left:6px}
+@media(prefers-color-scheme:dark){.advTag{background:#312e5e;color:#c4b5fd}}
+.rung{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;padding:8px 2px}
+.rail{font-size:12px;font-weight:900;color:var(--mut);writing-mode:vertical-rl;letter-spacing:2px}
+.wireLine{width:16px;height:3px;background:#94a3b8;border-radius:2px;flex:none}
+.slot{min-width:108px;min-height:58px;border:2.5px dashed #b6c4d8;border-radius:14px;background:var(--card);color:var(--mut);font-weight:800;font-size:14px;padding:8px 10px;line-height:1.4}
+.slot.filled{border-style:solid;border-color:#57b24a;color:#1d5c17;background:#e3f7e0}
+.slot.bad{animation:shake .35s;border-color:#ef476f}
+@media(prefers-color-scheme:dark){.slot.filled{background:#17351d;color:#b9f0b2}}
+.coil{border:3px solid #e8a100;color:#8a5a00;background:#fff6db;border-radius:999px;padding:13px 15px;font-weight:900;font-size:14px;text-align:center;line-height:1.35}
+@media(prefers-color-scheme:dark){.coil{background:#3d3418;color:#ffd166}}
+.tray{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.trayBtn{background:var(--card);border:2.5px solid var(--line);color:var(--ink);border-radius:13px;padding:11px 15px;font-weight:800;font-size:14.5px;cursor:grab;touch-action:manipulation}
+.trayBtn.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,134,255,.3)}
+.trayBtn.used{opacity:.32}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style></head><body>
+<div class="wrap">
+  <!-- 大厅 -->
+  <section id="lobby">
+    <div class="hero"><h1>四款学习游戏</h1><p>不用注册，点开就玩。大厅分两个区：<b>五成基础区</b>每款 16 关打地基，<b>六七成进阶区</b>单独分出来，PLC 扩到 45 关、Python 38 关、电工 32 关，拖梯形图、故障注入、真写代码项目、题库实操全上。剩下三四成靠真设备和真考试，下面写清楚了。元器件图鉴往下翻。</p>
+      <div class="total">🏁 已通关 <b id="totalStars">0</b> / 139 关</div>
+      <div class="jumpRow"><button class="jump" id="jumpGames">🎮 五成基础区</button><button class="jump" id="jumpAdv">🚀 六七成进阶区 ↓</button><button class="jump main" id="jumpAtlas">🔧 元器件图鉴 · 38 件元器件 ↓</button></div></div>
+
+    <section class="zone" id="zoneBasic">
+      <div class="zoneHead"><div><h2>🎮 五成基础区</h2>
+        <p>前三款各 16 关：前 8 关入门，后 8 关实战。学完约五成。加上《亮灯工厂大冒险》24 关。</p></div>
+        <div class="zoneTag">基础 · 约五成</div></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="zone adv" id="zoneAdv">
+      <div class="zoneHead"><div><h2>🚀 六七成进阶区</h2>
+        <p>单独分出来的进阶部分：PLC 第 17–45 关拖梯形图、接线、故障注入、综合项目；Python 第 17–38 关真写代码做项目；电工第 17–32 关题库加实操流程。建议先过基础区再来。</p></div>
+        <div class="zoneTag">进阶 · 约六七成</div></div>
+      <div class="cards" id="cardsAdv"></div>
+    </section>
+
+    <!-- 六七成路线说明 -->
+    <section class="roadmap" id="roadmap">
+      <h2>学完约六七成，剩下三四成在哪</h2>
+      <p>实话说在前面：基础区加进阶区，能把知识、流程和手感练到约六七成。剩下三四成是真设备、真项目、真考试，网页替不了。每款通关时也会再提醒一次。</p>
+      <div class="roadRow"><b>🐍 Python<br>38 关</b>
+        <span><strong>游戏里练到：</strong>基础 16 关打地基，进阶 22 关真写代码：while、筛选、词频、排序、递归、记账本和库存等小项目，Git 分支、SQL 进阶、JSON 数据。</span>
+        <span><strong>剩下三四成：</strong>在自己电脑装 Python，独立写完整项目，学文件读写、装第三方库、调真实接口和数据库，报错自己搜自己修。</span></div>
+      <div class="roadRow"><b>🦆 PLC<br>45 关</b>
+        <span><strong>游戏里练到：</strong>基础 16 关打地基，进阶 29 关拖梯形图搭回路、主回路和 IO 接线、故障注入排查、模拟量、变频故障、PROFINET、水箱和分拣线综合项目。</span>
+        <span><strong>剩下三四成：</strong>真装博途（TIA Portal）写梯形图仿真，再到真 PLC 上接线、接传感器和电机，现场调试。接线手感和安全习惯，游戏给不了。</span></div>
+      <div class="roadRow"><b>🐻 电工证<br>32 关</b>
+        <span><strong>游戏里练到：</strong>基础 16 关打地基，进阶 16 关题库加实操：三相电、星三角、正反转接线、缺相和漏保跳闸排查、双控灯、电气火灾、综合考核流程。</span>
+        <span><strong>剩下三四成：</strong>报名官方低压电工培训，实操台上真接线、真验电、真用仪表，参加理论和实操考试拿证。没拿证不要带电作业。</span></div>
+    </section>
+
+    <!-- 元器件图鉴 -->
+    <section class="atlas" id="atlas">
+      <div class="atlasHead"><div><h2>🔧 元器件图鉴</h2>
+        <p>按钮、接触器、传感器、PLC……所学的全在这。点开任意一件，看它长什么样、符号是什么、干什么用、线怎么接。</p></div>
+        <div class="atlasCount" id="atlasCount">共 38 件</div></div>
+      <div class="searchBox"><input id="partSearch" type="search" placeholder="搜名字或符号，比如：接触器 / KM / 漏保 / 传感器" aria-label="搜索元器件"></div>
+      <div class="chips" id="partChips"></div>
+      <div class="found" id="partFound"></div>
+      <div class="parts" id="parts"></div>
+    </section>
+    <p class="foot">五成基础区前三款各 16 关，《亮灯工厂大冒险》24 关 7 章；六七成进阶区 PLC 29 关、Python 22 关、电工 16 关，一共 139 关。答错没关系，看完讲解再选一次；拖梯形图拖错了点空位拿下来重放，写代码的关卡可以反复运行改到对为止。<br><button class="reset" id="resetBtn">清空全部进度，重新开始</button></p>
+  </section>
+  <!-- 游戏 -->
+  <section id="game" class="hidden">
+    <div class="topbar"><button class="back" id="backBtn">← 回大厅</button><h2 id="gTitle"></h2><span id="gStars" style="font-weight:800;color:#f59e0b"></span><button class="back" id="gameAtlasBtn">🔧 图鉴</button></div>
+    <div class="dots" id="dots"></div>
+    <div class="stage">
+      <div class="stageArt" id="stageArt"><div class="bubble" id="bubble"></div></div>
+      <div class="qbox" id="qbox"></div>
+    </div>
+  </section>
+  <!-- 亮灯工厂大冒险 · PLC 24关闯关王 -->
+  <section id="plc24" class="hidden">
+    <div class="topbar"><button class="back" id="p24Back">← 回大厅</button><h2>🏭 亮灯工厂</h2><span id="p24Stars" style="font-weight:800;color:#f59e0b;white-space:nowrap"></span><button class="back" id="p24Atlas">🔧 图鉴</button></div>
+    <div id="p24Map"></div>
+    <div id="p24Stage" class="hidden">
+      <div class="stage">
+        <div class="stageArt" id="p24Art"><div class="bubble" id="p24Bubble"></div></div>
+        <div class="qbox" id="p24Q"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="sheetWrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="元器件详情">
+  <div class="sheetBg" id="sheetBg"></div>
+  <div class="sheet"><div class="sheetArt" id="sheetArt"><button class="sheetClose" id="sheetClose" aria-label="关闭">✕</button></div>
+  <div class="sheetBody" id="sheetBody"></div></div>
+</div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+/* ---------- 角色插图（手绘 SVG） ---------- */
+function snakeSVG(mood){return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="黏土蛇和苹果">
+<rect width="400" height="215" fill="#dff3d8"/><circle cx="348" cy="36" r="24" fill="#ffd93d"/>
+<ellipse cx="70" cy="40" rx="42" ry="16" fill="#fff" opacity=".85"/><ellipse cx="300" cy="58" rx="34" ry="13" fill="#fff" opacity=".7"/>
+<rect y="168" width="400" height="47" fill="#a8dd8e"/>
+${[30,90,330,375].map(x=>`<path d="M${x} 172 q3-14 7 0 q4-12 8 0" stroke="#5da244" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")}
+<g class="critter">
+<circle cx="92" cy="160" r="21" fill="#ff8fab"/><circle cx="128" cy="148" r="23" fill="#ffb703"/>
+<circle cx="166" cy="158" r="24" fill="#4cc9f0"/><circle cx="205" cy="146" r="25" fill="#7ac74f"/>
+<circle cx="240" cy="128" r="27" fill="#57b24a"/>
+<circle cx="232" cy="120" r="4.5" fill="#233044"/><circle cx="252" cy="120" r="4.5" fill="#233044"/>
+<circle cx="233.5" cy="118.5" r="1.6" fill="#fff"/><circle cx="253.5" cy="118.5" r="1.6" fill="#fff"/>
+<circle cx="224" cy="133" r="6" fill="#ffb3c1"/><circle cx="260" cy="133" r="6" fill="#ffb3c1"/>
+<path d="M234 136 q8 7 16 0" stroke="#233044" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M266 132 q16 2 20 10 M286 142 l7-5 M286 142 l8 3" stroke="#ef476f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M222 104 q18-12 36 0" stroke="#3e8e35" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g>
+<g><circle cx="322" cy="152" r="20" fill="#ef476f"/><circle cx="314" cy="144" r="6" fill="#ff8fa3"/>
+<path d="M322 132 q2-10 10-13" stroke="#7a4a21" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M332 120 q14-8 20 2 q-12 8-20-2" fill="#57b24a"/></g>
+<circle cx="60" cy="120" r="5" fill="#ff8fab"/><circle cx="352" cy="108" r="5" fill="#ffd166"/><circle cx="130" cy="86" r="4" fill="#4cc9f0"/>
+</svg>`}
+function duckSVG(){return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="鸭鸭玩具工厂">
+<rect width="400" height="215" fill="#fff3d6"/>
+<rect x="18" y="26" width="364" height="10" rx="5" fill="#e8c98a"/>
+${[60,140,220,300].map(x=>`<line x1="${x}" y1="36" x2="${x}" y2="54" stroke="#b0894f" stroke-width="3"/><circle cx="${x}" cy="62" r="9" fill="#ffe45e" stroke="#f0b429" stroke-width="3"/>`).join("")}
+<rect x="286" y="86" width="86" height="70" rx="10" fill="#b8c7dd"/><rect x="298" y="98" width="62" height="34" rx="6" fill="#eaf2fb"/>
+<path d="M306 124 l14-14 12 10 16-16" stroke="#3a86ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="306" cy="144" r="6" fill="#e63946"/><circle cx="328" cy="144" r="6" fill="#35b558"/><circle cx="350" cy="144" r="6" fill="#ffb703"/>
+<rect y="168" width="400" height="47" fill="#d9e2ee"/>
+<rect x="24" y="156" width="352" height="16" rx="8" fill="#64748b"/>
+${[50,110,170,230,290,350].map(x=>`<circle cx="${x}" cy="164" r="5" fill="#cbd5e1"/>`).join("")}
+<g class="critter">
+<ellipse cx="168" cy="122" rx="52" ry="42" fill="#ffd93d"/>
+<path d="M120 118 q-22-4-26-22 q20-2 30 12z" fill="#f4c542"/>
+<circle cx="208" cy="88" r="30" fill="#ffd93d"/>
+<path d="M196 62 q4-14 16-16 M208 60 q10-10 20-8" stroke="#f4c542" stroke-width="6" fill="none" stroke-linecap="round"/>
+<ellipse cx="236" cy="96" rx="15" ry="9" fill="#ff8a3d"/>
+<circle cx="212" cy="82" r="4.5" fill="#233044"/><circle cx="213.5" cy="80.5" r="1.6" fill="#fff"/>
+<circle cx="196" cy="96" r="7" fill="#ffb3c1"/>
+<ellipse cx="158" cy="124" rx="24" ry="15" fill="#f4c542" transform="rotate(-18 158 124)"/>
+<path d="M150 160 v8 M186 160 v8" stroke="#ff8a3d" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g opacity=".95"><ellipse cx="66" cy="140" rx="26" ry="20" fill="#ffe873"/><circle cx="86" cy="124" r="15" fill="#ffe873"/>
+<ellipse cx="100" cy="128" rx="8" ry="5" fill="#ff8a3d"/><circle cx="88" cy="121" r="2.6" fill="#233044"/><circle cx="80" cy="129" r="4" fill="#ffb3c1"/></g>
+</svg>`}
+function bearSVG(){return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="小熊电工和街道小城">
+<rect width="400" height="215" fill="#2b3a67"/><circle cx="352" cy="34" r="17" fill="#f6ead2"/><circle cx="344" cy="30" r="14" fill="#2b3a67"/>
+${[[40,30],[90,52],[150,24],[210,44],[280,26],[320,66],[60,84]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#ffe9a8"/>`).join("")}
+<g><rect x="16" y="96" width="62" height="72" fill="#5b6fa6"/><path d="M10 98 L47 70 L84 98z" fill="#e07a5f"/>
+<rect x="30" y="112" width="14" height="16" fill="#ffe45e"/><rect x="52" y="112" width="14" height="16" fill="#39466e"/><rect x="40" y="140" width="16" height="28" fill="#39466e"/></g>
+<g><rect x="300" y="88" width="70" height="80" fill="#7a6ba8"/><path d="M294 90 L335 60 L376 90z" fill="#c95d63"/>
+<rect x="314" y="104" width="15" height="17" fill="#ffe45e"/><rect x="342" y="104" width="15" height="17" fill="#ffe45e"/><rect x="327" y="138" width="17" height="30" fill="#463a63"/></g>
+<rect y="168" width="400" height="47" fill="#46557e"/>
+<path d="M0 190 H400" stroke="#ffe9a8" stroke-width="4" stroke-dasharray="26 20"/>
+<g><line x1="118" y1="168" x2="118" y2="104" stroke="#222c4a" stroke-width="6"/><circle cx="118" cy="96" r="11" fill="#ffe45e"/><circle cx="118" cy="96" r="20" fill="#ffe45e" opacity=".25"/></g>
+<g class="critter">
+<circle cx="196" cy="92" r="13" fill="#a9744f"/><circle cx="196" cy="92" r="6" fill="#e8c39a"/>
+<circle cx="242" cy="92" r="13" fill="#a9744f"/><circle cx="242" cy="92" r="6" fill="#e8c39a"/>
+<circle cx="219" cy="112" r="31" fill="#b9835a"/>
+<path d="M188 104 a31 31 0 0 1 62 0z" fill="#ffb703"/><rect x="184" y="100" width="70" height="9" rx="4" fill="#f59e0b"/>
+<ellipse cx="219" cy="126" rx="15" ry="11" fill="#e8c39a"/><ellipse cx="219" cy="121" rx="6" ry="4.5" fill="#5b3a24"/>
+<path d="M219 125 v5 M219 130 q-6 6-12 2 M219 130 q6 6 12 2" stroke="#5b3a24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle cx="205" cy="112" r="3.6" fill="#2b1c10"/><circle cx="233" cy="112" r="3.6" fill="#2b1c10"/>
+<circle cx="196" cy="122" r="5.5" fill="#ffb3c1" opacity=".8"/><circle cx="242" cy="122" r="5.5" fill="#ffb3c1" opacity=".8"/>
+<path d="M196 140 q23-10 46 0 l6 34 h-58z" fill="#3a86ff"/><rect x="206" y="146" width="26" height="20" rx="4" fill="#2f6fd0"/>
+<path d="M196 146 q-20 8-24 26" stroke="#a9744f" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M242 146 q20 4 28-12" stroke="#a9744f" stroke-width="13" fill="none" stroke-linecap="round"/>
+</g>
+<g><rect x="150" y="166" width="44" height="26" rx="6" fill="#e63946"/><rect x="162" y="158" width="20" height="10" rx="5" fill="none" stroke="#b02334" stroke-width="4"/>
+<path d="M172 172 l-5 8 h7 l-4 7 11-10 h-7 l4-5z" fill="#ffe45e"/></g>
+</svg>`}
+
+/* ---------- 题目数据 ---------- */
+const GAMES={
+python:{name:"Python 黏土蛇",sub:"喂不听话的黏土蛇吃苹果，顺手学会输出、变量、循环",tag:"编程入门",color:"#57b24a",art:snakeSVG,
+ say:["我叫团团！写对代码，我就吃到苹果。","肚子饿啦，快运行代码喂我。","你写一句，我动一下，来试试。"],
+ levels:[
+ {t:"第一口苹果 · print",q:"print 是「把东西说出来」。运行这句，屏幕上会出现什么？",code:'<span class="k">print</span>(<span class="s">"你好，苹果！"</span>)',opts:["你好，苹果！","print","什么都不会出现"],a:0,why:"print 后面括号里的文字会被原样显示出来。引号只是告诉电脑「这是文字」，不会一起显示。"},
+ {t:"把苹果存起来 · 变量",q:"变量就像贴了标签的盒子。运行后会显示几？",code:'apples = <span class="n">3</span>\n<span class="k">print</span>(apples + <span class="n">2</span>)',opts:["3","5","apples + 2"],a:1,why:"apples 盒子里装着 3，所以 apples + 2 就是 3 + 2 = 5。"},
+ {t:"文字和数字不一样",q:"哪一句能让团团吃到 3 个苹果的提示？注意引号！",code:'',opts:['print("我吃了" + 3 + "个苹果")','print("我吃了3个苹果")','print(我吃了3个苹果)'],a:1,why:"文字要放在引号里；文字和数字不能直接用 + 拼。最简单：把整句话都写进引号。"},
+ {t:"连吃三口 · for 循环",sim:"loop",q:"for 循环就是「重复做」。点运行，看团团吃几口。",code:'<span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(<span class="n">3</span>):\n    <span class="k">print</span>(<span class="s">"吃一口苹果"</span>)',why:"range(3) 让里面的事重复 3 次，所以「吃一口苹果」会出现 3 遍，团团连吃三口。"},
+ {t:"饿了才吃 · if 判断",q:"hungry 是 True（是真的）。运行后会显示什么？",code:'hungry = <span class="k">True</span>\n<span class="k">if</span> hungry:\n    <span class="k">print</span>(<span class="s">"开吃！"</span>)\n<span class="k">else</span>:\n    <span class="k">print</span>(<span class="s">"先睡一觉"</span>)',opts:["开吃！","先睡一觉","两句都显示"],a:0,why:"if 后面的条件是真的，就执行 if 下面缩进的那句；else 是「不然的话」，这次轮不到它。"},
+ {t:"一篮子水果 · 列表",q:"列表从 0 开始数。fruits[0] 是哪一个？",code:'fruits = [<span class="s">"苹果"</span>, <span class="s">"香蕉"</span>, <span class="s">"葡萄"</span>]\n<span class="k">print</span>(fruits[<span class="n">0</span>])',opts:["香蕉","苹果","葡萄"],a:1,why:"电脑数数从 0 开始：0 号是苹果，1 号是香蕉，2 号是葡萄。这是最容易记错的一点。"},
+ {t:"数到饱 · 累加",q:"total 一开始是 0，每轮加 1，重复 4 轮。最后显示几？",code:'total = <span class="n">0</span>\n<span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(<span class="n">4</span>):\n    total = total + <span class="n">1</span>\n<span class="k">print</span>(total)',opts:["3","4","0"],a:1,why:"total 依次变成 1、2、3、4。循环 4 次，就加了 4 次 1。"},
+ {t:"毕业大餐 · 综合",q:"团团想吃 2 个苹果，每个 5 元。一共多少钱？",code:'price = <span class="n">5</span>\ncount = <span class="n">2</span>\n<span class="k">print</span>(price * count)',opts:["7 元","10 元","52 元"],a:1,why:"* 是乘号，5 × 2 = 10。你已经会用变量算账啦，团团吃饱了！"}
+ ]},
+plc:{name:"PLC 鸭鸭工厂",sub:"当鸭鸭玩具工厂的小师傅，学自锁、互锁、定时、计数",tag:"自动化入门",color:"#e8930c",art:duckSVG,
+ say:["我是厂长鸭！程序写对，传送带才转。","按钮别乱按，先想清楚再动手。","鸭鸭出洋相，就是程序在提醒你。"],
+ levels:[
+ {t:"认识按钮 · 常开常闭",q:"启动按钮平时是断开的，按下才接通。它叫什么触点？",code:'SB1 启动按钮：平时断开，按下接通',opts:["常开触点","常闭触点","短路触点"],a:0,why:"「常开」= 平常开着（断开），动作时闭合。启动按钮用常开，停止和急停一般用常闭，断线也能停机，更安全。"},
+ {t:"松手也不停 · 自锁",sim:"selflock",q:"电机要做到：按一下启动就一直转，按停止才停。来操作一遍。",why:"这就是自锁：电机自己的触点并联在启动按钮两边，松手后电流从那条路继续走，所以不会停。"},
+ {t:"不能同时转 · 互锁",sim:"interlock",q:"传送带能正转也能反转，但绝不能两个一起通电。试试互锁。",why:"互锁就是把对方的常闭触点串进自己的回路：正转时反转回路被断开，按了也没用，防止短路和打架。"},
+ {t:"等一等再走 · 定时器",sim:"timer",q:"鸭鸭上色后要等 3 秒晾干，传送带才能动。用定时器试一遍。",why:"TON 是通电延时定时器：信号来了先计时，时间到输出才接通。晾干、延时启动都靠它。"},
+ {t:"数鸭子 · 计数器",sim:"counter",q:"每过一只鸭鸭，传感器闪一下。数满 5 只就装箱，你来数。",why:"计数器每收到一个脉冲就加 1，到设定值就输出。数产品、数圈数、定量包装都用它。"},
+ {t:"进和出 · 输入输出",q:"按钮、传感器接到 PLC 的哪里？电机、指示灯又接哪里？",code:'按钮 / 传感器 → ？\n电机 / 指示灯 → ？',opts:["按钮接输入 I，电机接输出 Q","按钮接输出 Q，电机接输入 I","都接输入 I"],a:0,why:"I 是 Input（输入）：外界告诉 PLC 的信号。Q 是 Output（输出）：PLC 命令外界干活。记住「I 进 Q 出」。"},
+ {t:"保命按钮 · 急停",q:"急停按钮为什么要用常闭触点？",code:'急停：平时接通，按下断开',opts:["好看","电线断了也能自动停机","按起来省力"],a:1,why:"常闭回路一旦断线，PLC 就以为急停被按下，立刻停机。安全回路要做到「坏了也往安全方向坏」。"},
+ {t:"小师傅出师 · 综合",q:"新产线要求：按启动后传送带转，数满 10 只鸭鸭自动停。需要哪几个功能？",code:'要求：启动运行 → 数满 10 只 → 自动停止',opts:["只要自锁","自锁 + 计数器","只要定时器"],a:1,why:"自锁让它持续运行，计数器数满 10 只后断开自锁回路停机。两个功能配合，就是一条真产线的骨架。"}
+ ]},
+electric:{name:"电工证小熊小城",sub:"跟小熊电工修好停电的街道，学安全用电和电工常识",tag:"安全用电",color:"#e56b3d",art:bearSVG,
+ say:["我是小熊电工！修电之前，先保命。","街道黑了一片，咱们一处一处修好。","记住：不懂的电，不要碰。"],
+ levels:[
+ {t:"湿手危险",q:"小熊刚洗完手，手上全是水。这时能去按墙上的开关吗？",code:'',opts:["能，开关是塑料的","不能，先把手擦干","戴上湿手套就能"],a:1,why:"水能导电，湿手碰开关，电流更容易窜到身上。先擦干手，是最便宜的保命办法。"},
+ {t:"先断电，再动手",sim:"breaker",q:"路灯坏了要换灯泡。动手之前，第一步做什么？你来操作。",why:"顺序记死：先断电，再验电，确认没电了才动手。带电作业是电工的大忌。"},
+ {t:"绝缘工具",q:"修电时应该用哪种螺丝刀？",code:'',opts:["普通金属柄螺丝刀","绝缘柄螺丝刀","随便哪种都行"],a:1,why:"绝缘柄能挡住电流。电工工具要认准绝缘等级，破损的绝缘层等于没有。"},
+ {t:"漏电保护器",q:"家里插座回路里，漏电保护器（漏保）是干什么的？",code:'',opts:["省电","漏电时自动跳闸断电","让电压变高"],a:1,why:"只要有电流「漏」到不该去的地方（比如人体），漏保就瞬间跳闸。它是家里最重要的一道保命闸。"},
+ {t:"破皮的电线",q:"发现电线外皮破了、露出铜丝，正确做法是？",code:'',opts:["用透明胶带缠一下继续用","断电后换线或请电工处理","绕开走，当没看见"],a:1,why:"普通胶带不是绝缘修复，破皮电线随时可能漏电或短路起火。断电、更换、找专业电工。"},
+ {t:"插排别超载",q:"一个插排上同时插电暖气、电水壶、微波炉，会怎样？",code:'',opts:["没事，插得下就能用","电流太大，电线发热可能起火","电器会变得更省电"],a:1,why:"大功率电器叠在一起，电流超过电线承受能力就会发热。插排也有额定功率，别当无限插座。"},
+ {t:"接地线",q:"三孔插座里最上面那个孔，接的是什么线？",code:'三孔插座：左零右火，上边是？',opts:["火线","零线","地线"],a:2,why:"上边是地线（保护接地）。电器外壳漏电时，电流顺着地线跑走并触发跳闸，不往人身上走。口诀：左零右火上接地。"},
+ {t:"有人触电怎么办",q:"看到有人触电倒地，第一件事做什么？",code:'',opts:["立刻用手把人拉开","先切断电源，再救人","先拍照求助"],a:1,why:"直接用手拉，你也会触电。先拉闸断电，或用干燥木棍挑开电线，确认安全后再救人并拨打 120。"}
+ ]}
+};
+
+
+/* ---------- 五成扩展：每款再加 8 关实战（9-16 关） ---------- */
+GAMES.python.sub="16 关：前 8 关入门，后 8 关真写代码判题、小项目、Git 和数据库，往五成打";
+GAMES.python.halfIn="输出、变量、循环、判断、列表、字典、函数、自己写代码过判题、改报错、Git 提交流程、数据库查询概念。";
+GAMES.python.halfOut="在自己电脑装 Python，独立写完几个小项目（记账本、批量改文件名、抓数据），再学文件读写和真实数据库。游戏里的判题是简化版，真电脑上报错更多，学会看报错才是真本事。";
+GAMES.plc.sub="16 关：自锁互锁打底，再走 TIA 仿真、接线图、HMI、变频、Modbus、故障项目，往五成打";
+GAMES.plc.halfIn="常开常闭、自锁、互锁、定时、计数、TIA Portal 仿真流程、IO 接线图、HMI 变量关联、变频器调速、Modbus 通讯、模拟量换算、故障排查顺序。";
+GAMES.plc.halfOut="真装博途（TIA Portal）写梯形图并仿真，再到真 PLC 上接按钮、传感器、接触器和电机，现场调试排故障。接线手感和安全习惯，游戏给不了。";
+GAMES.electric.sub="16 关：安全用电打底，再练题库计算、验电挂牌、接线、万用表、急救和实操考核流程，往五成打";
+GAMES.electric.halfIn="安全用电、电流电压功率计算、断电验电挂牌流程、单控灯接线、万用表测电压、漏保动作电流、触电急救顺序、实操考核全流程。";
+GAMES.electric.halfOut="报名官方低压电工培训，在实操台上真接线、真验电、真用仪表，最后参加理论和实操考试拿证。没拿证之前，不要带电作业。";
+
+GAMES.python.levels.push(
+ {t:"自己写函数 · def",sim:"code",q:"轮到你真写代码了。补完函数：算总价 = 单价 × 个数，运行后应输出 15。",
+  starter:"def total_price(price, count):\n    # 在这里写 return，把 price * count 返回\n\nprint(total_price(5, 3))",
+  expect:"15",need:["return"],hint:"函数里用 return 把算好的结果交回去：return price * count",
+  why:"def 定义函数，return 把结果交回调用处。真项目里把重复的活包成函数，改一处全生效。"},
+ {t:"小项目 · 算平均分",sim:"code",q:"成绩单小项目：用 sum 和 len 算出平均分并输出。应输出 80.75。",
+  starter:"scores = [80, 95, 60, 88]\n# 写一行 print，输出平均分\n",
+  expect:"80.75",need:["sum","len"],hint:"平均分 = 总分 ÷ 个数：print(sum(scores) / len(scores))",
+  why:"sum 求总和，len 数个数。列表加这两个内置函数，统计类小项目就有了骨架。"},
+ {t:"字典 · 按名字找东西",sim:"code",q:"字典像通讯录：用键找值。输出团团的名字，再输出他的分数加 10。",
+  starter:'student = {"name": "团团", "score": 90}\n# 第一行输出 name，第二行输出 score + 10\n',
+  expect:"团团\n100",need:["student["],hint:'student["name"] 取名字，student["score"] + 10 算新分数，各 print 一次。',
+  why:"字典用键取值，后面学数据库、读接口数据，拿到手的都长这样。"},
+ {t:"拼一句话 · f-string",sim:"code",q:"用 f-string 把变量塞进句子：输出「团团吃了3个苹果」。",
+  starter:'name = "团团"\napples = 3\n# 写 print，用 f"..." 把 name 和 apples 塞进去\n',
+  expect:"团团吃了3个苹果",need:["f\"","{name}","{apples}"],hint:'print(f"{name}吃了{apples}个苹果")，大括号里放变量名。',
+  why:"f-string 是拼文字最顺手的方法，写提示、日志、报表都用它。"},
+ {t:"改报错 · 找茬",sim:"code",q:"这段代码跑不起来。修好它，让它输出 0、1、2 三行。",
+  starter:"for i in range(3)\nprint(i)",
+  expect:"0\n1\n2",need:["for","range"],hint:"for 那行末尾少了冒号，print 前面少了 4 个空格缩进。",
+  why:"冒号和缩进是 Python 的命门。真写项目时一半时间在看报错，先看行号，再看冒号缩进和括号。"},
+ {t:"小项目 · 成绩等级",sim:"code",q:"判断项目：score 是 86，90 以上「优秀」，60 以上「及格」，不然「不及格」。输出等级。",
+  starter:"score = 86\n# 用 if / elif / else 判断并 print 等级\n",
+  expect:"及格",need:["if","elif","else"],hint:"先判 score >= 90，再 elif score >= 60，最后 else。",
+  why:"if-elif-else 是所有业务判断的骨架：成绩、价格档位、报警等级都这么写。"},
+ {t:"Git · 存档你的代码",sim:"seq",q:"Git 是代码的存档系统。把第一次提交的四步按顺序点出来。",
+  steps:["git init：把文件夹变成仓库","git add .：把改动放进暂存区","git commit -m \"第一次提交\"：正式存档","git push：推到 GitHub 云端"],
+  why:"init 建仓、add 暂存、commit 存档、push 上云。以后接单写网页，Git 就是你的后悔药和作品集。"},
+ {t:"数据库 · 查数据",q:"数据库里有一张 students 表（name 名字，score 分数）。哪句能查出所有及格学生的名字？",
+  code:"students 表：name | score\n团团 | 90\n小鸭 | 55\n小熊 | 72",
+  opts:["SELECT name FROM students WHERE score >= 60","DELETE FROM students WHERE score >= 60","print(students)"],a:0,
+  why:"SELECT 查、WHERE 筛条件。增删改查对应 INSERT、DELETE、UPDATE、SELECT，数据库概念先认这四个词，真项目再装 SQLite 练。"}
+);
+
+GAMES.plc.levels.push(
+ {t:"TIA Portal · 仿真流程",sim:"seq",q:"在博途（TIA Portal）里做一个项目，顺序乱了就白忙。按正确流程点出来。",
+  steps:["新建项目，添加 S7-1200 CPU","组态：给按钮、电机分配 I/Q 地址","写梯形图程序（自锁、互锁）","编译，改掉报错","启动 PLCSIM 仿真，用变量表监控","核对接线图无误后，再下载到真 PLC"],
+  why:"先组态地址再写程序，先仿真再下载。真现场最怕没仿真就下载，一错全线停。"},
+ {t:"接线图 · IO 配对",sim:"wire",q:"把左边的器件接到对的 PLC 端子。点左边一个，再点右边一个。",
+  pairs:[["SB1 启动按钮（常开）","I0.0 输入"],["SB2 停止按钮（常闭）","I0.1 输入"],["急停按钮（常闭）","I0.2 输入 + 安全回路"],["KM 接触器线圈","Q0.0 输出"],["运行指示灯","Q0.1 输出"]],
+  why:"按钮传感器进 I，线圈和灯出 Q。接线前先画 IO 表，24V 电源正负别接反，公共端 COM 要接对。"},
+ {t:"HMI 触摸屏 · 变量关联",sim:"wire",q:"HMI 画面上的东西要绑到 PLC 变量才有用。把它们配对。",
+  pairs:[["HMI 启动按钮","M0.0 中间继电器"],["运行指示灯（画面）","Q0.0 电机输出"],["故障报警条","M1.0 故障位"],["温度显示框","MW10 温度数值"]],
+  why:"HMI 不直接控制电机：按钮写中间位 M，程序判断后再出 Q；显示框读数值变量。报警要绑故障位，操作员才看得见。"},
+ {t:"变频器 · 调速实操",sim:"slider",q:"变频器控制电机转速：频率越高转得越快。把频率调到 35 Hz 左右，再确认。",
+  min:0,max:50,val:10,step:1,unit:"Hz",target:35,tol:1,
+  fmt:"rpm",fmtK:30,fmtUnit:"转/分钟（4 极电机约数）",
+  why:"50Hz 时 4 极电机约 1500 转，频率和转速成正比。变频器还要设电机额定电流、加减速时间，过流报警多半和参数或机械卡阻有关。"},
+ {t:"Modbus · 设备通讯",q:"PLC 要读变频器的运行频率，走 Modbus RTU。哪组设置是对的？",
+  code:"PLC（主站）── RS485 ── 变频器（从站）",
+  opts:["两边波特率、站地址设一致，PLC 用功能码 03 读寄存器","随便插上网线就能读","从站主动把数据推给主站"],a:0,
+  why:"Modbus 是主站问、从站答：波特率和校验要一致，每个从站有自己的站地址，03 是读保持寄存器。RS485 的 A/B 线接反就通讯不上。"},
+ {t:"模拟量 · 4-20mA 换算",sim:"slider",q:"温度变送器输出 4-20mA，对应 0-100℃。把电流调到 12mA，看温度是多少，再确认。",
+  min:4,max:20,val:4,step:0.5,unit:"mA",target:12,tol:0.5,
+  fmt:"temp",fmtUnit:"℃",
+  why:"12mA 正好在一半，所以是 50℃。PLC 里用 NORM_X 和 SCALE_X 把模拟量换算成温度、压力。低于 4mA 多半是断线。"},
+ {t:"故障项目 · 变频器过流",sim:"fault",q:"症状：传送带一启动，变频器就报过流停机。先测量排查，再选故障。",
+  reads:["断电测电机绝缘：正常 ✔","手盘电机轴：转不动，滚筒卡死了 ✘","查变频参数：额定电流设置正确 ✔"],
+  readNames:["测电机绝缘","手盘电机轴","查变频参数"],
+  opts:["变频器坏了，直接换新的","机械卡阻：先断电清理卡住的滚筒，再试机","把过流保护关掉继续跑"],
+  a:1,
+  why:"过流先查机械再查电气：卡阻时电机堵转电流飙升。关保护硬跑会烧电机，排查顺序永远是先断电、先机械、后参数。"},
+ {t:"综合项目 · 分拣线交付",sim:"seq",q:"接一个分拣线小项目，从接活到交付的顺序点出来。",
+  steps:["看需求，列 IO 表（几个按钮、传感器、电机）","画接线图，选器件","写程序：自锁、互锁、计数分拣","做 HMI 画面：启停、计数、报警","PLCSIM 仿真，逐个功能验证","现场接线调试，记录参数和问题"],
+  why:"真项目就是这个顺序：需求和 IO 表决定一切，仿真过了再上现场。能独立走完这条线，就摸到 PLC 工程师的门了。"}
+);
+
+GAMES.electric.levels.push(
+ {t:"题库式 · 功率算电流",q:"电热水壶 220V、1100W，正常工作时电流多大？（I = P ÷ U）",
+  code:"P = 1100W，U = 220V，I = ？",
+  opts:["0.2A","5A","50A"],a:1,
+  why:"1100 ÷ 220 = 5A。欧姆定律 U=IR 和功率 P=UI 是理论考试的常客，算电流是为了选对线径和开关。"},
+ {t:"验电实操 · 挂牌上锁",sim:"seq",q:"检修配电箱，动手前的保命流程按顺序点出来。",
+  steps:["断开开关，挂「有人工作，禁止合闸」牌并上锁","验电器先在已知带电处试验，确认它好用","逐相验电，确认三相都无电","装设接地线","开始检修作业"],
+  why:"停电、验电、挂牌、接地，顺序不能乱。验电器先自检，是为了防止它本身坏了骗你。"},
+ {t:"接线实操 · 单控灯",sim:"wire",q:"一盏灯一个开关，线怎么接才对？把左右配对。",
+  pairs:[["火线 L","先接开关进线端"],["开关出线","接灯座中心触点"],["零线 N","接灯座螺口"],["地线 PE","接金属灯壳"]],
+  why:"火线进开关：关灯后灯座不带电，换灯泡才安全。火线直进灯座是实操考试的大忌。"},
+ {t:"万用表 · 测电压",sim:"seq",q:"用万用表测插座电压，操作顺序点出来。",
+  steps:["档位转到交流电压档（V~），量程选 750V","红表笔插 VΩ 孔，黑表笔插 COM 孔","表笔并联接触插座两孔","读数约 220V，测完档位转回 OFF"],
+  why:"测电压要并联、选对档。最危险的是档位在电流档或电阻档去测电压，会短路烧表甚至伤人。"},
+ {t:"触电急救 · 心肺复苏",sim:"seq",q:"有人触电倒地、没了呼吸。急救顺序点出来（顺序错了会害人）。",
+  steps:["先断电，确认环境安全再靠近","判断意识和呼吸，同时拨打 120","胸外按压：每分钟 100-120 次，用力压够深","AED 到了按语音提示贴电极片、除颤"],
+  why:"先断电保自己，再判断、呼救、按压。按压别停，AED 听提示操作。真考证时这套要在假人身上练。"},
+ {t:"题库式 · 绝缘电阻",q:"用兆欧表（摇表）测电机绝缘电阻之前，必须先做什么？",
+  code:"测绝缘：摇表输出 500V 直流",
+  opts:["直接接上就摇","断电，并对电机放电后再测","先通电让电机转起来"],a:1,
+  why:"带电测绝缘会烧表伤人，测前断电放电、测后也要放电。低压电机绝缘一般要求不低于 0.5MΩ。"},
+ {t:"题库式 · 漏保选型",q:"家里插座回路的漏电保护器，动作电流一般选多大？",
+  code:"漏保：漏电流达到动作值就跳闸",
+  opts:["30mA","300mA","3A"],a:0,
+  why:"家用漏保选 30mA：人体触电电流到几十毫安就危险，30mA 能在致命前跳闸。动作时间还要够快，一般不超过 0.1 秒。"},
+ {t:"综合考核 · 实操全流程",sim:"seq",q:"电工实操考试接一个电机控制回路，全流程顺序点出来。",
+  steps:["看图纸，核对器件和线号","断电、验电、挂牌","按图接线：主回路先，控制回路后","查线：对线号、紧螺丝、测绝缘","通电前检查，确认无人触碰带电部位","送电试运行，记录结果"],
+  why:"实操考的不只是接通，更是流程和安全习惯。接线再快，跳过验电和检查，考官直接判不合格。"}
+);
+
+
+/* ---------- 六七成进阶区：PLC 17-45 / Python 17-38 / 电工 17-32 ---------- */
+GAMES.plc.advSub="第 17–45 关：拖梯形图搭回路、接线配对、故障注入排查、模拟量、变频故障、综合项目。";
+GAMES.plc.advIn="拖梯形图搭自锁互锁定时计数回路、主回路与 IO 接线、传感器和电机故障注入排查、模拟量换算、变频器过流过压、PROFINET 组网、水箱液位与分拣线综合项目流程。";
+GAMES.plc.advOut="真装博途（TIA Portal）把这些回路亲手写出来仿真，再到真 PLC 上接线调试。现场的干扰、接触不良和机械问题，只有真设备能教你。";
+GAMES.python.advSub="第 17–38 关：真写代码判题，while、词频、排序、递归、记账本、库存等小项目。";
+GAMES.python.advIn="while 循环、列表筛选、字典词频、字符串处理、排序、递归、记账本/猜数字/成绩统计/库存管理小项目、Git 分支、SQL 进阶、JSON 嵌套数据。";
+GAMES.python.advOut="在自己电脑装 Python 独立写完整项目，学文件读写、第三方库、真实接口和数据库。判题器是简化版，真环境报错更多，学会自己查报错才是真本事。";
+GAMES.electric.advSub="第 17–32 关：三相电、星三角、正反转接线、缺相与漏保排查、综合实操考核。";
+GAMES.electric.advIn="三相线电压相电压、电机主回路接线、星三角启动、正反转实操、缺相和漏保跳闸排查、双控灯接线、电气火灾处置、熔断器与热继选型、综合考核全流程。";
+GAMES.electric.advOut="报名官方低压电工培训，实操台上真接线、真验电、真用仪表，参加理论和实操考试拿证。没拿证之前不要带电作业。";
+
+GAMES.plc.levels.push(
+ {t:"拖梯形图 · 自锁回路",sim:"ladder",q:"把元件拖到梯级空位上，搭出电机自锁回路的串联部分：停止能断、启动能通。",
+  slots:[{hint:"空位 1",accept:["SB2 停止 · 常闭 I0.1","SB1 启动 · 常开 I0.0"]},{hint:"空位 2",accept:["SB2 停止 · 常闭 I0.1","SB1 启动 · 常开 I0.0"]}],
+  tray:["SB1 启动 · 常开 I0.0","SB2 停止 · 常闭 I0.1","SB2 停止 · 常开","急停灯 · Q0.1"],coil:"( KM 线圈 Q0.0 )",
+  why:"串联回路里停止用常闭、启动用常开，再并联一条 KM 自锁触点支路，松手也不停。停止若用常开，按下去反而接通，永远停不下来。"},
+ {t:"拖梯形图 · 互锁回路",sim:"ladder",q:"搭正转回路：正转启动，还要被反转接触器互锁挡住，防正反转同时通电。",
+  slots:[{hint:"空位 1",accept:["SB1 正转启动 · 常开 I0.0","KM2 反转接触器 · 常闭"]},{hint:"空位 2",accept:["SB1 正转启动 · 常开 I0.0","KM2 反转接触器 · 常闭"]}],
+  tray:["SB1 正转启动 · 常开 I0.0","KM2 反转接触器 · 常闭","KM1 正转接触器 · 常闭","KM2 反转接触器 · 常开"],coil:"( KM1 正转线圈 )",
+  why:"互锁就是把对方接触器的常闭触点串进自己回路：反转一吸合，正转回路就被断开。常开互锁是反的，千万别放错。"},
+ {t:"拖梯形图 · 定时延时",sim:"ladder",q:"鸭鸭上色后延时 3 秒传送带才动。把传感器和定时器拖进梯级。",
+  slots:[{hint:"空位 1 · 信号",accept:["光电传感器 · 常开 I0.2"]},{hint:"空位 2 · 延时",accept:["TON 定时器 · 延时 3s"]}],
+  tray:["光电传感器 · 常开 I0.2","TON 定时器 · 延时 3s","CTU 计数器 · 预置 10","传感器 · 常闭"],coil:"( 传送带 Q0.1 )",
+  why:"传感器信号进 TON，计时满 3 秒输出才接通。计数器是数个数的，这里要的是等时间，别混。"},
+ {t:"拖梯形图 · 计数装箱",sim:"ladder",q:"数满 10 只鸭鸭自动装箱。把脉冲信号和计数器拖进梯级。",
+  slots:[{hint:"空位 1 · 脉冲",accept:["光电脉冲 · I0.3"]},{hint:"空位 2 · 计数",accept:["CTU 计数器 · 预置 10"]}],
+  tray:["光电脉冲 · I0.3","CTU 计数器 · 预置 10","TON 定时器 · 延时 10s","复位按钮 · 常开 I0.4"],coil:"( 装箱灯 Q0.2 )",
+  why:"每过一只鸭鸭给一个脉冲，CTU 数满预置值 10 就输出。装箱后还要用复位端清零，才能数下一箱。"},
+ {t:"接线进阶 · IO 配对",sim:"wire",q:"进阶器件接哪？把左边接到对的端子或接口。",
+  pairs:[["模拟量温度变送器 4-20mA","AI 模拟量输入"],["编码器 A/B 相脉冲","高速计数 HSC 输入"],["伺服驱动器脉冲指令","PTO 脉冲输出"],["HMI 触摸屏","以太网 PROFINET 口"],["24V 开关电源正极","L+ 供电端"]],
+  why:"模拟量进 AI，编码器进高速计数，伺服走脉冲输出，HMI 走以太网。接之前先查模块类型，普通数字量输入数不了高速脉冲。"},
+ {t:"接线进阶 · 电机主回路",sim:"wire",q:"三相电机主回路，器件按电流流向配对。",
+  pairs:[["断路器 QF","主回路最前端 · 短路保护"],["接触器 KM 主触点","接通和断开电机电源"],["热继电器 FR","串在接触器后面 · 过载保护"],["三相电机 M","主回路最末端 · U V W"]],
+  why:"主回路顺序：电源→断路器→接触器→热继→电机。热继的辅助常闭触点还要串进控制回路，过载时断开线圈停机。"},
+ {t:"故障注入 · 传感器常亮",sim:"fault",q:"症状：没鸭鸭经过，光电传感器指示灯也常亮，计数乱跳。先测量，再选故障。",
+  reads:["擦净传感器镜头：还是常亮 ✘","查接线：信号线和 24V 正极碰在一起了 ✘","换个传感器试：正常 ✔"],
+  readNames:["擦镜头","查接线","换传感器试"],
+  opts:["程序写错了","信号线短路到 24V，输入一直为 1","PLC 坏了"],
+  a:1,
+  why:"输入一直为 1，先查接线和传感器本身，别先怀疑程序。信号线碰到正极等于一直有信号，计数自然乱跳。"},
+ {t:"故障注入 · 电机不转",sim:"fault",q:"症状：按启动，PLC 输出灯 Q0.0 亮，但电机不转。先测量，再选故障。",
+  reads:["测 KM 线圈电压：0V，没电 ✘","查热继电器：已跳闸，复位钮弹出 ✘","测主回路电压：三相正常 ✔"],
+  readNames:["测线圈电压","查热继","测主回路"],
+  opts:["PLC 输出点坏了","热继过载跳闸，控制回路被断开；先查过载原因再复位","电机烧了直接换"],
+  a:1,
+  why:"Q 有输出但线圈没电，说明控制回路中间断了。热继跳闸是保护动作，要先找过载原因（卡阻、缺相、负载过大），不能只复位硬开。"},
+ {t:"故障注入 · 通讯中断",sim:"fault",q:"症状：PLC 读不到变频器频率，Modbus 通讯报警。先测量，再选故障。",
+  reads:["查 RS485 接线：A、B 两线接反了 ✘","查波特率：两边都是 9600 ✔","查站地址：变频器是 1 号站 ✔"],
+  readNames:["查 A/B 接线","查波特率","查站地址"],
+  opts:["A/B 线接反，调换后重试","变频器坏了","把波特率改到最大"],
+  a:0,
+  why:"RS485 的 A/B 接反是通讯不上的头号原因，其次是波特率、校验、站地址不一致。排查顺序：接线→参数→地址。"},
+ {t:"模拟量进阶 · 压力换算",sim:"slider",q:"压力变送器 4-20mA 对应 0-1.6MPa。把电流调到 12mA，看压力是多少，再确认。",
+  min:4,max:20,val:4,step:0.5,unit:"mA",target:12,tol:0.5,
+  fmt:"lin",fmtMin:4,fmtMax:20,fmtScale:1.6,fmtUnit:"MPa",
+  why:"12mA 在量程正中间，压力就是 0.8MPa。PLC 里先 NORM_X 归一化再 SCALE_X 换算，断线时电流掉到 4mA 以下要报警。"},
+ {t:"模拟量进阶 · 温度设定",sim:"slider",q:"烘箱温度设定：把设定值调到 180℃ 左右，再确认。太高会烤糊鸭鸭。",
+  min:0,max:300,val:60,step:5,unit:"℃",target:180,tol:5,
+  fmt:"lin",fmtMin:0,fmtMax:300,fmtScale:300,fmtUnit:"℃ 设定值",
+  why:"设定值、实际值、输出量是 PID 控制的三个主角。温度控制还要防超调：升温快了要提前收油门，这就是 PID 整定。"},
+ {t:"题库式 · 扫描周期",q:"PLC 程序是怎么执行的？",
+  code:"输入采样 → 程序执行 → 输出刷新 → 循环",
+  opts:["从上到下循环扫描，一个周期接一个周期","所有梯级同时执行","只在按按钮时执行一次"],a:0,
+  why:"PLC 是循环扫描的：先读输入，再从上往下执行程序，最后刷新输出。理解扫描周期，才能理解为什么双线圈、边沿触发会出怪问题。"},
+ {t:"题库式 · 边沿触发",q:"计数器为什么要用上升沿触发，而不是信号一直通就一直数？",
+  code:"传感器信号：0 → 1（保持）→ 0",
+  opts:["信号保持期间每个扫描周期都会数，数会乱跳","边沿触发更省电","不用边沿计数器不工作"],a:0,
+  why:"没有边沿检测，信号通着的每个扫描周期都加一，一只鸭鸭能数出几百。P_TRIG 只在 0 变 1 的那一下动作，一只鸭鸭数一次。"},
+ {t:"实操流程 · 上电调试",sim:"seq",q:"新柜子第一次上电调试，顺序点出来（顺序错了会烧东西）。",
+  steps:["断电查线：对图纸、紧螺丝、测绝缘","只送控制电源，查 24V 是否正常","下载程序，先仿真再在线监控","逐个点动输出，看器件动作对不对","带负载试运行，记录参数"],
+  why:"先控制后动力、先点动后连续。第一次上电最怕接线错误，一步步来，烧一个器件的钱够买好几顿饭。"},
+ {t:"实操流程 · 在线排障",sim:"seq",q:"产线停了，用博途在线监控排故障，顺序点出来。",
+  steps:["看 HMI 报警，记下报警内容","在线监控梯形图，看哪条回路没通","查对应输入点：传感器有没有信号","测输出回路电压，定位断点","修复后试运行，确认报警消失"],
+  why:"先看报警再动手，在线监控能直接看到电流卡在哪一级。盲目换件是最贵、最慢的排障方式。"},
+ {t:"接线进阶 · HMI 进阶",sim:"wire",q:"HMI 进阶功能绑什么？配对看看。",
+  pairs:[["报警条","故障位 M1.0 + 报警文本"],["趋势曲线","温度变量 MW10 历史记录"],["配方下载","参数组：速度、计数预置值"],["用户权限","操作员/管理员密码等级"]],
+  why:"报警要绑故障位，趋势要开记录，配方是一组参数打包下发，权限分级防误操作。HMI 做得好不好，看这四样。"},
+ {t:"题库式 · 变频加速过流",q:"变频器一启动就报过流，机械没卡，参数里先查什么？",
+  code:"症状：启动瞬间过流跳闸，空载也跳",
+  opts:["加速时间设得太短，电流冲太猛","频率设得太低","把过流保护关掉"],a:0,
+  why:"加速时间太短，电机还没转起来电流就冲到顶。适当延长加速时间、核对电机额定电流参数。保护永远不能关。"},
+ {t:"故障注入 · 变频过压",sim:"fault",q:"症状：传送带减速停机时，变频器报过压。先测量，再选故障。",
+  reads:["查减速时间：设了 0.5 秒，很短 ✘","查制动电阻：没装 ✘","查电网电压：正常 ✔"],
+  readNames:["查减速时间","查制动电阻","查电网电压"],
+  opts:["减速太快，电机发电回灌；延长减速时间或加制动电阻","电网电压太高","变频器坏了"],
+  a:0,
+  why:"快速减速时电机变成发电机，能量回灌母线导致过压。延长减速时间，或者装制动电阻把能量烧掉。"},
+ {t:"拖梯形图 · 双手启动",sim:"ladder",q:"冲压机安全回路：左右手按钮同时按下，机器才能动。拖元件搭出来。",
+  slots:[{hint:"空位 1",accept:["左手按钮 · 常开 I0.0","右手按钮 · 常开 I0.1"]},{hint:"空位 2",accept:["左手按钮 · 常开 I0.0","右手按钮 · 常开 I0.1"]}],
+  tray:["左手按钮 · 常开 I0.0","右手按钮 · 常开 I0.1","脚踏开关 · 常开","左手按钮 · 常闭"],coil:"( 冲压线圈 Q0.0 )",
+  why:"双手串联是冲压机的保命设计：两只手都被占住，就没法伸进模具。真实设备还要加同步时间检测，防一只手提前绑住作弊。"},
+ {t:"拖梯形图 · 顺序步进",sim:"ladder",q:"顺序控制：第 1 步完成传感器到位，才能启动第 2 步。拖元件搭出来。",
+  slots:[{hint:"空位 1 · 上一步",accept:["步1完成传感器 · 常开 I0.5"]},{hint:"空位 2 · 防重复",accept:["步2已运行 · 常闭 M2.1"]}],
+  tray:["步1完成传感器 · 常开 I0.5","步2已运行 · 常闭 M2.1","步1启动按钮 · 常开","急停灯 · Q0.1"],coil:"( 步2线圈 M2.0 )",
+  why:"顺序控制靠「上一步完成」信号推进，再用常闭防重复触发。步进梯形图、SFC 都是这个思想的放大版。"},
+ {t:"题库式 · 伺服脉冲",q:"PLC 用 PTO 脉冲控制步进/伺服电机，脉冲频率和个数分别决定什么？",
+  code:"PTO：发一串脉冲给驱动器",
+  opts:["频率决定转速，个数决定转多少角度","频率决定角度，个数决定转速","都决定转速"],a:0,
+  why:"脉冲发得越快电机转得越快，发得越多走得越远。定位控制就是算好频率（速度）和个数（距离），再加加减速斜坡。"},
+ {t:"接线进阶 · 传感器选型",sim:"wire",q:"NPN、PNP 传感器别接反。配对看看。",
+  pairs:[["PNP 传感器输出","接 PLC 输入 · 高电平有效"],["NPN 传感器输出","接 PLC 输入 · 低电平有效"],["接近开关棕线","接 24V 正极"],["接近开关蓝线","接 0V 负极"]],
+  why:"西门子 PLC 常用 PNP（源型）。买传感器先确认类型，接反了信号永远不对，还容易烧输入点。棕正蓝负黑信号，是三线传感器的通用色。"},
+ {t:"综合项目 · 水箱液位",sim:"seq",q:"水箱自动补水项目，从接活到交付顺序点出来。",
+  steps:["列 IO 表：液位传感器、进水阀、水泵、报警灯","画接线图，选器件和模块","写程序：低液位开泵、高液位停泵、超高报警","做 HMI：液位显示、手动/自动切换","仿真验证：模拟液位信号逐个测","现场调试，整定报警延时防抖动"],
+  why:"液位控制是经典小项目：启停靠上下限，报警要加延时防波浪抖动。手动/自动切换是所有项目都要有的。"},
+ {t:"故障注入 · 液位失控",sim:"fault",q:"症状：水箱水都溢出来了，水泵还在转。先测量，再选故障。",
+  reads:["查高液位浮球：被水垢卡住，不动作 ✘","查程序：高液位停泵逻辑正常 ✔","查水泵接触器：能正常断开 ✔"],
+  readNames:["查浮球","查程序","查接触器"],
+  opts:["浮球卡住，高液位信号没送到 PLC","程序写错了","接触器粘连"],
+  a:0,
+  why:"程序和执行器件都正常，问题在信号源头。传感器卡住、结垢、被遮挡是现场最常见的故障，排查先查信号再查程序。"},
+ {t:"题库式 · 安全回路",q:"急停为什么常做成双回路加安全继电器，而不是只接一个 PLC 输入？",
+  code:"急停 → 安全继电器 → 切断接触器电源",
+  opts:["PLC 死机或程序跑飞时，硬件回路也能停机","为了好看","PLC 输入点不够用"],a:0,
+  why:"安全不能只靠软件。安全继电器用硬件直接切断动力电源，PLC 只负责监测状态。双回路防一根线断了就失效。"},
+ {t:"实操调节 · 皮带速度",sim:"slider",q:"分拣皮带速度调到 30 米/分钟左右，再确认。太快鸭鸭会飞出去。",
+  min:0,max:60,val:10,step:1,unit:"米/分钟",target:30,tol:1,
+  fmt:"lin",fmtMin:0,fmtMax:60,fmtScale:60,fmtUnit:"米/分钟",
+  why:"皮带速度要和分拣气缸动作时间配合：太快来不及推，太慢产量低。现场调试就是在速度和准确率之间找平衡点。"},
+ {t:"接线进阶 · PROFINET",sim:"wire",q:"PROFINET 组网，设备要认对身份。配对看看。",
+  pairs:[["PLC 以太网口","交换机 · 星型组网"],["远程 IO 站","分配设备名 + IP 地址"],["HMI 触摸屏","与 PLC 同网段 IP"],["变频器通讯卡","PROFINET 接口 · 组态报文"]],
+  why:"PROFINET 设备靠设备名和 IP 识别，组态里名字写错就连不上。同网段、名字唯一、报文组态对，是组网三件套。"},
+ {t:"实操流程 · 故障总排查",sim:"seq",q:"设备出故障，老师傅的排查总顺序点出来。",
+  steps:["问操作员：什么时候坏的、有什么现象","看报警和指示灯，缩小范围","查信号：传感器、按钮有没有进 PLC","查程序：在线监控回路通到哪一级","测电压：输出到器件之间断在哪","修复后试运行，记录故障原因"],
+  why:"先问再看、先信号后程序、先测量后换件。这个顺序能解决现场八成故障，也是面试时最能显本事的回答。"},
+ {t:"综合项目 · 分拣线毕业",sim:"seq",q:"毕业项目：自动分拣线全流程，从需求到验收顺序点出来。",
+  steps:["需求确认：分几种、节拍多少、报警要求","IO 表和器件选型，画电气图纸","写程序：启保停、计数分拣、互锁、报警","HMI 画面：监控、参数、报警、权限","仿真联调，逐功能验证","现场接线、上电调试、试生产","验收培训，交图纸和程序备份"],
+  why:"走完这一条线，就是一个 PLC 小项目的完整生命周期。程序备份和图纸交付是职业习惯，丢了程序的设备等于废铁。"}
+);
+
+GAMES.python.levels.push(
+ {t:"while 循环 · 累加",sim:"code",q:"用 while 算 1 加到 10，输出 55。补完循环体。",
+  starter:"total = 0\ni = 1\nwhile i <= 10:\n    # 把 i 加到 total，再让 i 加 1\nprint(total)",
+  expect:"55",need:["while"],hint:"循环里写两行：total = total + i 和 i = i + 1，记得缩进。忘了 i 加 1 会死循环。",
+  why:"while 是「条件成立就一直做」。循环变量必须自己往前走，不然死循环。真项目里读文件、等输入都用 while。"},
+ {t:"列表筛选 · 及格名单",sim:"code",q:"把及格分数挑出来装进新列表，输出 [80, 95, 88]。",
+  starter:"scores = [80, 45, 95, 88, 30]\npassed = []\n# 循环 scores，>= 60 的 append 进 passed\nprint(passed)",
+  expect:"[80, 95, 88]",need:["for","append","if"],hint:"for s in scores: 里面 if s >= 60: passed.append(s)",
+  why:"筛选是数据处理的基本功：遍历、判断、收集。后面处理表格、日志，全是这个套路。"},
+ {t:"字典词频 · 数苹果",sim:"code",q:"统计「苹果」出现几次，输出 3。用字典计数。",
+  starter:'words = ["苹果", "香蕉", "苹果", "葡萄", "苹果"]\ncounts = {}\n# 循环 words，用字典计数\nprint(counts["苹果"])',
+  expect:"3",need:["for","counts["],hint:'for w in words: 如果 w in counts 就 counts[w] = counts[w] + 1，否则 counts[w] = 1',
+  why:"词频统计是字典的经典用法：键是词，值是次数。分析日志、统计销量都这么干。"},
+ {t:"字符串处理 · 拆和拼",sim:"code",q:"把逗号分隔的文字拆开，再用短横拼回去，输出「苹果-香蕉-葡萄」。",
+  starter:'s = "苹果,香蕉,葡萄"\n# 用 split 拆开，再用 join 拼好并 print\n',
+  expect:"苹果-香蕉-葡萄",need:["split","join"],hint:'parts = s.split(",")，然后 print("-".join(parts))',
+  why:"split 拆、join 拼，处理 CSV、日志、文件名天天用。注意 join 是写在分隔符后面的。"},
+ {t:"函数嵌套 · 套娃调用",sim:"code",q:"double 把数字翻倍。输出 double(double(3)) + 1 的结果。",
+  starter:"def double(x):\n    return x * 2\n# 写 print，算 double(double(3)) + 1\n",
+  expect:"13",need:["double(double("],hint:"print(double(double(3)) + 1)，内层先算：3→6→12，再加 1。",
+  why:"函数可以套函数，内层结果喂给外层。把大问题拆成小函数再组合，是写大程序的方法。"},
+ {t:"排序 · 谁最高分",sim:"code",q:"用 sorted 排序，输出最高分 95。",
+  starter:"scores = [80, 95, 60, 88]\n# 排序后取最后一个并 print\n",
+  expect:"95",need:["sorted"],hint:"print(sorted(scores)[-1])，-1 是最后一个，也就是最大的。",
+  why:"sorted 返回排好序的新列表，原列表不变。下标 -1 取最后一个，是 Python 的小窍门。"},
+ {t:"小项目 · 成绩三件套",sim:"code",q:"输出最高分、最低分、平均分，三行：95、60、80.75。",
+  starter:"scores = [80, 95, 60, 88]\n# 三行 print：max、min、平均分\n",
+  expect:"95\n60\n80.75",need:["max","min","sum"],hint:"print(max(scores))、print(min(scores))、print(sum(scores) / len(scores))",
+  why:"max、min、sum、len 四个内置函数凑齐，统计小项目就成型了。真项目先想清楚要算什么，再找工具。"},
+ {t:"列表收集 · 偶数",sim:"code",q:"收集 1 到 10 里的偶数，输出 [2, 4, 6, 8, 10]。",
+  starter:"evens = []\n# 循环 range(1, 11)，偶数 append 进 evens\nprint(evens)",
+  expect:"[2, 4, 6, 8, 10]",need:["for","append","%"],hint:"for i in range(1, 11): 如果 i % 2 == 0 就 append。% 是取余数。",
+  why:"% 取余数判断奇偶、判断整除都用它。range(1, 11) 是 1 到 10，不包含 11。"},
+ {t:"异常处理 · try",q:"用户输入可能不是数字，程序一转 int() 就崩。哪种写法能兜住？",
+  code:'text = "abc"\n# 想把 text 转成数字，失败就提示',
+  opts:["try: n = int(text) except: print(\"不是数字\")","n = int(text) 直接转，崩了再说","把 text 删掉"],a:0,
+  why:"try/except 是安全网：危险操作放 try，失败走 except。真项目里读文件、联网、转数据都要兜底，不然一个坏数据全崩。"},
+ {t:"文件读写 · 存档",sim:"seq",q:"把成绩存进文件再读出来，顺序点出来。",
+  steps:["open(\"score.txt\", \"w\") 打开文件准备写","write 写入内容","close 关闭文件，数据才落盘","open(\"score.txt\", \"r\") 重新打开读","read 读出内容并使用"],
+  why:"写文件三步：打开、写入、关闭。忘了 close 数据可能丢。真项目推荐 with open，自动关文件。"},
+ {t:"模块 · 借工具",q:"想用现成的数学工具算平方根，哪句是对的？",
+  code:"目标：算 16 的平方根",
+  opts:["import math，然后 math.sqrt(16)","sqrt(16) 直接用","print(math)"],a:0,
+  why:"import 是把工具箱搬进来，math、random、json、os 都是常用模块。第三方库用 pip 安装，这是 Python 生态的根基。"},
+ {t:"类与对象 · 读代码",q:"这段代码输出什么？",
+  code:'class Duck:\n    def __init__(self, name):\n        self.name = name\n    def quack(self):\n        print(self.name + "：嘎！")\nd = Duck("厂长鸭")\nd.quack()',
+  opts:["厂长鸭：嘎！","Duck：嘎！","报错"],a:0,
+  why:"class 是模具，Duck(\"厂长鸭\") 造出一个对象，self.name 存它自己的名字。面向对象就是把数据和动作打包在一起。"},
+ {t:"递归 · 阶乘",sim:"code",q:"补完递归函数：factorial(5) 输出 120。自己调用自己。",
+  starter:"def factorial(n):\n    if n == 1:\n        return 1\n    # 返回 n 乘以 factorial(n - 1)\nprint(factorial(5))",
+  expect:"120",need:["factorial(n"],hint:"return n * factorial(n - 1)。n==1 是刹车，没有刹车会无限递归。",
+  why:"递归 = 大问题拆成同类小问题，必须有终止条件。遍历文件夹、树形菜单都用递归思想。"},
+ {t:"小项目 · 记账本",sim:"code",q:"记账本：算出总支出，输出 65。",
+  starter:'items = [{"name": "面条", "cost": 15}, {"name": "奶茶", "cost": 20}, {"name": "车费", "cost": 30}]\ntotal = 0\n# 循环 items，把每个 cost 加到 total\nprint(total)',
+  expect:"65",need:["for","total"],hint:'for it in items: total = total + it["cost"]，注意缩进。',
+  why:"列表套字典就是最朴素的数据库。记账、库存、订单，数据结构都是这一套。"},
+ {t:"小项目 · 猜数字逻辑",sim:"code",q:"秘密数字是 7，从 5 开始往上猜，猜中输出 7 和「猜对了」。",
+  starter:"secret = 7\nguess = 5\n# 用 while 猜：没猜中就 guess 加 1\nprint(guess)\nprint(\"猜对了\")",
+  expect:"7\n猜对了",need:["while"],hint:"while guess != secret: 里面 guess = guess + 1。!= 是不等于。",
+  why:"猜数字是 while 加判断的经典练习。真游戏再加 input 让用户输入、random 随机出题，就是完整小游戏了。"},
+ {t:"改报错 · 找茬进阶",sim:"code",q:"这段代码有两处错，修好它输出「团团 90」。",
+  starter:'name = "团团"\nscore = 90\nif score >= 60\nprint(name, score)',
+  expect:"团团 90",need:["if"],hint:"if 那行少冒号，print 前面少 4 个空格缩进。",
+  why:"冒号和缩进还是头号杀手。看报错先看行号，Python 的报错信息其实写得很明白，别怕它。"},
+ {t:"Git 进阶 · 分支",sim:"seq",q:"开新分支做功能，做完合并回主线，顺序点出来。",
+  steps:["git checkout -b feature：开新分支","在分支上写代码、commit 存档","git checkout main：切回主线","git merge feature：合并分支","git push：推到 GitHub"],
+  why:"分支让你大胆试新功能，试坏了主线不受影响。接单协作、自己写大项目，都靠分支管理。"},
+ {t:"数据库进阶 · 分组统计",q:"orders 表有 user（用户）和 amount（金额）。哪句能算每个用户的总消费？",
+  code:"orders 表：user | amount",
+  opts:["SELECT user, SUM(amount) FROM orders GROUP BY user","SELECT * FROM orders","DELETE FROM orders GROUP BY user"],a:0,
+  why:"GROUP BY 分组，SUM 求和，合起来就是报表统计。做数据分析、后台报表，这句是基本功。"},
+ {t:"JSON 数据 · 嵌套取值",sim:"code",q:"接口返回的数据长这样。输出名字和第二门成绩，两行。",
+  starter:'data = {"name": "团团", "scores": [90, 85, 92]}\n# 第一行输出 name，第二行输出 scores 里的第二个\n',
+  expect:"团团\n85",need:["data["],hint:'print(data["name"]) 和 print(data["scores"][1])，一层层往里取。',
+  why:"JSON 就是字典套列表。调接口、读配置文件，拿到的都是这种嵌套结构，取值就是一层层剥。"},
+ {t:"小项目 · 通讯录",sim:"code",q:"通讯录里查「小鸭」，没存就输出「没存这个人」。",
+  starter:'contacts = {"团团": "13800000001", "小熊": "13800000002"}\n# 用 get 查小鸭，查不到给默认值并 print\n',
+  expect:"没存这个人",need:["get"],hint:'print(contacts.get("小鸭", "没存这个人"))，get 查不到不报错。',
+  why:"dict.get 带默认值，查不到不崩。处理外部数据时，能不崩就不崩，这是老手的习惯。"},
+ {t:"字符串进阶 · 清洗数据",sim:"code",q:"把带空格的名字清洗干净并转大写，输出 TUAN。",
+  starter:'name = "  tuan  "\n# 去掉两边空格，转大写，print\n',
+  expect:"TUAN",need:["strip","upper"],hint:"print(name.strip().upper())，方法可以连着调用。",
+  why:"strip 去空格、upper 转大写，数据清洗第一步。用户输入永远不干净，先洗再用。"},
+ {t:"综合项目 · 库存管理",sim:"code",q:"库存：苹果卖掉 3 个、香蕉进货 5 个，输出两个库存，两行。",
+  starter:'stock = {"苹果": 10, "香蕉": 6}\n# 苹果减 3，香蕉加 5\nprint(stock["苹果"])\nprint(stock["香蕉"])',
+  expect:"7\n11",need:["stock["],hint:'stock["苹果"] = stock["苹果"] - 3，香蕉同理加 5。',
+  why:"字典增删改查加循环，就是库存系统的骨架。再加文件存档和菜单界面，就是一个能交付的小工具了。"}
+);
+
+GAMES.electric.levels.push(
+ {t:"题库式 · 三相电压",q:"三相电里，线电压 380V，相电压是多少？",
+  code:"线电压 = 两根火线之间\n相电压 = 火线和零线之间",
+  opts:["220V","380V","110V"],a:0,
+  why:"线电压 380V，相电压 220V，两者差 √3 倍。家里插座 220V 就是取的一相，电机用三相 380V。"},
+ {t:"题库式 · 功率因数",q:"电机铭牌功率因数 0.8，是什么意思？",
+  code:"有功功率 = 真正干活的\n无功功率 = 建立磁场来回倒的",
+  opts:["电能利用率，0.8 说明有两成在来回倒","电机效率只有 80% 功率","电压只有 80%"],a:0,
+  why:"功率因数低，电流大、电线负担重，供电局会罚款。工厂用电容柜补偿，就是把功率因数提上去。"},
+ {t:"接线实操 · 三相电机",sim:"wire",q:"三相电机接线配对，PE 别接错。",
+  pairs:[["U 相线","接电机 U1 端子"],["V 相线","接电机 V1 端子"],["W 相线","接电机 W1 端子"],["地线 PE","接电机外壳接地螺丝"]],
+  why:"三根火线接 U V W，地线接外壳。任意调换两根火线，电机就反转。地线接错或不接，外壳漏电会电人。"},
+ {t:"接线实操 · 星三角启动",sim:"wire",q:"星三角启动三个接触器各干什么？配对看看。",
+  pairs:[["KM1 主接触器","全程吸合 · 接通电源"],["KM2 星形接触器","启动时吸合 · 降压限流"],["KM3 三角形接触器","运行后吸合 · 全压运行"],["时间继电器 KT","控制星形切三角形的时机"]],
+  why:"大电机直接启动电流太大，先星形降压启动，再切三角形全压运行。KM2 和 KM3 必须互锁，同时吸合就短路。"},
+ {t:"实操流程 · 正反转接线",sim:"seq",q:"接电机正反转控制回路，实操顺序点出来。",
+  steps:["断电验电挂牌，看图纸核对器件","接主回路：两个接触器相序对调","接控制回路：按钮、互锁、自锁","查线对号，测绝缘","通电点动试正转，再试反转","确认互锁有效，记录结果"],
+  why:"正反转主回路靠对调两根相线，控制回路靠互锁防同时吸合。试机先点动，方向错了立刻停。"},
+ {t:"故障注入 · 电机缺相",sim:"fault",q:"症状：电机嗡嗡响不转，外壳发烫。先测量，再选故障。",
+  reads:["测三相电压：U 相 0V，缺一相 ✘","查熔断器：U 相熔丝烧断 ✘","测电机绝缘：正常 ✔"],
+  readNames:["测三相电压","查熔断器","测绝缘"],
+  opts:["缺相运行，断电换熔丝并查烧断原因","电机坏了直接换","电压太低"],
+  a:0,
+  why:"缺相时电机转不起来、电流飙升、很快烧毁。先断电，查熔丝为什么烧（短路还是过载），处理完再送电。"},
+ {t:"故障注入 · 漏保乱跳",sim:"fault",q:"症状：漏保隔三差五跳闸，复位又能用一阵。先测量，再选故障。",
+  reads:["测线路绝缘：潮湿墙面处绝缘很低 ✘","查电器：逐个拔掉，跳闸依旧 ✔","测漏保本身：试验按钮正常 ✔"],
+  readNames:["测绝缘","逐个拔电器","按试验按钮"],
+  opts:["线路绝缘老化受潮，漏电流超标","漏保坏了，换个大的","电器太多"],
+  a:0,
+  why:"漏保乱跳多半是真有漏电：线路受潮、绝缘老化。换大漏保是掩盖问题，漏电点会越来越严重甚至起火。"},
+ {t:"题库式 · 保护接地",q:"保护接地和工作接地有什么区别？",
+  code:"保护接地：接设备外壳\n工作接地：接系统零线",
+  opts:["保护接地防外壳漏电电人，工作接地保证系统电压稳定","两者是一回事","保护接地是省电的"],a:0,
+  why:"保护接地保人，工作接地保系统。接地电阻要定期测，太大了漏电电流泄不掉，保护就失效。"},
+ {t:"题库式 · 选线径",q:"空调电流约 10A，选哪种铜线合适？（经验：1 平方毫米铜线约载 5-8A）",
+  code:"空调 2200W，电流约 10A",
+  opts:["1 平方毫米","2.5 平方毫米","0.5 平方毫米"],a:1,
+  why:"2.5 平方铜线载流约 16-20A，带 10A 空调有余量。线选细了发热起火，选粗了费钱，留余量是原则。"},
+ {t:"实操流程 · 配电箱安装",sim:"seq",q:"装一个家用配电箱，顺序点出来。",
+  steps:["断开上级电源，验电挂牌","固定箱体，装总开关和分路开关","进线接总开关，分路接各回路","接零线排和地线排，颜色分清","查线紧固，测绝缘","送电逐路试验，贴回路标签"],
+  why:"配电箱是家里的电心脏：总开关、漏保、分路保护、零地分开。标签贴清楚，半夜跳闸才知道是哪一路。"},
+ {t:"接线实操 · 双控灯",sim:"wire",q:"楼梯双控灯：两个开关控制一盏灯。配对看看。",
+  pairs:[["火线 L","接开关 1 的公共端"],["开关 1 两个出线","两根控制线连到开关 2"],["开关 2 公共端","接灯座中心触点"],["零线 N","接灯座螺口"]],
+  why:"双控靠两根控制线在两个开关间切换通路。接线前先分清公共端，接错了就变成单控或短路。"},
+ {t:"题库式 · 绝缘防护",q:"低压带电作业（特殊情况必须时），防护哪样是对的？",
+  code:"低压：1000V 以下",
+  opts:["绝缘手套 + 绝缘鞋 + 绝缘工具，专人监护","戴普通棉手套就行","光脚站地上更稳"],a:0,
+  why:"带电作业是最后手段，必须绝缘防护齐全、专人监护。能断电就断电，这是电工的铁律，考证实操也这么考。"},
+ {t:"故障注入 · 灯不亮",sim:"fault",q:"症状：房间灯不亮，插座有电。先测量，再选故障。",
+  reads:["测灯座电压：0V，没电到灯座 ✘","查开关：开关触点烧蚀，接触不良 ✘","换新灯泡试：还是不亮 ✔"],
+  readNames:["测灯座电压","查开关","换灯泡试"],
+  opts:["开关触点烧坏，断电换开关","灯泡坏了","整条线路断了"],
+  a:0,
+  why:"排查顺序：先确认电到没到灯座，再往前查开关和线路。插座有电说明总电源没问题，范围一下就缩小了。"},
+ {t:"安全流程 · 电气火灾",sim:"seq",q:"配电箱冒烟起火，处置顺序点出来（顺序错了会出人命）。",
+  steps:["先切断电源，拉总闸","用干粉或二氧化碳灭火器灭火","严禁用水泼带电设备","火灭后通风，查起火原因","确认安全前禁止重新送电"],
+  why:"电气火灾先断电、再灭火，水能导电绝对不能泼。干粉和二氧化碳不导电，是电气灭火的选择。"},
+ {t:"题库式 · 热继整定",q:"电机额定电流 10A，热继电器整定电流调多少？",
+  code:"热继：过载保护，延时跳闸",
+  opts:["10A 左右","20A","5A"],a:0,
+  why:"热继整定值按电机额定电流调，约 1.0-1.05 倍。调太小老跳闸，调太大电机烧了它还不跳，保护就白装了。"},
+ {t:"综合考核 · 正反转实操",sim:"seq",q:"毕业实操：接带互锁和热继的正反转回路，全流程点出来。",
+  steps:["看图纸，核对器件：接触器、热继、按钮","断电验电挂牌","接主回路：断路器→接触器→热继→电机","接控制回路：自锁、互锁、热继常闭串联","查线对号，紧螺丝，测绝缘","送电点动：试正转、反转、互锁、停止","记录结果，整理工具和现场"],
+  why:"这就是实操考试的完整样子：流程、安全、接线、验证、记录，缺一不可。能独立走完，离拿证就差真考场了。"}
+);
+
+/* ---------- 新模拟引擎：代码判题 / 排序 / 接线 / 滑杆 / 故障 / 拖梯形图 ---------- */
+function escHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function buildSim2(kind,L){
+  const box=$("simBox");
+  if(kind==="code"){
+    box.innerHTML=`<div class="taskNote">🎯 <b>目标输出：</b><span style="font-family:ui-monospace,Menlo,Consolas,monospace">${escHtml(L.expect).replace(/\n/g," ⏎ ")}</span><br>在下面真写代码，点运行判题。写错了看提示改，改对才过关。</div>
+      <textarea class="codeEd" id="codeEd" spellcheck="false" aria-label="代码编辑框">${escHtml(L.starter)}</textarea>
+      <button class="runBtn" id="runCode">▶ 运行判题</button>
+      <div class="console" id="console"></div>`;
+    $("runCode").onclick=()=>{
+      const src=$("codeEd").value,con=$("console");
+      con.className="console show";
+      const missing=(L.need||[]).filter(n=>!src.includes(n));
+      let out;
+      try{out=runPython(src)}
+      catch(e){con.className="console show err";con.textContent="报错了："+e.message+"\n提示："+L.hint;return}
+      con.textContent="运行输出：\n"+(out||"（没有输出，记得 print）");
+      if(missing.length){
+        showFeed(false,"输出先不管，这关要求用上：<b>"+missing.map(escHtml).join("、")+"</b>。提示："+L.hint);return;
+      }
+      if(out.trim()===L.expect.trim()){win(L)}
+      else showFeed(false,"输出和目标不一样，再改改。提示："+L.hint);
+    };
+  }
+  if(kind==="seq"){
+    const n=L.steps.length;let step=0;
+    const order=L.steps.map((s,i)=>i).sort((a,b)=>((a*7+3)%n)-((b*7+3)%n));
+    box.innerHTML=`<div class="sim"><div class="seq">${L.steps.map((_,i)=>`<span id="sq${i}">第 ${i+1} 步</span>`).join("")}</div>
+      <div class="seqBtns" id="seqBtns"></div>
+      <div class="hint" id="seqMsg" style="margin:12px 0 0">按正确顺序，一步一步点</div></div>`;
+    const wrap=$("seqBtns");
+    order.forEach(i=>{
+      const b=document.createElement("button");b.className="seqBtn";b.textContent=L.steps[i];
+      b.onclick=()=>{
+        if(b.classList.contains("hit"))return;
+        if(i===step){b.classList.add("hit");b.textContent="✔ "+(step+1)+". "+L.steps[i];
+          $("sq"+step).className="hit";step++;
+          if(step>=n){$("seqMsg").textContent="顺序全对！";setTimeout(()=>win(L),500)}
+          else $("seqMsg").textContent="对，下一步。";
+        }else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");
+          $("seqMsg").textContent="这一步还轮不到。想想它前面应该先发生什么。"}
+      };
+      wrap.appendChild(b);
+    });
+  }
+  if(kind==="wire"){
+    const n=L.pairs.length;let sel=-1,done=0;
+    const rights=L.pairs.map((p,i)=>i).sort((a,b)=>((a*5+2)%n)-((b*5+2)%n));
+    box.innerHTML=`<div class="sim"><div class="wireGrid">
+      <div class="wireCol"><h4>器件 / 画面</h4><div class="wireCol" id="wireL"></div></div>
+      <div class="wireCol"><h4>接到这里</h4><div class="wireCol" id="wireR"></div></div></div>
+      <div class="hint" id="wireMsg" style="margin:12px 0 0">先点左边一个，再点右边它该接的位置</div></div>`;
+    const lb=[],rb=[];
+    L.pairs.forEach((p,i)=>{
+      const b=document.createElement("button");b.className="wireBtn";b.textContent=p[0];
+      b.onclick=()=>{if(b.classList.contains("done"))return;
+        lb.forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;
+        $("wireMsg").textContent="选好了「"+p[0]+"」，再点右边该接的位置。";};
+      lb.push(b);$("wireL").appendChild(b);
+    });
+    rights.forEach(i=>{
+      const b=document.createElement("button");b.className="wireBtn";b.textContent=L.pairs[i][1];
+      b.onclick=()=>{if(b.classList.contains("done"))return;
+        if(sel<0){$("wireMsg").textContent="先点左边选一个器件。";return}
+        if(sel===i){b.classList.add("done");lb[sel].classList.add("done");lb[sel].classList.remove("sel");
+          lb[sel].textContent="✔ "+L.pairs[sel][0];b.textContent="✔ "+L.pairs[i][1];
+          sel=-1;done++;
+          if(done>=n){$("wireMsg").textContent="全部接对！";setTimeout(()=>win(L),500)}
+          else $("wireMsg").textContent="接对一条，还剩 "+(n-done)+" 条。";
+        }else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");
+          $("wireMsg").textContent="接错了。想想这个器件是输入还是输出、该进哪条路。"}
+      };
+      rb.push(b);$("wireR").appendChild(b);
+    });
+  }
+  if(kind==="slider"){
+    box.innerHTML=`<div class="sim sliderBox"><div class="hint">拖动滑杆调数值，调准了点确认</div>
+      <div class="sliderVal"><span id="slVal">${L.val}</span> ${L.unit}</div>
+      <div class="sliderSub" id="slSub"></div>
+      <input type="range" id="sl" min="${L.min}" max="${L.max}" step="${L.step}" value="${L.val}" aria-label="调节滑杆">
+      <button class="runBtn" id="slOk">确认这个数值</button></div>`;
+    const paint=()=>{
+      const v=parseFloat($("sl").value);$("slVal").textContent=v;
+      if(L.fmt==="rpm")$("slSub").textContent="电机约 "+Math.round(v*L.fmtK)+" "+L.fmtUnit;
+      else if(L.fmt==="temp")$("slSub").textContent="对应温度约 "+Math.round((v-4)/16*100)+" "+L.fmtUnit;
+      else if(L.fmt==="lin")$("slSub").textContent="对应约 "+(((v-L.fmtMin)/(L.fmtMax-L.fmtMin))*L.fmtScale).toFixed(L.fmtScale<10?2:0)+" "+L.fmtUnit;
+    };
+    $("sl").addEventListener("input",paint);paint();
+    $("slOk").onclick=()=>{
+      const v=parseFloat($("sl").value);
+      if(Math.abs(v-L.target)<=L.tol)win(L);
+      else showFeed(false,"还差一点：目标是 "+L.target+" "+L.unit+" 左右，你现在是 "+v+" "+L.unit+"。再调调。");
+    };
+  }
+  if(kind==="fault"){
+    let seen=0;
+    box.innerHTML=`<div class="sim"><div class="hint">先测量排查，再下结论</div>
+      <div class="swrow" id="faultBtns"></div>
+      <div class="hint" id="faultRead" style="margin:14px 0 0;min-height:24px">点上面的测量按钮查</div></div>
+      <div class="opts" id="faultOpts" style="margin-top:12px"></div>`;
+    L.readNames.forEach((name,i)=>{
+      const b=document.createElement("button");b.className="sw";b.textContent=name;
+      b.onclick=()=>{if(!b.classList.contains("on"))seen++;b.classList.add("on");
+        $("faultRead").textContent=L.reads[i];};
+      $("faultBtns").appendChild(b);
+    });
+    L.opts.forEach((o,k)=>{
+      const b=document.createElement("button");b.className="opt";b.textContent="ABCD"[k]+"．"+o;
+      b.onclick=()=>{
+        if(k===L.a){b.classList.add("right");win(L)}
+        else{b.classList.add("wrong");b.disabled=true;
+          showFeed(false,seen<L.reads.length?"先把几处都测一遍再下结论，别猜。":"再想想测量结果指向哪。")}
+      };
+      $("faultOpts").appendChild(b);
+    });
+  }
+  if(kind==="ladder"){
+    const placed=L.slots.map(()=>null);let sel=null;
+    box.innerHTML=`<div class="sim"><div class="hint">把元件拖到梯级空位上，也可以点选元件再点空位。放错了点空位拿下来。</div>
+      <div class="rung"><span class="rail">左母线</span>${L.slots.map((sl,i)=>`<span class="wireLine"></span><button class="slot" data-i="${i}">${sl.hint}</button>`).join("")}<span class="wireLine"></span><span class="coil">${L.coil}</span><span class="rail">右母线</span></div>
+      <div class="tray" id="tray"></div>
+      <div class="hint" id="ladMsg" style="margin:12px 0 0">元件在下面，拖上去或点选</div></div>`;
+    const slotEls=[...box.querySelectorAll(".slot")],trayBtns={};
+    const n=L.tray.length;
+    const order=L.tray.map((t,i)=>i).sort((a,b)=>((a*5+2)%n)-((b*5+2)%n));
+    order.forEach(i=>{
+      const b=document.createElement("button");b.className="trayBtn";b.textContent=L.tray[i];b.draggable=true;
+      b.onclick=()=>{if(b.classList.contains("used"))return;
+        Object.values(trayBtns).forEach(x=>x.classList.remove("sel"));
+        sel=(sel===L.tray[i])?null:L.tray[i];
+        if(sel)b.classList.add("sel");
+        $("ladMsg").textContent=sel?"选好了「"+sel+"」，再点梯级上的空位。":"元件在下面，拖上去或点选";};
+      b.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",L.tray[i])});
+      trayBtns[L.tray[i]]=b;$("tray").appendChild(b);
+    });
+    function refresh(){
+      slotEls.forEach((el,i)=>{el.textContent=placed[i]||L.slots[i].hint;
+        el.className="slot"+(placed[i]?" filled":"")});
+      Object.keys(trayBtns).forEach(k=>trayBtns[k].classList.toggle("used",placed.includes(k)));
+    }
+    function check(){
+      if(placed.some(x=>!x))return;
+      const ok=L.slots.every((sl,i)=>sl.accept.includes(placed[i]));
+      if(ok){$("ladMsg").textContent="回路搭对了，电流能通！";setTimeout(()=>win(L),500)}
+      else{slotEls.forEach((el,i)=>{if(!L.slots[i].accept.includes(placed[i])){el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad")}});
+        $("ladMsg").textContent="有元件放错了（晃的那几个）。想想常开常闭、谁该串进这条回路，点空位拿下来重放。"}
+    }
+    function place(i,label){
+      if(placed[i]){placed[i]=null;refresh();return}
+      if(!label||placed.includes(label))return;
+      placed[i]=label;sel=null;
+      Object.values(trayBtns).forEach(x=>x.classList.remove("sel"));
+      refresh();check();
+    }
+    slotEls.forEach((el,i)=>{
+      el.onclick=()=>place(i,sel);
+      el.addEventListener("dragover",e=>e.preventDefault());
+      el.addEventListener("drop",e=>{e.preventDefault();place(i,e.dataTransfer.getData("text/plain"))});
+    });
+    refresh();
+  }
+}
+
+/* ---------- 简化版 Python 解释器（判题用：变量/运算/print/if/for/列表/字典/函数） ---------- */
+function pyTokens(src){
+  const toks=[];let i=0;
+  while(i<src.length){
+    const c=src[i];
+    if(c===" "||c==="\t"||c==="\r"){i++;continue}
+    if(c==="#"){while(i<src.length&&src[i]!=="\n")i++;continue}
+    if(c==="\n"){toks.push({t:"nl"});i++;continue}
+    if(/[0-9]/.test(c)||(c==="."&&/[0-9]/.test(src[i+1]||""))){
+      let j=i;while(j<src.length&&/[0-9.]/.test(src[j]))j++;
+      toks.push({t:"num",v:parseFloat(src.slice(i,j))});i=j;continue}
+    if(c==="f"&&(src[i+1]==='"'||src[i+1]==="'")){
+      const q=src[i+1];let j=i+2,s="";
+      while(j<src.length&&src[j]!==q){if(src[j]==="\\"&&j+1<src.length){s+=src[j]+src[j+1];j+=2}else s+=src[j++]}
+      if(j>=src.length)throw new Error("字符串少了结尾引号");
+      toks.push({t:"fstr",v:s});i=j+1;continue}
+    if(c==='"'||c==="'"){
+      let j=i+1,s="";
+      while(j<src.length&&src[j]!==c){if(src[j]==="\\"&&j+1<src.length){s+=src[j]+src[j+1];j+=2}else s+=src[j++]}
+      if(j>=src.length)throw new Error("字符串少了结尾引号");
+      toks.push({t:"str",v:s});i=j+1;continue}
+    if(/[A-Za-z_]/.test(c)||c.charCodeAt(0)>127){
+      let j=i;while(j<src.length&&(/[A-Za-z0-9_]/.test(src[j])||src[j].charCodeAt(0)>127))j++;
+      toks.push({t:"name",v:src.slice(i,j)});i=j;continue}
+    const two=src.slice(i,i+2);
+    if(["==","!=","<=",">=","//","**","+=","-=","*="].includes(two)){toks.push({t:"op",v:two});i+=2;continue}
+    if("+-*/%<>=()[],:{}.".includes(c)){toks.push({t:"op",v:c});i++;continue}
+    throw new Error("看不懂的符号「"+c+"」，检查一下是不是打错了");
+  }
+  toks.push({t:"eof"});return toks;
+}
+function pyUnescape(s){return s.replace(/\\n/g,"\n").replace(/\\t/g,"\t").replace(/\\"/g,'"').replace(/\\'/g,"'").replace(/\\\\/g,"\\")}
+function runPython(src){
+  const lines=src.split("\n");
+  const out=[];let steps=0;
+  const globals={};
+  function indentOf(line){let n=0;for(const ch of line){if(ch===" ")n++;else if(ch==="\t")n+=4;else break}return n}
+  // 把行整理成块
+  function parseBlock(start,minIndent){
+    const stmts=[];let i=start;
+    while(i<lines.length){
+      const raw=lines[i];
+      if(raw.trim()===""||raw.trim().startsWith("#")){i++;continue}
+      const ind=indentOf(raw);
+      if(ind<minIndent)break;
+      const text=raw.trim();
+      if(/^(if|elif|else|for|while|def)\b/.test(text)){
+        if(!text.endsWith(":"))throw new Error("第 "+(i+1)+" 行："+text.split(" ")[0]+" 那行末尾少了冒号 :");
+        const [body,next]=parseBlock(i+1,ind+1);
+        if(body.length===0)throw new Error("第 "+(i+1)+" 行下面要缩进写代码");
+        stmts.push({head:text,body,line:i+1});i=next;
+      }else{stmts.push({head:text,body:null,line:i+1});i++}
+    }
+    return [stmts,i];
+  }
+  const [prog]=parseBlock(0,0);
+  function fmt(v){
+    if(v===true)return "True";if(v===false)return "False";if(v===null||v===undefined)return "None";
+    if(Array.isArray(v))return "["+v.map(x=>typeof x==="string"?"'"+x+"'":fmt(x)).join(", ")+"]";
+    if(typeof v==="object")return "{"+Object.keys(v).map(k=>"'"+k+"': "+(typeof v[k]==="string"?"'"+v[k]+"'":fmt(v[k]))).join(", ")+"}";
+    return String(v);
+  }
+  function truthy(v){return !(v===false||v===null||v===undefined||v===0||v===""||(Array.isArray(v)&&v.length===0))}
+  function evalExpr(text,env,line){
+    const toks=pyTokens(text);let pos=0;
+    const peek=()=>toks[pos],next=()=>toks[pos++];
+    function expectOp(v){const t=next();if(!(t.t==="op"&&t.v===v))throw new Error("第 "+line+" 行：这里应该是 "+v)}
+    function parseOr(){
+      let v=parseAnd();
+      while(peek().t==="name"&&peek().v==="or"){next();const r=parseAnd();v=truthy(v)?v:r}
+      return v;
+    }
+    function parseAnd(){
+      let v=parseNot();
+      while(peek().t==="name"&&peek().v==="and"){next();const r=parseNot();v=truthy(v)?r:v}
+      return v;
+    }
+    function parseNot(){
+      if(peek().t==="name"&&peek().v==="not"){next();return !truthy(parseNot())}
+      return parseCmp();
+    }
+    function parseCmp(){
+      let v=parseAdd();
+      while((peek().t==="op"&&["==","!=","<",">","<=",">="].includes(peek().v))||(peek().t==="name"&&peek().v==="in")){
+        const op=next().v,r=parseAdd();
+        v=op==="in"?(Array.isArray(r)?r.includes(v):(r&&typeof r==="object"?v in r:String(r).includes(String(v)))):op==="=="?v===r:op==="!="?v!==r:op==="<"?v<r:op===">"?v>r:op==="<="?v<=r:v>=r;
+      }
+      return v;
+    }
+    function parseAdd(){
+      let v=parseMul();
+      while(peek().t==="op"&&(peek().v==="+"||peek().v==="-")){
+        const op=next().v,r=parseMul();
+        if(op==="+"){
+          if(typeof v==="string"&&typeof r!=="string")throw new Error("第 "+line+" 行：文字和数字不能直接用 + 拼，用 f-string 或 str()");
+          if(typeof r==="string"&&typeof v!=="string")throw new Error("第 "+line+" 行：数字和文字不能直接用 + 拼，用 f-string 或 str()");
+          v=(Array.isArray(v)&&Array.isArray(r))?v.concat(r):v+r;
+        }else v=v-r;
+      }
+      return v;
+    }
+    function parseMul(){
+      let v=parsePow();
+      while(peek().t==="op"&&["*","/","//","%"].includes(peek().v)){
+        const op=next().v,r=parsePow();
+        if(op==="*")v=(typeof v==="string"&&typeof r==="number")?v.repeat(r):v*r;
+        else if(op==="/"){if(r===0)throw new Error("第 "+line+" 行：不能除以 0");v=v/r}
+        else if(op==="//")v=Math.floor(v/r);
+        else v=v%r;
+      }
+      return v;
+    }
+    function parsePow(){
+      let v=parseUnary();
+      if(peek().t==="op"&&peek().v==="**"){next();v=Math.pow(v,parseUnary())}
+      return v;
+    }
+    function parseUnary(){
+      if(peek().t==="op"&&peek().v==="-"){next();return -parseUnary()}
+      if(peek().t==="op"&&peek().v==="+"){next();return +parseUnary()}
+      return parsePostfix();
+    }
+    function parsePostfix(){
+      let v=parseAtom();
+      for(;;){
+        if(peek().t==="op"&&peek().v==="["){
+          next();let idx=null;
+          if(!(peek().t==="op"&&peek().v==="]"))idx=parseOr();
+          expectOp("]");
+          if(Array.isArray(v)||typeof v==="string"){
+            const k=idx<0?v.length+idx:idx;
+            if(k<0||k>=v.length)throw new Error("第 "+line+" 行：下标 "+idx+" 超出范围，列表从 0 开始数");
+            v=v[k];
+          }else if(v&&typeof v==="object"){
+            if(!(idx in v))throw new Error("第 "+line+" 行：字典里没有键 "+fmt(idx));
+            v=v[idx];
+          }else throw new Error("第 "+line+" 行：这个东西不能用 [] 取值");
+        }else if(peek().t==="op"&&peek().v==="."){
+          next();const m=next();
+          if(m.t!=="name")throw new Error("第 "+line+" 行：. 后面要写方法名");
+          expectOp("(");
+          const args=parseArgs();
+          v=callMethod(v,m.v,args,line);
+        }else break;
+      }
+      return v;
+    }
+    function parseArgs(){
+      const args=[];
+      if(peek().t==="op"&&peek().v===")"){next();return args}
+      for(;;){args.push(parseOr());
+        if(peek().t==="op"&&peek().v===","){next();continue}
+        expectOp(")");return args}
+    }
+    function callMethod(obj,name,args,line){
+      if(name==="append"&&Array.isArray(obj)){obj.push(args[0]);return null}
+      if(name==="upper"&&typeof obj==="string")return obj.toUpperCase();
+      if(name==="lower"&&typeof obj==="string")return obj.toLowerCase();
+      if(name==="split"&&typeof obj==="string")return args.length?obj.split(args[0]):obj.split(/\s+/).filter(Boolean);
+      if(name==="join"&&typeof obj==="string")return args[0].map(fmt).join(obj);
+      if(name==="get"&&obj&&typeof obj==="object")return (args[0] in obj)?obj[args[0]]:(args.length>1?args[1]:null);
+      if(name==="keys"&&obj&&typeof obj==="object")return Object.keys(obj);
+      if(name==="values"&&obj&&typeof obj==="object")return Object.values(obj);
+      if(name==="pop"&&Array.isArray(obj))return obj.pop();
+      if(name==="strip"&&typeof obj==="string")return obj.trim();
+      if(name==="replace"&&typeof obj==="string")return obj.split(args[0]).join(args[1]);
+      if(name==="startswith"&&typeof obj==="string")return obj.startsWith(args[0]);
+      throw new Error("第 "+line+" 行：这个判题器还不支持 ."+name+"()，换个写法试试");
+    }
+    function parseAtom(){
+      const t=next();
+      if(t.t==="num")return t.v;
+      if(t.t==="str")return pyUnescape(t.v);
+      if(t.t==="fstr"){
+        return pyUnescape(t.v).replace(/\{([^{}]+)\}/g,(m,expr)=>{
+          const val=evalExpr(expr.trim(),env,line);return fmt(val);
+        });
+      }
+      if(t.t==="name"){
+        if(t.v==="True")return true;
+        if(t.v==="False")return false;
+        if(t.v==="None")return null;
+        if(peek().t==="op"&&peek().v==="("){
+          next();const args=parseArgs();
+          return callFunc(t.v,args,env,line);
+        }
+        if(t.v in env)return env[t.v];
+        if(t.v in globals)return globals[t.v];
+        throw new Error("第 "+line+" 行：变量 "+t.v+" 还没定义，先给它赋值");
+      }
+      if(t.t==="op"&&t.v==="("){const v=parseOr();expectOp(")");return v}
+      if(t.t==="op"&&t.v==="["){
+        const arr=[];
+        if(peek().t==="op"&&peek().v==="]"){next();return arr}
+        for(;;){arr.push(parseOr());
+          if(peek().t==="op"&&peek().v===","){next();continue}
+          expectOp("]");return arr}
+      }
+      if(t.t==="op"&&t.v==="{"){
+        const obj={};
+        if(peek().t==="op"&&peek().v==="}"){next();return obj}
+        for(;;){const k=parseOr();expectOp(":");obj[k]=parseOr();
+          if(peek().t==="op"&&peek().v===","){next();continue}
+          expectOp("}");return obj}
+      }
+      throw new Error("第 "+line+" 行：这句看不懂，检查括号、引号和符号");
+    }
+    function callFunc(name,args,env,line){
+      if(name==="print"){out.push(args.map(fmt).join(" "));return null}
+      if(name==="len")return args[0].length!==undefined?args[0].length:Object.keys(args[0]).length;
+      if(name==="sum")return args[0].reduce((a,b)=>a+b,0);
+      if(name==="max")return Math.max.apply(null,Array.isArray(args[0])?args[0]:args);
+      if(name==="min")return Math.min.apply(null,Array.isArray(args[0])?args[0]:args);
+      if(name==="abs")return Math.abs(args[0]);
+      if(name==="int")return Math.trunc(Number(args[0]));
+      if(name==="float")return Number(args[0]);
+      if(name==="str")return fmt(args[0]);
+      if(name==="round")return args.length>1?Number(args[0].toFixed(args[1])):Math.round(args[0]);
+      if(name==="sorted")return args[0].slice().sort((a,b)=>typeof a==="number"&&typeof b==="number"?a-b:String(a)<String(b)?-1:1);
+      if(name==="reversed")return args[0].slice().reverse();
+      if(name==="range"){
+        let a=0,b=args[0],s=1;
+        if(args.length>1){a=args[0];b=args[1]}if(args.length>2)s=args[2];
+        const r=[];for(let x=a;s>0?x<b:x>b;x+=s)r.push(x);return r;
+      }
+      const fn=(name in env)?env[name]:globals[name];
+      if(fn&&fn.__fn){
+        if(args.length!==fn.params.length)throw new Error("第 "+line+" 行：函数 "+name+" 要传 "+fn.params.length+" 个参数，你传了 "+args.length+" 个");
+        const local={};fn.params.forEach((p,i)=>local[p]=args[i]);
+        const r=execBlock(fn.body,local);
+        return r&&r.__return!==undefined?r.__return:null;
+      }
+      throw new Error("第 "+line+" 行：函数 "+name+" 还没定义");
+    }
+    const v=parseOr();
+    if(peek().t!=="eof")throw new Error("第 "+line+" 行：一行里有多余的东西，检查符号");
+    return v;
+  }
+  function execBlock(stmts,env){
+    for(let idx=0;idx<stmts.length;idx++){
+      const st=stmts[idx];
+      if(++steps>20000)throw new Error("运行太久了，可能死循环，检查循环条件");
+      const text=st.head;
+      if(text.startsWith("def ")){
+        const m=text.match(/^def\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*:$/);
+        if(!m)throw new Error("第 "+st.line+" 行：def 写法是 def 名字(参数):");
+        env[m[1]]={__fn:true,params:m[2].trim()?m[2].split(",").map(s=>s.trim()):[],body:st.body};
+        continue;
+      }
+      if(text.startsWith("if ")){
+        let done=false;
+        let cur=st,j=idx;
+        while(cur){
+          const h=cur.head;
+          if(h.startsWith("else")){
+            if(!done){const r=execBlock(cur.body,env);if(r)return r}
+            break;
+          }
+          const condText=h.replace(/^(if|elif)\s+/,"").replace(/:\s*$/,"");
+          if(!done&&truthy(evalExpr(condText,env,cur.line))){
+            const r=execBlock(cur.body,env);if(r)return r;done=true;
+          }
+          const nx=stmts[j+1];
+          if(nx&&/^(elif|else)\b/.test(nx.head)){j++;cur=nx}else break;
+        }
+        idx=j;continue;
+      }
+      if(/^(elif|else)\b/.test(text))throw new Error("第 "+st.line+" 行：elif/else 前面要有 if");
+      if(text.startsWith("for ")){
+        const m=text.match(/^for\s+([A-Za-z_]\w*)\s+in\s+(.+):$/);
+        if(!m)throw new Error("第 "+st.line+" 行：for 写法是 for 变量 in range(次数):");
+        const iterable=evalExpr(m[2],env,st.line);
+        const items=Array.isArray(iterable)?iterable:typeof iterable==="string"?iterable.split(""):null;
+        if(!items)throw new Error("第 "+st.line+" 行：for 后面要跟 range() 或列表");
+        for(const item of items){env[m[1]]=item;const r=execBlock(st.body,env);if(r)return r}
+        continue;
+      }
+      if(text.startsWith("while ")){
+        const cond=text.replace(/^while\s+/,"").replace(/:\s*$/,"");
+        let guard=0;
+        while(truthy(evalExpr(cond,env,st.line))){
+          if(++guard>5000)throw new Error("第 "+st.line+" 行：while 循环太多次，可能死循环");
+          const r=execBlock(st.body,env);if(r)return r;
+        }
+        continue;
+      }
+      if(text==="return"||text.startsWith("return ")){
+        return {__return:text==="return"?null:evalExpr(text.slice(7),env,st.line)};
+      }
+      const sub=text.match(/^([A-Za-z_]\w*)\[(.+?)\]\s*=(?!=)\s*(.+)$/);
+      if(sub){const obj=(sub[1] in env)?env[sub[1]]:globals[sub[1]];
+        if(obj===undefined)throw new Error("第 "+st.line+" 行：变量 "+sub[1]+" 还没定义");
+        obj[evalExpr(sub[2],env,st.line)]=evalExpr(sub[3],env,st.line);continue}
+      const aug=text.match(/^([A-Za-z_]\w*)\s*(\+=|-=|\*=)\s*(.+)$/);
+      if(aug){
+        const cur=(aug[1] in env)?env[aug[1]]:globals[aug[1]];
+        if(cur===undefined)throw new Error("第 "+st.line+" 行：变量 "+aug[1]+" 还没定义");
+        const v=evalExpr(aug[3],env,st.line);
+        env[aug[1]]=aug[2]==="+="?cur+v:aug[2]==="-="?cur-v:cur*v;
+        continue;
+      }
+      const asg=text.match(/^([A-Za-z_]\w*)\s*=(?!=)\s*(.+)$/);
+      if(asg){env[asg[1]]=evalExpr(asg[2],env,st.line);continue}
+      evalExpr(text,env,st.line);
+    }
+    return null;
+  }
+  execBlock(prog,globals);
+  return out.join("\n");
+}
+
+/* ---------- 进度（存在自己手机里） ---------- */
+const KEY="san-games-public-v1";
+let prog={};try{prog=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){prog={}}
+function doneOf(g){return (prog[g]&&prog[g].done)||[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}}
+function markDone(g,i){prog[g]=prog[g]||{done:[]};if(!prog[g].done.includes(i))prog[g].done.push(i);save()}
+
+/* ---------- 大厅 ---------- */
+const $=id=>document.getElementById(id);
+const BASIC_N=16;
+function zoneRange(key,zone){return zone==="adv"?[BASIC_N,GAMES[key].levels.length]:[0,BASIC_N]}
+function makeCard(key,zone){
+  const g=GAMES[key],d=doneOf(key),[a,b]=zoneRange(key,zone);
+  const done=d.filter(i=>i>=a&&i<b).length,n=b-a,adv=zone==="adv";
+  const btn=document.createElement("button");btn.className="card";
+  btn.innerHTML=`<div class="scene">${g.art()}</div><div class="body">
+    <span class="tag" style="background:${g.color}">${g.tag}</span><span class="${adv?"advTag":"halfTag"}">${adv?"六七成进阶":"学完约五成"} · 第 ${a+1}–${b} 关</span>
+    <h2>${g.name}${adv?" · 进阶":""}</h2><p>${adv?g.advSub:g.sub}</p>
+    <div class="bar"><i style="width:${done/n*100}%;background:${g.color}"></i></div>
+    <div class="meta"><span>已过 ${done} / ${n} 关</span><span>⭐ ${done}</span></div>
+    <div class="play" style="background:${g.color}">${done===0?(adv?"进进阶区":"开始玩"):done===n?"再玩一遍":"继续闯关 →"}</div></div>`;
+  btn.onclick=()=>openGame(key,zone);
+  return btn;
+}
+function renderLobby(){
+  let total=0;
+  const cards=$("cards");cards.innerHTML="";
+  const cardsAdv=$("cardsAdv");cardsAdv.innerHTML="";
+  Object.keys(GAMES).forEach(key=>{
+    total+=doneOf(key).length;
+    cards.appendChild(makeCard(key,"basic"));
+    cardsAdv.appendChild(makeCard(key,"adv"));
+  });
+  if(typeof plc24Card==="function")total+=plc24Card(cards);
+  $("totalStars").textContent=total;
+}
+$("resetBtn").onclick=()=>{prog={};save();if(typeof plc24Reset==="function")plc24Reset();renderLobby();};
+$("backBtn").onclick=()=>{$("game").classList.add("hidden");$("lobby").classList.remove("hidden");renderLobby();window.scrollTo(0,0)};
+
+/* ---------- 游戏 ---------- */
+let cur=null,lv=0,sayIdx=0,curZone="basic";
+function openGame(key,zone){
+  cur=key;curZone=zone||"basic";const d=doneOf(key);
+  const [a,b]=zoneRange(key,curZone);
+  lv=a;for(let i=a;i<b;i++){if(!d.includes(i)){lv=i;break}}
+  $("lobby").classList.add("hidden");$("plc24").classList.add("hidden");$("game").classList.remove("hidden");
+  $("gTitle").textContent=GAMES[key].name+(curZone==="adv"?" · 六七成进阶区":" · 五成基础区");
+  renderLevel();window.scrollTo(0,0);
+}
+function renderDots(){
+  const d=doneOf(cur),box=$("dots");box.innerHTML="";
+  const [a,b]=zoneRange(cur,curZone);
+  for(let i=a;i<b;i++){
+    const btn=document.createElement("button");btn.className="dot"+(d.includes(i)?" done":"")+(i===lv?" now":"");
+    btn.textContent=d.includes(i)?"★":i+1;
+    const unlocked=i===a||d.includes(i-1)||d.includes(i);
+    btn.disabled=!unlocked;btn.title="第"+(i+1)+"关";
+    btn.onclick=()=>{lv=i;renderLevel()};
+    box.appendChild(btn);
+  }
+  $("gStars").textContent="⭐ "+d.filter(i=>i>=a&&i<b).length+" / "+(b-a);
+}
+function renderLevel(){
+  const g=GAMES[cur],L=g.levels[lv];
+  renderDots();
+  const art=$("stageArt");
+  art.querySelectorAll("svg").forEach(s=>s.remove());
+  art.insertAdjacentHTML("afterbegin",g.art());
+  $("bubble").textContent=g.say[sayIdx++%g.say.length];
+  const q=$("qbox");
+  const [za,zb]=zoneRange(cur,curZone);
+  q.innerHTML=`<div class="lv">${curZone==="adv"?"🚀 六七成进阶区":"🎮 五成基础区"} · 第 ${lv+1} 关 / 共 ${g.levels.length} 关${curZone==="basic"?(lv<8?" · 入门篇":" · 实战篇"):""} · ${L.t}</div><h3>${L.q}</h3>
+    ${L.code?`<pre>${L.code}</pre>`:""}
+    <div id="simBox"></div><div class="opts" id="opts"></div>
+    <div class="feed" id="feed"></div>
+    <button class="next" id="nextBtn">${lv===zb-1?(curZone==="adv"?"🏆 完成！看六七成小结":"🏆 完成！看五成小结"):"下一关 →"}</button>`;
+  $("nextBtn").onclick=()=>{
+    if(lv===zb-1){finishGame()}else{lv++;renderLevel();window.scrollTo(0,0)}
+  };
+  if(L.sim){buildSim(L.sim,L)}else{
+    const opts=$("opts");
+    L.opts.forEach((o,i)=>{
+      const b=document.createElement("button");b.className="opt";b.textContent="ABCD"[i]+"．"+o;
+      b.onclick=()=>{
+        if(b.classList.contains("right"))return;
+        if(i===L.a){b.classList.add("right");win(L)}
+        else{b.classList.add("wrong");showFeed(false,"再想想。提示："+hintOf(L));b.disabled=true}
+      };
+      opts.appendChild(b);
+    });
+  }
+}
+function hintOf(L){return L.why.split("。")[0]+"。"}
+function showFeed(ok,text){const f=$("feed");f.className="feed "+(ok?"ok":"no");f.innerHTML=text}
+function win(L){
+  markDone(cur,lv);renderDots();
+  showFeed(true,"⭐ <b>过关！</b>"+L.why);
+  $("nextBtn").classList.add("show");
+  const c=document.querySelector(".critter");if(c){c.classList.remove("bounce");void c.getBoundingClientRect();c.classList.add("bounce")}
+  $("bubble").textContent=["太棒了！","就是这样！","你学会啦！","下一关更精彩！"][lv%4];
+  confetti();
+}
+function finishGame(){
+  const g=GAMES[cur],adv=curZone==="adv";
+  $("qbox").innerHTML=`<div class="finish"><div class="big">🏆</div><h3>${g.name} ${adv?"进阶区全部通关！约六七成到手":"基础区全部通关！约五成到手"}</h3>
+  <p style="text-align:left"><b>${adv?"进阶区练到的：":"游戏里练到的："}</b>${adv?g.advIn:g.halfIn}<br><br><b>${adv?"剩下三四成靠真家伙：":"剩下靠真家伙和进阶区："}</b>${adv?g.advOut:g.halfOut}<br><br>${adv?"四款加进阶区一共 139 关，回大厅看看还差哪款。":"想冲六七成，去大厅的六七成进阶区继续。"}</p>
+  ${adv?"":'<button class="next show" id="goAdvBtn">🚀 去六七成进阶区 →</button>'}
+  <button class="next show" onclick="document.getElementById('backBtn').click()">回大厅</button></div>`;
+  if(!adv)$("goAdvBtn").onclick=()=>openGame(cur,"adv");
+  $("bubble").textContent=adv?"进阶全通关，约六七成到手！剩下靠真设备。":"基础全通关，约五成到手！进阶区等你。";confetti();confetti();
+}
+function confetti(){
+  const box=$("confetti"),colors=["#ef476f","#ffd166","#57b24a","#3a86ff","#ff8fab"];
+  for(let i=0;i<36;i++){const s=document.createElement("i");
+    s.style.left=Math.random()*100+"%";s.style.background=colors[i%5];
+    s.style.animationDelay=(Math.random()*.35)+"s";box.appendChild(s);
+    setTimeout(()=>s.remove(),2300)}
+}
+
+/* ---------- 互动模拟关 ---------- */
+function buildSim(kind,L){
+  if(["code","seq","wire","slider","fault","ladder"].includes(kind)){buildSim2(kind,L);return}
+  const box=$("simBox");
+  if(kind==="loop"){
+    let n=0;box.innerHTML=`<div class="sim"><div class="hint">点「运行」，看输出几遍</div>
+      <div class="count" id="out" style="font-size:17px;min-height:84px;line-height:1.7"></div>
+      <div class="btnrow"><button class="bigbtn green" id="run">▶<br>运行</button></div></div>`;
+    $("run").onclick=()=>{
+      if(n>=3)return;n++;
+      $("out").innerHTML+=`🍎 吃一口苹果（第 ${n} 口）<br>`;
+      const c=document.querySelector(".critter");if(c){c.classList.remove("bounce");void c.getBoundingClientRect();c.classList.add("bounce")}
+      if(n===3){$("run").disabled=true;$("run").style.opacity=.5;setTimeout(()=>win(L),450)}
+    };
+  }
+  if(kind==="selflock"){
+    let on=false,step=0;
+    box.innerHTML=`<div class="sim"><div class="seq"><span id="s1">① 按启动</span><span id="s2">② 松手看电机</span><span id="s3">③ 按停止</span></div>
+      <div><span class="lamp" id="motor"><i></i>电机</span><span class="lamp" id="km"><i></i>自锁触点</span></div>
+      <div class="belt" id="belt"></div>
+      <div class="btnrow" style="margin-top:16px"><button class="bigbtn green" id="sb1">SB1<br>启动</button>
+      <button class="bigbtn redb" id="sb2">SB2<br>停止</button></div>
+      <div class="hint" id="msg" style="margin:12px 0 0">先按一下绿色启动按钮</div></div>`;
+    const paint=()=>{$("motor").className="lamp"+(on?" on":"");$("km").className="lamp"+(on?" on":"");$("belt").className="belt"+(on?" run":"")};
+    $("sb1").onclick=()=>{if(on)return;on=true;paint();step=1;$("s1").className="hit";
+      $("msg").textContent="电机转起来了！松手了它也不停——自锁触点替你把电路接住了。再按红色停止试试。";setTimeout(()=>{if(on){step=2;$("s2").className="hit"}},700);};
+    $("motor").onclick=()=>{if(step===1){step=2;$("s2").className="hit";$("msg").textContent="对，就是自锁。再按红色停止按钮试试。";}};
+    $("sb2").onclick=()=>{if(!on)return;on=false;paint();
+      if(step>=1){$("s2").className="hit";$("s3").className="hit";$("msg").textContent="停了！启动靠按钮，维持靠自锁，停止断回路。";setTimeout(()=>win(L),500)}};
+  }
+  if(kind==="interlock"){
+    let dir=0,tried=false;
+    box.innerHTML=`<div class="sim"><div class="seq"><span id="s1">① 按正转</span><span id="s2">② 试着按反转</span><span id="s3">③ 停止后反转</span></div>
+      <div><span class="lamp" id="fwd"><i></i>正转</span><span class="lamp" id="rev"><i></i>反转</span></div>
+      <div class="btnrow" style="margin-top:14px"><button class="bigbtn green" id="bf">正转</button>
+      <button class="bigbtn blueb" id="br">反转</button><button class="bigbtn redb" id="bs">停止</button></div>
+      <div class="hint" id="msg" style="margin:12px 0 0">先让传送带正转起来</div></div>`;
+    const paint=()=>{$("fwd").className="lamp"+(dir===1?" on":"");$("rev").className="lamp"+(dir===-1?" on":"")};
+    $("bf").onclick=()=>{if(dir===-1){$("msg").textContent="反转运行时，正转被互锁挡住了！先停止。";return}
+      dir=1;paint();$("s1").className="hit";$("msg").textContent="正转中。现在故意按一下反转，看会发生什么。"};
+    $("br").onclick=()=>{if(dir===1){tried=true;$("s2").className="hit";
+        $("msg").textContent="按了没反应！互锁把反转回路断开了。先按停止，再反转。";return}
+      if(dir===0){dir=-1;paint();if(tried){$("s3").className="hit";$("msg").textContent="这回反转成功。互锁保证同一时间只有一个方向。";setTimeout(()=>win(L),500)}
+        else $("msg").textContent="反转了。先停止，再按正转，试试互锁。";}};
+    $("bs").onclick=()=>{dir=0;paint();$("msg").textContent=tried?"已停止。现在可以反转了。":"已停止。"};
+  }
+  if(kind==="timer"){
+    box.innerHTML=`<div class="sim"><div class="hint" id="msg">按启动，定时器开始计时 3 秒</div>
+      <div class="count" id="cd">3.0</div>
+      <div><span class="lamp" id="beltLamp"><i></i>传送带</span></div>
+      <div class="btnrow" style="margin-top:12px"><button class="bigbtn amber" id="go">启动<br>定时</button></div></div>`;
+    $("go").onclick=()=>{
+      $("go").disabled=true;$("go").style.opacity=.5;let t=3.0;
+      const iv=setInterval(()=>{t=Math.max(0,t-.1);$("cd").textContent=t.toFixed(1);
+        $("msg").textContent="晾干中…鸭鸭的漆还没干，传送带不能动";
+        if(t<=0){clearInterval(iv);$("beltLamp").className="lamp on";$("msg").textContent="时间到！定时器输出接通，传送带动了。";
+          setTimeout(()=>win(L),550)}},100);
+    };
+  }
+  if(kind==="counter"){
+    let n=0;box.innerHTML=`<div class="sim"><div class="hint">鸭鸭一只只过来，点传感器数满 5 只装箱</div>
+      <div style="font-size:30px;letter-spacing:4px" id="ducks">🥚🥚🥚🥚🥚</div>
+      <div class="count"><span id="cnt">0</span> / 5</div>
+      <div class="btnrow"><button class="bigbtn amber" id="sensor">传感器<br>闪一下</button></div></div>`;
+    $("sensor").onclick=()=>{if(n>=5)return;n++;$("cnt").textContent=n;
+      $("ducks").textContent="🦆".repeat(n)+"🥚".repeat(5-n);
+      if(n===5){$("sensor").disabled=true;$("sensor").style.opacity=.5;setTimeout(()=>win(L),450)}};
+  }
+  if(kind==="breaker"){
+    let step=0;
+    box.innerHTML=`<div class="sim"><div class="seq"><span id="s1">① 拉下电闸断电</span><span id="s2">② 验电确认</span><span id="s3">③ 换灯泡</span></div>
+      <div><span class="lamp on" id="power"><i></i>路灯电源</span></div>
+      <div class="btnrow" style="margin-top:14px"><button class="bigbtn redb" id="b1">拉闸<br>断电</button>
+      <button class="bigbtn blueb" id="b2">验电笔<br>验电</button><button class="bigbtn green" id="b3">换<br>灯泡</button></div>
+      <div class="hint" id="msg" style="margin:12px 0 0">路灯还通着电呢。第一步该按哪个？</div></div>`;
+    $("b1").onclick=()=>{if(step>0)return;step=1;$("s1").className="hit";$("power").className="lamp";
+      $("msg").textContent="电闸拉下了。别急着上手，先验电确认真的没电。"};
+    $("b2").onclick=()=>{if(step===0){$("msg").textContent="还没断电呢！先拉闸。";return}
+      if(step>1)return;step=2;$("s2").className="hit";$("msg").textContent="验电笔不亮，确认没电。现在可以换灯泡了。"};
+    $("b3").onclick=()=>{if(step<2){$("msg").textContent=step===0?"危险！还通着电，不能碰。先拉闸断电。":"还没验电！万一闸拉错了呢？先验电。";return}
+      step=3;$("s3").className="hit";$("power").className="lamp on";
+      $("msg").textContent="灯亮啦！断电→验电→动手，这个顺序保命。";setTimeout(()=>win(L),550)};
+  }
+}
+/* ---------- 元器件图鉴：实物风格插图 ---------- */
+function pT(x,y,s,z,f,w){return `<text x="${x}" y="${y}" font-size="${z||10}" fill="${f||"#3a4452"}" font-weight="${w||700}" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">${s}</text>`}
+function pScr(x,y){return `<circle cx="${x}" cy="${y}" r="5" fill="#aeb9c6" stroke="#7c8a9c" stroke-width="1.6"/><path d="M${x-3} ${y}h6M${x} ${y-3}v6" stroke="#5d6b7d" stroke-width="1.6"/>`}
+function pBox(x,y,w,h,fill,r){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||8}" fill="${fill||"#e8edf3"}" stroke="#9fb0c2" stroke-width="2"/>`}
+function pArt(inner,label){return `<svg viewBox="0 0 200 150" role="img" aria-label="${label}"><ellipse cx="100" cy="134" rx="64" ry="9" fill="rgba(35,64,110,.16)"/>${inner}</svg>`}
+const PART_ART={
+pushbutton:pArt(`${pBox(28,26,144,96,"#cfd9e4",14)}${[42,158].map(x=>[40,108].map(y=>pScr(x,y)).join("")).join("")}
+<circle cx="70" cy="66" r="27" fill="#2b3442"/><circle cx="70" cy="66" r="20" fill="#2fae4e"/><ellipse cx="62" cy="57" rx="8" ry="5" fill="#7fe08f"/>
+<circle cx="130" cy="66" r="27" fill="#2b3442"/><circle cx="130" cy="66" r="20" fill="#e63946"/><ellipse cx="122" cy="57" rx="8" ry="5" fill="#ff9aa5"/>
+${pT(70,108,"SB1 启动",10)}${pT(130,108,"SB2 停止",10)}`,"绿色启动按钮和红色停止按钮"),
+estop:pArt(`<rect x="42" y="30" width="116" height="92" rx="14" fill="#ffd60a" stroke="#d9a400" stroke-width="2"/>
+<circle cx="100" cy="72" r="40" fill="#2b3442"/><circle cx="100" cy="72" r="33" fill="#d90429"/><ellipse cx="86" cy="56" rx="13" ry="8" fill="#ff7b8a"/>
+<path d="M76 96 a30 30 0 0 0 44 4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M120 92 l2 10 -10-3z" fill="#fff"/>
+${pT(100,44,"急停 EMERGENCY",10,"#7a5200",900)}`,"黄色底座上的红色蘑菇头急停按钮"),
+selector:pArt(`${pBox(45,24,110,104,"#e8edf3",14)}<circle cx="100" cy="72" r="38" fill="#fff" stroke="#9fb0c2" stroke-width="2"/>
+${pT(66,52,"手动",10)}${pT(100,40,"0",12)}${pT(136,52,"自动",10)}
+<g transform="rotate(42 100 72)"><rect x="88" y="40" width="24" height="52" rx="11" fill="#2b3442"/><rect x="96" y="44" width="8" height="20" rx="4" fill="#ffd166"/></g>
+<circle cx="100" cy="72" r="9" fill="#57657a"/>${pT(100,120,"SA 转换开关",10)}`,"带手动零自动档位的转换开关旋钮"),
+lamp:pArt(`${pBox(24,44,152,72,"#cfd9e4",14)}
+${[[58,"#2fae4e","#8ff0a4","运行"],[100,"#e63946","#ff9aa5","故障"],[142,"#f59e0b","#ffd98a","待机"]].map(a=>`
+<circle cx="${a[0]}" cy="76" r="24" fill="#2b3442"/><circle cx="${a[0]}" cy="76" r="17" fill="${a[1]}"/><ellipse cx="${a[0]-6}" cy="68" rx="6" ry="4" fill="${a[2]}"/>${pT(a[0],108,a[3],10)}`).join("")}`,"绿红黄三色指示灯"),
+buzzer:pArt(`<rect x="66" y="104" width="68" height="24" rx="6" fill="#2b3442"/>
+<path d="M74 104 v-34 a26 26 0 0 1 52 0 v34z" fill="#e63946"/><path d="M84 104 v-30 a16 16 0 0 1 12-15 v45z" fill="#ff7b8a"/>
+${[78,90,102,114].map(y=>`<path d="M70 ${y}h60" stroke="#b02334" stroke-width="3"/>`).join("")}
+${[40,160].map(x=>`<path d="M${x} 52 q${x<100?-12:12} 18 0 36" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/>`).join("")}
+${pT(100,142,"HA 声光报警",10)}`,"红色声光报警灯"),
+contactor:pArt(`${pBox(52,18,96,112,"#eef1f5",8)}<rect x="52" y="18" width="96" height="26" rx="8" fill="#d7dee8"/>
+${[68,100,132].map((x,i)=>pScr(x,31)+pT(x,14,["1L1","3L2","5L3"][i],9)).join("")}
+<rect x="66" y="54" width="68" height="34" rx="5" fill="#fff" stroke="#b8c4d4"/>${pT(100,69,"KM",16,"#1d4ed8",900)}${pT(100,83,"AC-3  25A",9,"#68758a")}
+<rect x="86" y="94" width="28" height="12" rx="3" fill="#f59e0b"/>
+${[72,128].map((x,i)=>pScr(x,118)+pT(x,140,["A1","A2"][i],9)).join("")}`,"交流接触器，上有主触点端子下有线圈端子"),
+thermal:pArt(`${pBox(56,22,88,106,"#e8edf3",8)}<rect x="56" y="22" width="88" height="20" rx="8" fill="#cbd5e1"/>
+${[72,100,128].map(x=>pScr(x,32)).join("")}
+<circle cx="86" cy="70" r="19" fill="#fff" stroke="#9fb0c2" stroke-width="2"/><path d="M86 70 L97 58" stroke="#e63946" stroke-width="4" stroke-linecap="round"/>${pT(86,100,"电流刻度",9)}
+<rect x="114" y="56" width="18" height="26" rx="5" fill="#e63946"/>${pT(123,96,"复位",9)}
+${pT(100,120,"FR  95-96 常闭",10)}`,"热继电器，带电流调节旋钮和红色复位按钮"),
+relay:pArt(`<rect x="48" y="108" width="104" height="20" rx="5" fill="#2b3442"/>
+${[62,82,102,122,142].map(x=>`<rect x="${x-4}" y="126" width="8" height="10" fill="#c8a24a"/>`).join("")}
+<rect x="56" y="24" width="88" height="86" rx="10" fill="rgba(170,215,245,.45)" stroke="#7fb3d9" stroke-width="2.5"/>
+<rect x="68" y="66" width="34" height="36" rx="4" fill="#b87333"/>${[74,82,90,98].map(x=>`<path d="M${x} 66v36" stroke="#8a5220" stroke-width="3"/>`).join("")}
+<path d="M102 60 L132 40 M132 40 h6 M106 84 h30" stroke="#57657a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="126" cy="92" r="6" fill="#e63946"/>${pT(100,18,"KA 中间继电器",10)}`,"透明外壳的中间继电器，能看见线圈"),
+timer:pArt(`${pBox(50,20,100,108,"#eef1f5",9)}<circle cx="100" cy="64" r="30" fill="#fff" stroke="#9fb0c2" stroke-width="2"/>
+${[0,60,120,180,240,300].map(a=>`<circle cx="${100+23*Math.sin(a*Math.PI/180)}" cy="${64-23*Math.cos(a*Math.PI/180)}" r="2.4" fill="#68758a"/>`).join("")}
+<path d="M100 64 L116 48" stroke="#2b3442" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="64" r="7" fill="#f59e0b"/>
+<circle cx="70" cy="106" r="5" fill="#2fae4e"/>${pT(112,110,"KT  0-30s",11)}`,"带时间刻度旋钮的时间继电器"),
+counter:pArt(`${pBox(38,34,124,80,"#2b3442",10)}<rect x="52" y="48" width="96" height="34" rx="5" fill="#c8f7c5"/>
+${pT(100,73,"00125",24,"#14532d",900)}
+${[66,100,134].map(x=>`<rect x="${x-13}" y="90" width="26" height="13" rx="4" fill="#57657a"/>`).join("")}
+${pT(100,128,"KC 计数器",10)}`,"数显计数器显示一百二十五"),
+ssr:pArt(`<rect x="42" y="34" width="116" height="84" rx="8" fill="#3a4452"/>
+${[54,70,86,102,118,134].map(x=>`<rect x="${x}" y="22" width="8" height="22" rx="3" fill="#8a97a8"/>`).join("")}
+<rect x="58" y="52" width="84" height="30" rx="5" fill="#fff"/>${pT(100,66,"SSR 固态继电器",11,"#1d4ed8",900)}${pT(100,78,"无触点 · 静音",9,"#68758a")}
+<circle cx="72" cy="100" r="5" fill="#e63946"/>${[96,124].map((x,i)=>pScr(x,100)+pT(x,128,["3+","4-"][i],9)).join("")}`,"带散热片的固态继电器"),
+photo:pArt(`<rect x="24" y="58" width="76" height="34" rx="15" fill="#2b6cb0"/>
+${[38,50,62].map(x=>`<path d="M${x} 58v34" stroke="#1d4e7a" stroke-width="4"/>`).join("")}
+<circle cx="100" cy="75" r="13" fill="#173a5e"/><circle cx="100" cy="75" r="7" fill="#ff4757"/>
+<path d="M112 75 H162" stroke="#ff4757" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>
+<rect x="164" y="50" width="12" height="50" rx="3" fill="#e8edf3" stroke="#9fb0c2" stroke-width="2"/>
+<path d="M24 84 q-12 22 8 34" stroke="#2b3442" stroke-width="5" fill="none"/>${pT(84,36,"光电传感器",11)}${pT(170,118,"反光板",9)}`,"圆柱形光电传感器发出红光射向反光板"),
+prox:pArt(`<rect x="30" y="56" width="84" height="38" rx="8" fill="#b8c4d4" stroke="#7c8a9c" stroke-width="2"/>
+${[44,56,68,80].map(x=>`<path d="M${x} 56v38" stroke="#8a97a8" stroke-width="4"/>`).join("")}
+<rect x="104" y="60" width="16" height="30" rx="4" fill="#57657a"/><circle cx="96" cy="66" r="4" fill="#ffd60a"/>
+${[132,144,156].map((x,i)=>`<path d="M${x} 58 a24 24 0 0 1 0 34" stroke="#3a86ff" stroke-width="3.5" fill="none" opacity="${1-i*.28}"/>`).join("")}
+<rect x="168" y="48" width="14" height="54" rx="3" fill="#8a97a8"/><path d="M30 86 q-14 24 6 36" stroke="#2b3442" stroke-width="5" fill="none"/>
+${pT(88,38,"接近开关",11)}${pT(175,118,"金属",9)}`,"接近开关感应前方的金属板"),
+limit:pArt(`${pBox(52,62,76,58,"#e8a13d",9)}${[66,114].map(x=>pScr(x,106)).join("")}
+<circle cx="90" cy="66" r="13" fill="#2b3442"/><path d="M96 58 L148 26" stroke="#57657a" stroke-width="9" stroke-linecap="round"/>
+<circle cx="154" cy="23" r="14" fill="#2b3442"/><circle cx="154" cy="23" r="6" fill="#aeb9c6"/>
+<rect x="70" y="80" width="40" height="18" rx="4" fill="#fff"/>${pT(90,93,"SQ",12,"#b45309",900)}
+<path d="M66 120 q-6 12 8 16" stroke="#2b3442" stroke-width="5" fill="none"/>${pT(90,50,"行程开关",11)}`,"带滚轮摆杆的行程开关"),
+encoder:pArt(`<circle cx="92" cy="74" r="46" fill="#3a4452"/><circle cx="92" cy="74" r="36" fill="#57657a"/>
+${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${92+27*Math.cos(a*Math.PI/180)}" cy="${74+27*Math.sin(a*Math.PI/180)}" r="3.4" fill="#cbd5e1"/>`).join("")}
+<circle cx="92" cy="74" r="13" fill="#c8a24a"/><rect x="88" y="70" width="8" height="8" fill="#7a5a1e"/>
+<path d="M128 102 q34 14 30 34" stroke="#2b3442" stroke-width="6" fill="none" stroke-linecap="round"/>
+${pT(92,18,"编码器 A/B/Z",11)}`,"圆形编码器带转轴和电缆"),
+temp:pArt(`<rect x="34" y="30" width="52" height="44" rx="9" fill="#57657a"/><rect x="44" y="40" width="32" height="18" rx="3" fill="#c8f7c5"/>${pT(60,54,"86°C",11,"#14532d",900)}
+<path d="M72 74 q10 30 34 34" stroke="#2b3442" stroke-width="5" fill="none"/>
+<path d="M104 108 L168 66" stroke="#aeb9c6" stroke-width="9" stroke-linecap="round"/><path d="M104 108 L168 66" stroke="#e8edf3" stroke-width="4" stroke-linecap="round"/>
+<circle cx="172" cy="63" r="7" fill="#e63946"/>${pT(118,128,"Pt100 / 热电偶探头",10)}`,"温度传感器探头和显示表头"),
+fuse:pArt(`<rect x="30" y="112" width="140" height="12" rx="4" fill="#8a97a8"/>
+${pBox(58,34,84,82,"#e8edf3",9)}<rect x="76" y="46" width="48" height="44" rx="8" fill="rgba(170,215,245,.5)" stroke="#7fb3d9" stroke-width="2"/>
+<path d="M84 68 h10 l6-9 8 18 6-9 h10" stroke="#e63946" stroke-width="3.5" fill="none"/>
+${[72,128].map(x=>pScr(x,104)).join("")}${pT(100,28,"FU 熔断器 10A",11)}`,"导轨式熔断器座里装着熔芯"),
+breaker:pArt(`<rect x="24" y="118" width="152" height="11" rx="4" fill="#8a97a8"/>
+${pBox(70,16,60,104,"#f2f4f7",8)}<rect x="82" y="30" width="36" height="24" rx="4" fill="#fff" stroke="#b8c4d4"/>${pT(100,47,"C32",14,"#2b3442",900)}
+<rect x="90" y="62" width="20" height="34" rx="6" fill="#2b3442" transform="rotate(-14 100 79)"/><rect x="86" y="58" width="12" height="10" rx="2" fill="#2fae4e"/>
+${pScr(100,108)}${pT(100,140,"QF 断路器",10)}`,"导轨式小型断路器带拨动手柄"),
+rcd:pArt(`<rect x="18" y="118" width="164" height="11" rx="4" fill="#8a97a8"/>
+${pBox(46,16,108,104,"#f2f4f7",8)}<rect x="58" y="28" width="58" height="30" rx="4" fill="#fff" stroke="#b8c4d4"/>
+${pT(87,42,"RCD 漏保",11,"#1d4ed8",900)}${pT(87,54,"30mA 0.1s",9,"#68758a")}
+<rect x="126" y="30" width="18" height="26" rx="5" fill="#f59e0b"/>${pT(135,50,"T",12,"#fff",900)}
+<rect x="88" y="66" width="22" height="36" rx="6" fill="#2b3442" transform="rotate(-14 99 84)"/>
+${[72,128].map(x=>pScr(x,110)).join("")}`,"漏电保护器带黄色试验按钮"),
+isolator:pArt(`<rect x="34" y="104" width="132" height="20" rx="6" fill="#3a4452"/>
+${[58,142].map(x=>`<rect x="${x-13}" y="72" width="26" height="36" rx="5" fill="#c8a24a"/>`+pScr(x,88)).join("")}
+<path d="M58 76 L128 30" stroke="#b87333" stroke-width="11" stroke-linecap="round"/><circle cx="58" cy="76" r="9" fill="#7a4a21"/>
+<rect x="122" y="16" width="34" height="17" rx="8" fill="#e63946" transform="rotate(-33 139 24)"/>
+${pT(100,142,"QS 隔离开关（拉开状态）",10)}`,"刀闸式隔离开关处于拉开状态"),
+ct:pArt(`<rect x="92" y="8" width="16" height="104" fill="#b87333"/><rect x="92" y="8" width="6" height="104" fill="#d99a55"/>
+<circle cx="100" cy="72" r="44" fill="#2b4a73"/><circle cx="100" cy="72" r="44" fill="none" stroke="#173a5e" stroke-width="3"/>
+<circle cx="100" cy="72" r="20" fill="#dcebf9"/>
+${[76,124].map((x,i)=>pScr(x,122)+pT(x,142,["S1","S2"][i],9)).join("")}
+${pT(100,32,"TA",13,"#fff",900)}`,"电流互感器套在铜排上"),
+transformer:pArt(`<rect x="48" y="30" width="104" height="84" rx="8" fill="#57657a"/>
+${[58,70,82,118,130,142].map(x=>`<path d="M${x} 34v76" stroke="#3a4452" stroke-width="4"/>`).join("")}
+<rect x="84" y="44" width="32" height="56" rx="5" fill="#b87333"/>${[90,97,104,111].map(x=>`<path d="M${x} 44v56" stroke="#8a5220" stroke-width="3"/>`).join("")}
+${[64,136].map((x,i)=>pScr(x,124)+pT(x,142,["220V进","24V出"][i],9)).join("")}
+${pT(100,22,"T 控制变压器",11)}`,"控制变压器铁芯和铜线圈"),
+motor:pArt(`<rect x="52" y="42" width="92" height="70" rx="16" fill="#2563eb"/>
+${[64,78,92,106,120,134].map(x=>`<path d="M${x} 46v62" stroke="#1d4ed8" stroke-width="6"/>`).join("")}
+<path d="M52 48 a40 35 0 0 0 0 58z" fill="#1e40af"/><circle cx="44" cy="77" r="9" fill="#93c5fd"/>
+<rect x="144" y="70" width="34" height="13" rx="4" fill="#aeb9c6"/><rect x="80" y="22" width="42" height="24" rx="6" fill="#1e40af"/>${pT(101,38,"U V W",10,"#fff",900)}
+<path d="M62 112 h24 l6 14 H56zM116 112h24l6 14h-36z" fill="#1e3a5f"/>${pT(100,142,"M 三相异步电机",10)}`,"蓝色三相异步电机带散热筋和转轴"),
+vfd:pArt(`${pBox(56,12,88,122,"#3a4452",10)}<rect x="70" y="24" width="60" height="26" rx="4" fill="#c8f7c5"/>${pT(100,42,"50.0 Hz",14,"#14532d",900)}
+<circle cx="100" cy="72" r="15" fill="#57657a"/><path d="M100 72 L109 62" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+${[78,100,122].map(x=>`<rect x="${x-9}" y="94" width="18" height="11" rx="3" fill="#57657a"/>`).join("")}
+${pT(100,124,"R S T → U V W",10,"#cbd5e1")}`,"变频器带显示屏和调速旋钮"),
+servo:pArt(`${pBox(34,20,62,108,"#e8edf3",9)}<rect x="44" y="32" width="42" height="22" rx="4" fill="#2b3442"/>${pT(65,47,"rdy",12,"#7fe08f",900)}
+<circle cx="65" cy="74" r="12" fill="#cbd5e1" stroke="#8a97a8" stroke-width="2"/>
+${[84,96,108].map(y=>`<path d="M46 ${y}h38" stroke="#b8c4d4" stroke-width="4"/>`).join("")}
+<path d="M96 92 q26 4 34-8" stroke="#e63946" stroke-width="5" fill="none"/><path d="M96 108 q28 8 38-4" stroke="#2b3442" stroke-width="5" fill="none"/>
+<rect x="130" y="58" width="44" height="52" rx="10" fill="#2563eb"/><rect x="174" y="79" width="18" height="10" fill="#aeb9c6"/>
+${pT(65,142,"伺服驱动器",9)}${pT(152,126,"伺服电机",9)}`,"伺服驱动器连接伺服电机"),
+plc:pArt(`${pBox(22,34,156,84,"#dfe6ee",10)}<rect x="22" y="34" width="156" height="24" rx="10" fill="#b9c9da"/>
+${[40,62,84,106,128,150].map(x=>pScr(x,46)).join("")}
+<rect x="36" y="70" width="62" height="34" rx="5" fill="#fff" stroke="#b8c4d4"/>${pT(67,86,"CPU",15,"#0f766e",900)}${pT(67,99,"S7-1200 类",8,"#68758a")}
+<circle cx="118" cy="78" r="5" fill="#2fae4e"/><circle cx="134" cy="78" r="5" fill="#f59e0b"/>${pT(126,94,"RUN",8)}
+<rect x="146" y="86" width="22" height="18" rx="3" fill="#2b3442"/>${pT(157,99,"网口",7,"#fff")}
+${pT(100,132,"PLC 主机 · 大脑",10)}`,"PLC主机模块带指示灯和网口"),
+di:pArt(`${pBox(58,14,84,122,"#dfe6ee",9)}<rect x="58" y="14" width="84" height="20" rx="9" fill="#0f766e"/>${pT(100,28,"DI 输入",11,"#fff",900)}
+${[0,1,2,3].map(i=>`<circle cx="78" cy="${52+i*20}" r="5" fill="${i<2?"#2fae4e":"#cbd5e1"}"/>${pT(102,56+i*20,"I0."+i,10)}${pScr(128,52+i*20)}`).join("")}`,"数字量输入模块带通道指示灯"),
+do:pArt(`${pBox(58,14,84,122,"#dfe6ee",9)}<rect x="58" y="14" width="84" height="20" rx="9" fill="#b45309"/>${pT(100,28,"DO 输出",11,"#fff",900)}
+${[0,1,2,3].map(i=>`<circle cx="78" cy="${52+i*20}" r="5" fill="${i===0?"#f59e0b":"#cbd5e1"}"/>${pT(102,56+i*20,"Q0."+i,10)}${pScr(128,52+i*20)}`).join("")}`,"数字量输出模块带通道指示灯"),
+analog:pArt(`${pBox(58,14,84,122,"#dfe6ee",9)}<rect x="58" y="14" width="84" height="20" rx="9" fill="#6d28d9"/>${pT(100,28,"AI / AO",11,"#fff",900)}
+<path d="M68 78 q10-26 20 0 t20 0 t20 0" stroke="#8b5cf6" stroke-width="4" fill="none"/>
+${pT(100,104,"4-20mA",11,"#6d28d9",900)}${pT(100,122,"0-10V",10,"#68758a")}`,"模拟量模块显示波形和信号范围"),
+psu:pArt(`<rect x="24" y="120" width="152" height="11" rx="4" fill="#8a97a8"/>
+${pBox(52,20,96,102,"#cbd5e1",8)}${[64,78,92,106,120,134].map(x=>`<path d="M${x} 28v52" stroke="#8a97a8" stroke-width="5"/>`).join("")}
+<rect x="64" y="86" width="72" height="24" rx="4" fill="#fff"/>${pT(100,102,"24V DC",13,"#1d4ed8",900)}
+<circle cx="66" cy="70" r="4" fill="#2fae4e"/>`,"导轨式开关电源输出二十四伏直流"),
+hmi:pArt(`<rect x="30" y="22" width="140" height="96" rx="12" fill="#2b3442"/><rect x="40" y="32" width="120" height="76" rx="7" fill="#e0f2fe"/>
+<rect x="48" y="40" width="62" height="14" rx="4" fill="#3a86ff"/><rect x="48" y="62" width="40" height="34" rx="5" fill="#fff" stroke="#b8c4d4"/>
+<circle cx="68" cy="79" r="11" fill="none" stroke="#2fae4e" stroke-width="5"/>
+<rect x="98" y="62" width="52" height="15" rx="7" fill="#2fae4e"/>${pT(124,73,"启动",9,"#fff",900)}
+<rect x="98" y="83" width="52" height="15" rx="7" fill="#e63946"/>${pT(124,94,"停止",9,"#fff",900)}
+<path d="M84 118 h32 l8 16 H76z" fill="#57657a"/>`,"触摸屏显示启动停止界面"),
+terminal:pArt(`<rect x="16" y="106" width="168" height="12" rx="4" fill="#8a97a8"/>
+${[0,1,2,3,4,5].map(i=>{const x=28+i*25,c=i===5?"#a3c614":i===4?"#3a86ff":"#d7dee8";return `<rect x="${x}" y="52" width="22" height="56" rx="5" fill="${c}" stroke="#8a97a8" stroke-width="1.6"/>${pScr(x+11,66)}<path d="M${x+11} 52 q0-22 ${i%2?12:-10} -30" stroke="${["#eab308","#2fae4e","#e63946","#3a86ff","#2563eb","#65a30d"][i]}" stroke-width="4" fill="none"/>`}).join("")}
+${pT(100,138,"XT 端子排 · 黄绿是地线",10)}`,"一排接线端子插在导轨上"),
+cable:pArt(`<path d="M30 118 C60 70 70 54 104 40" stroke="#2b3442" stroke-width="17" fill="none" stroke-linecap="round"/>
+${[["#eab308",0],["#2fae4e",14],["#e63946",28],["#3a86ff",42]].map(a=>`<path d="M104 40 q34-14 52 ${a[1]-8}" stroke="${a[0]}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="${158}" cy="${32+a[1]}" r="5" fill="#d99a55"/>`).join("")}
+${pT(62,132,"电缆剥开：黄 绿 红 蓝",10)}`,"电缆剥开露出黄绿红蓝四根线"),
+multimeter:pArt(`<rect x="62" y="12" width="76" height="118" rx="20" fill="#f5b301"/><rect x="72" y="22" width="56" height="102" rx="14" fill="#2b3442"/>
+<rect x="80" y="30" width="40" height="24" rx="4" fill="#c8f7c5"/>${pT(100,47,"220.0",13,"#14532d",900)}
+<circle cx="100" cy="86" r="21" fill="#57657a"/><path d="M100 86 L112 72" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+<circle cx="84" cy="116" r="5" fill="#111"/><circle cx="116" cy="116" r="5" fill="#e63946"/>
+<path d="M84 121 q-34 16-44-8 M116 121 q34 16 44-8" stroke="#111" stroke-width="4" fill="none"/><path d="M116 121 q34 16 44-8" stroke="#e63946" stroke-width="4" fill="none"/>`,"黄色万用表带红黑表笔"),
+tester:pArt(`<g transform="rotate(32 100 74)"><rect x="86" y="30" width="28" height="76" rx="13" fill="rgba(255,209,102,.75)" stroke="#d9a400" stroke-width="2.5"/>
+<rect x="96" y="106" width="8" height="30" fill="#aeb9c6"/><path d="M96 136 h8 l-4 10z" fill="#57657a"/>
+<circle cx="100" cy="62" r="9" fill="#ff4757"/><rect x="90" y="18" width="20" height="14" rx="5" fill="#c8a24a"/></g>
+${[52,148].map(x=>`<path d="M${x} 44 q${x<100?-10:10} 14 0 28" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/>`).join("")}
+${pT(100,142,"验电器 · 亮了就是有电",10)}`,"透明验电笔亮起红光"),
+gloves:pArt(`<path d="M62 128 V66 a13 13 0 0 1 26 0 V52 a11 11 0 0 1 22 0 v34 q14-8 20 4 q5 12-8 22 l-14 16z" fill="#f97316" stroke="#c2410c" stroke-width="2.5" transform="translate(-22 0)"/>
+<path d="M62 128 V66 a13 13 0 0 1 26 0 V52 a11 11 0 0 1 22 0 v34 q14-8 20 4 q5 12-8 22 l-14 16z" fill="#fb923c" stroke="#c2410c" stroke-width="2.5" transform="translate(38 4) scale(.94)"/>
+${pT(100,144,"绝缘手套",10)}`,"一双橙色绝缘手套"),
+helmet:pArt(`<path d="M42 82 a58 48 0 0 1 116 0z" fill="#ffd60a"/><rect x="30" y="80" width="140" height="14" rx="7" fill="#f5b301"/>
+<rect x="90" y="28" width="20" height="34" rx="9" fill="#f5b301"/><ellipse cx="72" cy="56" rx="16" ry="8" fill="#ffe873"/>
+<path d="M58 124 v-18 h34 v10 q26 2 30 12 v6z" fill="#2b3442"/><rect x="52" y="130" width="76" height="8" rx="4" fill="#111827"/>
+${pT(150,124,"绝缘鞋",10)}`,"黄色安全帽和绝缘鞋"),
+tools:pArt(`<g transform="rotate(24 66 74)"><rect x="54" y="58" width="24" height="58" rx="11" fill="#e63946"/><rect x="54" y="58" width="24" height="18" rx="9" fill="#ffd60a"/>
+<rect x="62" y="16" width="8" height="44" fill="#aeb9c6"/><path d="M62 16 h8 l-4-10z" fill="#57657a"/></g>
+<path d="M126 26 q24 8 22 30 l-14 8 q-14-18-8-38z" fill="#57657a"/><circle cx="132" cy="72" r="8" fill="#2b3442"/>
+<path d="M128 78 L104 126 M140 78 L164 126" stroke="#2563eb" stroke-width="13" stroke-linecap="round"/>
+${pT(58,140,"绝缘螺丝刀",9)}${pT(140,142,"压线钳",9)}`,"绝缘螺丝刀和压线钳")
+};
+/* ---------- 元器件数据：名称 / 符号 / 作用 / 接线 / 记住 ---------- */
+const PARTS=[
+{k:"pushbutton",n:"按钮开关",c:"SB",cat:"操作指示",d:"按一下给一个信号，松手就恢复",use:"启动、停止、点动都靠它。绿色多是启动（常开：平时断开，按下接通），红色多是停止（常闭：平时接通，按下断开）。",wire:"接 PLC 输入 I：一端接 24V，另一端接 I 点。触点编号常见 13-14 是常开，11-12 是常闭，看按钮屁股上的标注。",tip:"启动用常开、停止用常闭。停止回路断线时机器会自己停，这叫安全。",kw:"启动停止常开常闭sb"},
+{k:"estop",n:"急停按钮",c:"SB（常闭）",cat:"操作指示",d:"出事一拍，整机立刻停",use:"蘑菇头大红按钮，拍下去锁住不弹回，旋转一下才复位。危险时不用找小按钮，一巴掌拍下去。",wire:"常闭触点串进控制回路或 PLC 输入。好几处急停就串联，任何一个拍下全停。",tip:"急停不是普通停止，复位前先确认危险解除，再旋转复位、重新启动。",kw:"蘑菇头紧急停止安全"},
+{k:"selector",n:"转换开关",c:"SA",cat:"操作指示",d:"旋到哪档，就保持哪种模式",use:"手动 / 停止 / 自动、正转 / 反转、本地 / 远程，靠它切换。和按钮不同，旋过去就停在那档。",wire:"每个档位对应一组触点，分别接 PLC 不同输入点，程序读到哪档就按哪种模式跑。",tip:"先看面板上的档位字再动手，自动档下机器可能自己动。",kw:"旋钮手动自动档位sa"},
+{k:"lamp",n:"指示灯",c:"HL",cat:"操作指示",d:"用颜色告诉你机器状态",use:"绿=运行，红=故障/停止，黄=待机/警告。一眼看清，不用猜。",wire:"并联在被指示的回路两端，或由 PLC 输出 Q 驱动：一端接 Q，另一端接 0V（注意灯的电压 24V 还是 220V）。",tip:"灯不亮不等于没电，灯泡/LED 也会坏，验电要用验电器。",kw:"信号灯红绿灯hl"},
+{k:"buzzer",n:"蜂鸣器 / 声光报警",c:"HA",cat:"操作指示",d:"出故障时又响又闪，喊人来",use:"故障、缺料、计数满、开门提醒时报警。吵是故意的，怕你听不见。",wire:"和指示灯一样接 PLC 输出 Q。声音太吵的场合可加消音按钮，但故障没排除前报警灯要留着。",tip:"听见报警先看故障指示和触摸屏提示，别只想着关声音。",kw:"报警灯喇叭ha"},
+{k:"contactor",n:"交流接触器",c:"KM",cat:"继电器类",d:"用小电流开关大电流的「电动开关」",use:"线圈通电，里面的触点就吸合，电机的大电流从主触点过。PLC 只指挥线圈，不直接扛电机电流。",wire:"主触点 1L1/3L2/5L3 进电，2T1/4T2/6T3 出去接电机；线圈 A1/A2 接控制电源；辅助常开 13-14 做自锁，常闭 21-22 做互锁。",tip:"选型看额定电流和线圈电压（220V 还是 24V），接错线圈电压会烧。",kw:"km吸合线圈自锁互锁电机开关"},
+{k:"thermal",n:"热继电器",c:"FR",cat:"继电器类",d:"电机过载发热时，自动断开保护",use:"电机电流太大、时间太长，它里面的双金属片受热弯曲，顶开常闭触点，接触器掉电停机。",wire:"主回路串在接触器和电机之间（常直接插在接触器下面）；常闭 95-96 串进控制回路，常开 97-98 接报警。旋钮调到电机额定电流。",tip:"它防过载，不防短路。短路靠熔断器/断路器，两个都要有。",kw:"过载保护fr双金属片"},
+{k:"relay",n:"中间继电器",c:"KA",cat:"继电器类",d:"信号的「传话筒」和放大器",use:"触点多、个头小。PLC 输出不够用、电压等级不一样、一个信号要控制好几处时，用它中转。",wire:"线圈接信号（看底座图，常见 13/14 或 A1/A2），触点分常开常闭几组，分别接要控制的回路。插在底座上，坏了拔下来换。",tip:"它只能带小负载，带电机要用接触器，别拿它当接触器使。",kw:"ka小型继电器my2n"},
+{k:"timer",n:"时间继电器",c:"KT",cat:"继电器类",d:"等一会儿，再动作",use:"通电后不马上接通，数完设定的时间才动作。延时启动、星三角切换、晾干等待都用它。PLC 里对应 TON 定时器。",wire:"线圈接控制信号，延时触点接被控回路，旋钮或拨码设定时间（秒/分钟档看清）。",tip:"分清通电延时和断电延时，接线图上的触点符号不一样。",kw:"kt延时定时器ton"},
+{k:"counter",n:"计数器",c:"KC",cat:"继电器类",d:"数满设定的个数，就输出信号",use:"数产品、数圈数、定量包装。传感器每闪一下加 1，数满设定值触点动作。PLC 里对应 CTU 计数器。",wire:"脉冲输入接传感器信号，复位端接复位按钮，输出触点接停机或报警回路。",tip:"传感器信号要干净，抖动会多计数；复位方式（手动/自动）先设定好。",kw:"kc计数ctu数产品"},
+{k:"ssr",n:"固态继电器",c:"SSR",cat:"继电器类",d:"没有触点的电子开关，静音长寿",use:"内部是半导体开关，没有吸合声、不打火花，适合频繁通断，比如加热管温控。",wire:"输入端 3+/4- 接 PLC 输出（直流小信号），输出端 1/2 串进负载回路。带大电流要装散热片。",tip:"它断开时有微小漏电流，检修时不能当隔离开关用，必须断电验电。",kw:"ssr无触点加热"},
+{k:"photo",n:"光电传感器",c:"B / SQ",cat:"传感器",d:"用光束「看见」东西到没到",use:"对射、反射、漫反射三种。检测产品到位、料位、计数，不接触、反应快。",wire:"三线制最常见：棕线 +24V，蓝线 0V，黑线信号接 PLC 输入 I。分清 NPN 还是 PNP，要和 PLC 输入类型配对。",tip:"镜头脏了、强光直射都会误动作，装的时候避开阳光和反光面。",kw:"光电开关对射反射计数到位"},
+{k:"prox",n:"接近开关",c:"SQ",cat:"传感器",d:"金属靠近就感应，不用碰",use:"检测气缸到位、转轴转速、金属零件位置。电感式只认金属，电容式连塑料液体也能感应。",wire:"同样棕 +24V、蓝 0V、黑信号进 PLC 输入。感应距离一般几毫米，装太远感应不到。",tip:"周围别有大块金属靠太近，会一直误感应；螺纹安装别拧过头。",kw:"接近传感器电感式气缸磁性开关"},
+{k:"limit",n:"行程开关（限位开关）",c:"SQ",cat:"传感器",d:"被机械撞一下，就发信号",use:"小车到头、门关到位、升降到限位，靠滚轮或撞块压下触点。便宜皮实，环境再差也能用。",wire:"公共端 COM 接 24V，常开 NO 接 PLC 输入（到位信号），常闭 NC 常用于极限保护串进回路。",tip:"它要真碰到才动作，安装位置和撞块行程要留余量，别撞坏。",kw:"限位sq滚轮撞块到位"},
+{k:"encoder",n:"编码器",c:"PG / B",cat:"传感器",d:"把转动变成脉冲，测角度和速度",use:"电机转一圈发出固定个数的脉冲，PLC 数脉冲就知道转了多少、转多快。定位、测长、同步都靠它。",wire:"电源 +/−，A、B 两相脉冲接 PLC 高速输入，Z 是每圈一次的零位信号。屏蔽线要接地。",tip:"普通输入点数不了高速脉冲，必须接高速计数输入；联轴器别装偏。",kw:"脉冲测速定位abz"},
+{k:"temp",n:"温度传感器",c:"Pt100 / 热电偶",cat:"传感器",d:"把温度变成电信号",use:"Pt100 靠电阻随温度变化，热电偶靠两种金属的温差电压。加热、烘干、注塑机测温都用。",wire:"Pt100 接模拟量/温度模块，三线制能减小导线误差；热电偶分正负极，接反读数反着跑。",tip:"探头要贴紧被测物，松了测的是空气温度；型号（K 型、Pt100）要和仪表设定一致。",kw:"测温热电偶pt100探头"},
+{k:"fuse",n:"熔断器",c:"FU",cat:"保护配电",d:"电流太大就熔断，牺牲自己保电路",use:"短路或严重过载时熔体烧断切断电路。便宜、动作快，控制回路和主回路都常用。",wire:"串联在火线/每相进线里。选额定电流略大于正常工作电流，熔断后换同规格熔芯。",tip:"绝不能用铜丝代替熔芯，那等于没有保护；换熔芯前先断电并查明为什么烧。",kw:"保险丝fu熔芯短路"},
+{k:"breaker",n:"断路器（空气开关）",c:"QF",cat:"保护配电",d:"过载短路自动跳闸，还能当开关",use:"家里配电箱、控制柜总开关都是它。跳闸后排除故障，推回去就能恢复，不用换件。",wire:"上进下出（看标注）：进线接电源，出线接负载，卡在 DIN 导轨上。C 型多用于照明/控制，D 型用于电机等冲击负载。",tip:"老跳闸是电路在报警，查清原因再合闸，反复强合会烧线起火。",kw:"空开qf跳闸空气开关"},
+{k:"rcd",n:"漏电保护器",c:"RCD",cat:"保护配电",d:"漏电到人身上之前，先跳闸",use:"比较火线和零线电流，差出 30mA 就说明有电漏到别处（可能是人体），0.1 秒内断电。家里插座回路的保命闸。",wire:"火线零线都进它再出到负载，地线不经过它。每月按一次试验按钮 T，跳闸才说明它还活着。",tip:"它防触电漏电，不代替断路器的过载短路保护，常和断路器做成一体（漏保空开）。",kw:"漏保rcd触电保护试验按钮"},
+{k:"isolator",n:"隔离开关",c:"QS",cat:"保护配电",d:"检修时把电彻底隔开，看得见断口",use:"拉开后有明显断开点，确认这段电路和电源分家，检修才安心。",wire:"串在进线端，断路器之前或之后按图纸。操作前先停负载。",tip:"普通隔离开关不能带负荷拉合，会拉电弧。顺序：先停机断电，再拉隔离。",kw:"刀闸qs隔离断口"},
+{k:"ct",n:"电流互感器",c:"TA",cat:"保护配电",d:"把大电流缩小了再测量",use:"母线穿过它的圆孔，二次侧输出小电流（常见 5A）给电流表或保护装置，不用把粗线剪断接表。",wire:"一次侧就是被测导线穿孔，二次 S1/S2 接电流表。变比要和表匹配，如 100/5。",tip:"二次侧绝不能开路！开路会产生高电压伤人烧设备，拆表前先短接 S1/S2。",kw:"互感器ta变比电流表"},
+{k:"transformer",n:"控制变压器",c:"T",cat:"保护配电",d:"把 380/220V 变成控制用的低压",use:"控制回路常用 220V、110V、24V 交流，靠它从主电源降压，还能隔离干扰。",wire:"一次侧接电源（看抽头标注 380/220 别接错），二次侧出控制电压。容量要够线圈和指示灯一起用。",tip:"一次电压接错档位，二次电压成倍涨，烧一片元件。接线前核对铭牌。",kw:"变压器降压控制电源"},
+{k:"motor",n:"三相异步电机",c:"M",cat:"动力驱动",d:"把电变成转动，工厂的心脏",use:"风机、水泵、传送带、机床都靠它。通三相电，定子产生旋转磁场拖着转子转。",wire:"U/V/W 三根接接触器或变频器，任意调换两根就反转；外壳接 PE 地线。接线盒里星形/三角形接法看铭牌（380V 常用星形或三角形按铭牌）。",tip:"铭牌的电压、电流、接法是圣旨。缺相运行会烧电机，要有热继电器或综合保护。",kw:"电动机马达m星三角反转"},
+{k:"vfd",n:"变频器",c:"VFD / UZ",cat:"动力驱动",d:"改变频率，让电机调速软启动",use:"风机水泵节能、传送带调速、启动不冲击电网。频率调低转速就慢，还能保护电机。",wire:"R/S/T 接电源进线，U/V/W 接电机，PE 接地；启停和调速信号接控制端子或通讯。进出线绝不能接反。",tip:"断电后内部电容还有电，等几分钟再开盖；参数（电机功率、电流）先设对再运行。",kw:"变频调速软启动rstuvw"},
+{k:"servo",n:"伺服驱动器 + 伺服电机",c:"—",cat:"动力驱动",d:"指哪打哪的精确定位动力",use:"走多少角度、停在哪一点都精确控制，带编码器反馈。数控、机械手、包装机常用。",wire:"驱动器接电源和 PLC 脉冲/通讯指令，动力线和编码器线分别接伺服电机，屏蔽接地。",tip:"编码器线和动力线别混插；参数和电机型号要匹配，乱设会抖动飞车。",kw:"伺服定位脉冲驱动器"},
+{k:"plc",n:"PLC 主机（CPU）",c:"PLC",cat:"PLC与接线",d:"自动化设备的大脑，按程序指挥全场",use:"读按钮传感器，跑梯形图程序，指挥接触器、指示灯、变频器。西门子 S7-1200 就是这一类。",wire:"L+/M 接 24V 电源，I 点接输入信号，Q 点接输出负载，网口接电脑下载程序或连触摸屏。",tip:"下载程序前确认设备安全；RUN/STOP 指示灯是判断它活没活的第一眼。",kw:"cpu主机s7-1200大脑梯形图"},
+{k:"di",n:"数字量输入模块",c:"DI",cat:"PLC与接线",d:"把按钮传感器的开关信号收进 PLC",use:"只有 0 和 1：通了是 1，断了是 0。按钮、限位、接近开关都进这里。主机点不够就加模块扩展。",wire:"信号线接 I 通道，公共端 COM 接 0V 或 24V（看源型/漏型）。通道小灯亮说明信号到了。",tip:"查故障先看模块小灯：灯不亮查外部接线和传感器，灯亮程序没反应查程序。",kw:"di输入模块i点"},
+{k:"do",n:"数字量输出模块",c:"DO",cat:"PLC与接线",d:"把 PLC 的命令发出去驱动负载",use:"驱动接触器线圈、指示灯、电磁阀、中间继电器。分继电器输出（交直流都能）和晶体管输出（直流、快）。",wire:"Q 通道接负载一端，负载另一端接电源公共端。感性负载（线圈）要加续流/浪涌吸收保护触点。",tip:"输出点电流有限，大负载先过中间继电器或接触器，别直接硬带。",kw:"do输出模块q点"},
+{k:"analog",n:"模拟量模块",c:"AI / AO",cat:"PLC与接线",d:"处理连续变化的量：温度压力流量",use:"数字量只有有/无，模拟量是「多少」：4-20mA、0-10V 对应温度压力的实际数值。AI 是读进来，AO 是发出去调阀门变频器。",wire:"传感器信号接 AI 通道并共地，屏蔽线单端接地抗干扰；量程换算在程序里做（4mA 对应下限，20mA 对应上限）。",tip:"读数乱跳多半是干扰或接地问题；4mA 起步的好处是断线能检测（0mA 就是断了）。",kw:"ai模拟量4-20ma温度压力"},
+{k:"psu",n:"开关电源",c:"PS",cat:"PLC与接线",d:"把 220V 交流变成 24V 直流喂 PLC",use:"PLC、传感器、触摸屏大多吃 24V 直流，全靠它供电。柜子里那个带散热孔的铁盒子。",wire:"L/N/PE 接 220V 进线，V+/V- 出 24V 分到各设备。选功率留余量，输出电压可用小旋钮微调。",tip:"24V 正负别接反，接反轻则不工作重则烧模块；通电前用万用表量一下。",kw:"24v电源直流ps"},
+{k:"hmi",n:"触摸屏",c:"HMI",cat:"PLC与接线",d:"人和机器对话的屏幕",use:"看状态、改参数、点启动停止、查报警记录。操作工不用懂程序，看屏就行。",wire:"24V 供电，网线或串口连 PLC。画面在电脑上组态好下载进去，按钮对应 PLC 里的地址。",tip:"屏上按钮是软的，急停必须是硬的实物按钮，不能只靠触摸屏。",kw:"触摸屏hmi人机界面"},
+{k:"terminal",n:"端子排",c:"XT",cat:"PLC与接线",d:"电线进出柜子的「转接站」",use:"外部线先进端子排，再分到各元件。查线、改线、测量都方便，柜子也整齐。",wire:"一排卡在 DIN 导轨上，每片一个编号和图纸对应。蓝端子常作零线/0V，黄绿端子是地线 PE，短接片可把相邻端子连通。",tip:"压线要压紧，松动的端子会发热打火；线号管和图纸编号对上才好查故障。",kw:"端子xt接线排导轨"},
+{k:"cable",n:"导线与电缆",c:"—",cat:"PLC与接线",d:"电的道路，颜色就是路牌",use:"三相火线常用黄、绿、红，零线淡蓝，地线黄绿双色。传感器线棕正、蓝负、黑信号。颜色对了，查线快一半。",wire:"按电流选粗细（平方数），压接线鼻子再上端子。动力线和信号线分开走线槽，交叉尽量垂直，减少干扰。",tip:"黄绿线只能当地线，绝不能挪作他用；破皮电线直接换，别缠胶带凑合。",kw:"电线电缆颜色黄绿地线线径"},
+{k:"multimeter",n:"万用表",c:"工具",cat:"工具防护",d:"测电压电流电阻的万能体检仪",use:"查有没有电、通不通、电压对不对。电工口袋里最常用的家伙。",wire:"黑表笔插 COM，红表笔插 VΩ 孔测电压电阻，测电流换电流孔并串联进电路。先选大档位再往小调。",tip:"测电阻必须断电；测电流绝不能并联（等于短路）。用前先在已知电源上验证表是好的。",kw:"万用表测电压电阻通断"},
+{k:"tester",n:"验电器（测电笔）",c:"工具",cat:"工具防护",d:"动手前确认到底有没有电",use:"笔尖碰导体，手触笔尾金属帽，亮灯/鸣叫说明有电。断电检修的最后一道确认。",wire:"不用接线。顺序：先在带电处试它会亮，再去测要修的地方，不亮才算真没电。",tip:"低压感应电也会让它微亮，拿不准就用万用表量；验电器电压等级要够。",kw:"测电笔验电笔电笔"},
+{k:"gloves",n:"绝缘手套",c:"防护",cat:"工具防护",d:"手和电之间的绝缘墙",use:"带电作业、拉合开关、验电时戴。按电压等级分档，低压常用 0 级/00 级。",wire:"不用接线。用前卷气检查有没有破洞漏气，破了就报废；外面可套皮手套防扎。",tip:"普通劳保手套不绝缘，湿手套等于没戴。绝缘手套要定期耐压试验。",kw:"绝缘手套防护劳保"},
+{k:"helmet",n:"安全帽与绝缘鞋",c:"防护",cat:"工具防护",d:"护头、护脚，防砸防触电",use:"安全帽防坠物砸头，绝缘鞋增加人体对地绝缘，跨步电压时多一层保护。进配电室、施工现场的标配。",wire:"不用接线。安全帽系紧下颌带，绝缘鞋保持干燥清洁，鞋底破损就换。",tip:"绝缘鞋不是万能的，潮湿破损就失效；它们是最后一道防线，不能代替断电。",kw:"安全帽绝缘鞋防护"},
+{k:"tools",n:"绝缘螺丝刀与压线钳",c:"工具",cat:"工具防护",d:"拧螺丝、压线鼻子的顺手家伙",use:"绝缘柄螺丝刀防触电，压线钳把线鼻子/端子压紧在导线上，接线牢固不发热。",wire:"压线：剥线长度对准线鼻子，铜丝全进筒里，钳口选对规格压到底，拉一下不松才算好。",tip:"绝缘层破损的工具立刻停用；压不紧的接头是发热起火的常见源头。",kw:"螺丝刀压线钳剥线钳工具"}
+];
+const PART_CATS=["全部","操作指示","继电器类","传感器","保护配电","动力驱动","PLC与接线","工具防护"];
+let partCat="全部",partQuery="",filteredParts=PARTS.slice(),curPart=null;
+function renderChips(){
+  const box=$("partChips");box.innerHTML="";
+  PART_CATS.forEach(c=>{
+    const n=c==="全部"?PARTS.length:PARTS.filter(p=>p.cat===c).length;
+    const b=document.createElement("button");b.className="chip"+(c===partCat?" on":"");
+    b.textContent=c+" "+n;
+    b.onclick=()=>{partCat=c;renderChips();renderParts()};
+    box.appendChild(b);
+  });
+}
+function renderParts(){
+  const q=partQuery.trim().toLowerCase();
+  filteredParts=PARTS.filter(p=>{
+    if(partCat!=="全部"&&p.cat!==partCat)return false;
+    if(!q)return true;
+    return (p.n+p.c+p.cat+p.d+p.use+p.kw).toLowerCase().includes(q);
+  });
+  $("partFound").textContent=filteredParts.length===PARTS.length?
+    "共 "+PARTS.length+" 件，点开任意一件看详情。":
+    "找到 "+filteredParts.length+" 件（共 "+PARTS.length+" 件）";
+  $("atlasCount").textContent="共 "+PARTS.length+" 件";
+  const box=$("parts");box.innerHTML="";
+  if(!filteredParts.length){
+    box.innerHTML='<div class="emptyParts">没找到这一件。<br>换个词试试，比如「接触器」「KM」「漏保」。</div>';return;
+  }
+  filteredParts.forEach(p=>{
+    const b=document.createElement("button");b.className="part";
+    b.innerHTML='<div class="partArt">'+PART_ART[p.k]+'</div><div class="partBody"><h3>'+p.n+'</h3>'+
+      '<span class="code">符号 '+p.c+'</span><p>'+p.d+'</p></div>';
+    b.onclick=()=>openPart(p);
+    box.appendChild(b);
+  });
+}
+function openPart(p){
+  curPart=p;
+  const art=$("sheetArt");
+  art.querySelectorAll("svg").forEach(s=>s.remove());
+  art.insertAdjacentHTML("afterbegin",PART_ART[p.k]);
+  const idx=filteredParts.indexOf(p);
+  $("sheetBody").innerHTML='<h3>'+p.n+'</h3><div class="sheetMeta"><span class="catTag">'+p.cat+'</span>'+
+    '<span class="code" style="margin:0">文字符号 '+p.c+'</span></div>'+
+    '<div class="spec"><b>干什么用</b><p>'+p.use+'</p></div>'+
+    '<div class="spec"><b>线怎么接</b><p>'+p.wire+'</p></div>'+
+    '<div class="spec warn"><b>记住这一句</b><p>'+p.tip+'</p></div>'+
+    '<div class="prevNext"><button id="prevPart">← 上一件</button><button id="nextPart">下一件 →</button></div>';
+  $("sheetWrap").classList.add("show");
+  document.body.style.overflow="hidden";
+  const step=d=>{const list=filteredParts.length?filteredParts:PARTS;
+    const i=(list.indexOf(curPart)+d+list.length)%list.length;openPart(list[i]);
+    document.querySelector(".sheet").scrollTop=0;};
+  $("prevPart").onclick=()=>step(-1);
+  $("nextPart").onclick=()=>step(1);
+}
+function closePart(){$("sheetWrap").classList.remove("show");document.body.style.overflow=""}
+$("sheetClose").onclick=closePart;
+$("sheetBg").onclick=closePart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePart()});
+$("partSearch").addEventListener("input",e=>{partQuery=e.target.value;renderParts()});
+$("jumpAtlas").onclick=()=>$("atlas").scrollIntoView({behavior:"smooth"});
+$("jumpGames").onclick=()=>$("zoneBasic").scrollIntoView({behavior:"smooth"});
+$("jumpAdv").onclick=()=>$("zoneAdv").scrollIntoView({behavior:"smooth"});
+$("gameAtlasBtn").onclick=()=>{ $("backBtn").click(); setTimeout(()=>$("atlas").scrollIntoView({behavior:"smooth"}),60); };
+renderChips();renderParts();
+renderLobby();
+</script>
+<script>
+/* ===== 亮灯工厂大冒险 · PLC 24关闯关王 ===== */
+function factorySVG(){return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="夜里亮着灯的工厂和灯泡师傅">
+<defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b53"/><stop offset="1" stop-color="#3a4a7a"/></linearGradient>
+<radialGradient id="fglow"><stop offset="0" stop-color="#ffe45e" stop-opacity=".85"/><stop offset="1" stop-color="#ffe45e" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="215" fill="url(#fsky)"/>
+${[[30,26],[90,14],[160,32],[250,16],[330,30],[370,58],[60,58],[205,10]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="#fff" opacity=".85"/>`).join("")}
+<circle cx="352" cy="36" r="17" fill="#f4ecd8"/><circle cx="345" cy="31" r="14" fill="#26355f"/>
+<rect x="238" y="52" width="20" height="86" fill="#54628c"/><rect x="234" y="46" width="28" height="10" rx="3" fill="#e63946"/>
+<circle cx="248" cy="36" r="7" fill="#cfd9ea" opacity=".8"/><circle cx="258" cy="24" r="9" fill="#cfd9ea" opacity=".6"/><circle cx="272" cy="12" r="11" fill="#cfd9ea" opacity=".45"/>
+<path d="M40 138V96l52-26 52 26v42z" fill="#64739e"/><path d="M144 138V96l52-26 52 26v42z" fill="#57668f"/>
+<path d="M40 96l52-26 52 26M144 96l52-26 52 26" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round"/>
+${[58,84,110,162,188,214].map(x=>`<rect x="${x}" y="106" width="17" height="20" rx="3" fill="#ffd60a"/><path d="M${x+8.5} 106v20M${x} 116h17" stroke="#b97e00" stroke-width="2"/>`).join("")}
+<rect x="0" y="138" width="400" height="77" fill="#2b3a63"/>
+<rect x="18" y="160" width="250" height="14" rx="7" fill="#475569"/>
+${[34,70,106,142,178,214,244].map(x=>`<circle cx="${x}" cy="167" r="5" fill="#94a3b8"/>`).join("")}
+<rect x="52" y="132" width="30" height="28" rx="4" fill="#c98a4b"/><path d="M52 146h30M67 132v28" stroke="#9c652e" stroke-width="3"/>
+<rect x="150" y="132" width="30" height="28" rx="4" fill="#d99a58"/><path d="M150 146h30M165 132v28" stroke="#9c652e" stroke-width="3"/>
+<g class="critter"><circle cx="322" cy="128" r="58" fill="url(#fglow)"/>
+<circle cx="322" cy="122" r="34" fill="#ffe45e" stroke="#d9a400" stroke-width="3"/>
+<path d="M292 104a34 34 0 0 1 60 0z" fill="#ffb703"/><rect x="286" y="100" width="72" height="9" rx="4.5" fill="#e8930c"/>
+<circle cx="310" cy="124" r="4" fill="#4a3800"/><circle cx="334" cy="124" r="4" fill="#4a3800"/>
+<path d="M310 138q12 10 24 0" stroke="#4a3800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="298" cy="134" r="6" fill="#ffb3a0" opacity=".8"/><circle cx="346" cy="134" r="6" fill="#ffb3a0" opacity=".8"/>
+<rect x="308" y="154" width="28" height="12" rx="3" fill="#94a3b8"/><path d="M308 160h28M312 166v6M322 166v6M332 166v6" stroke="#64748b" stroke-width="3"/></g>
+</svg>`}
+const P24_CH=[
+ {n:"第一章 · 认识梯形图",d:"梯形图长什么样，常开和常闭有什么区别"},
+ {n:"第二章 · 串联与并联",d:"两个条件怎么配合：都要满足，还是满足一个就行"},
+ {n:"第三章 · 自锁与互锁",d:"松手不停的秘密，和正反转打架的解法"},
+ {n:"第四章 · 启保停与急停",d:"电机控制的标准回路，和保命的急停"},
+ {n:"第五章 · 定时与计数",d:"TON 定时器、计数器和边沿触发"},
+ {n:"第六章 · 顺序与故障",d:"按顺序一步步来，坏了怎么查"},
+ {n:"第七章 · 毕业考",d:"读图、设计、综合大题，打完拿毕业证书"}];
+const P24_LV=[
+/* 第一章 */
+{ch:0,t:"梯形图长啥样",teach:"梯形图就是把电路画成梯子：左右两条竖线叫母线，中间每一横行叫一个「梯级」。电流从左母线出发，穿过触点，到达线圈，灯就亮、电机就转。",
+ q:"下面这行梯形图，按下按钮 I0.0 之后会发生什么？",
+ ladder:"左母线                    右母线\n  │                        │\n  ├────┤ I0.0 ├────( Q0.0 )─┤\n  │     常开触点      灯线圈  │",
+ opts:["Q0.0 灯亮","什么都不发生","PLC 会烧坏"],a:0,
+ hint:"电流从左母线出发，触点接通后能走到哪里？",
+ why:"触点接通，电流一路走到 Q0.0 线圈，灯亮。梯形图读法就一句：从左往右，通路不断，线圈得电。"},
+{ch:0,t:"常开触点 · 按下才通",sim:"no",
+ teach:"常开触点：平时断开（开着），按下才闭合接通。符号是 ┤ ├。启动按钮用的就是常开。",
+ q:"按住启动按钮，看灯；再松手，看灯。",
+ hint:"按住别松，灯才亮。",
+ why:"常开就是「平时不通、动作才通」。松手立刻断开，所以只靠常开按钮，电机松手就停——这正是后面要学自锁的原因。"},
+{ch:0,t:"常闭触点 · 按下就断",sim:"nc",
+ teach:"常闭触点：平时闭合接通，按下反而断开。符号是 ┤/├，中间有一斜杠。停止按钮、急停用的都是常闭。",
+ q:"灯现在亮着。按一下停止按钮，再松手，看灯怎么变。",
+ hint:"常闭平时是通的，所以灯一开始就亮。",
+ why:"常闭平时通电，按下断电，松手又恢复。停止和急停用常闭有个大好处：电线断了也会停机，坏也往安全方向坏。"},
+/* 第二章 */
+{ch:1,t:"串联 · 两个都要",sim:"series",
+ teach:"触点串联 = 「与」：两个都接通，线圈才得电。像双手启动按钮，少按一个都不行，防误伤。",
+ q:"开关 A、B 串联控制灯。把两个都打开让灯亮，再关掉任意一个。",
+ hint:"串联是一条路，任何一处断开，整条路都断。",
+ why:"串联就是 AND：A 和 B 都通才亮。双手按钮、安全门开关串联，都是这个道理。"},
+{ch:1,t:"并联 · 一个就行",sim:"parallel",
+ teach:"触点并联 = 「或」：任意一个接通，线圈就得电。像两地控制，楼上楼下都能开同一盏灯。",
+ q:"开关 A、B 并联控制灯。先只开 A，再关 A 只开 B，看灯亮不亮。",
+ hint:"并联是两条路，走通哪条都行。",
+ why:"并联就是 OR：A 或 B 通就亮。自锁触点并联在启动按钮两边，靠的正是并联这条「备用路」。"},
+{ch:1,t:"串还是并",teach:"判断口诀：要求「同时满足」用串联，要求「任意一个」用并联。先想清楚工艺要求，再选接法。",
+ q:"冲床要求：左手和右手同时按住按钮，冲头才能下压，防压手。两个按钮该怎么接？",
+ ladder:"要求：左手按钮 与 右手按钮\n      同时按下 → 冲头动作",
+ opts:["串联","并联","随便接都行"],a:0,
+ hint:"「同时」两个字是关键。",
+ why:"同时满足 = 串联。只要一只手松开，回路立刻断，冲头停下。这就是双手启动的安全设计。"},
+/* 第三章 */
+{ch:2,t:"自锁 · 松手不停",sim:"selflock",
+ teach:"自锁：把电机接触器 KM 自己的常开触点，并联在启动按钮两边。按下启动后 KM 得电，它的触点闭合替按钮「接班」，松手也不停。",
+ q:"按启动让电机转，松手看它停不停，再按停止。",
+ hint:"启动按钮只负责「点火」，维持靠自锁触点。",
+ why:"这就是自锁：启动靠按钮，维持靠 KM 自己的触点，停止断回路。所有电机启停控制，骨架都是它。"},
+{ch:2,t:"亲手搭自锁",teach:"搭梯形图先想：哪条路负责启动，哪条路负责维持。维持的那条路，必须在 KM 得电后自动接通。",
+ q:"空格里该填哪个触点，才能实现自锁（松手不停）？",
+ ladder:"  ├─┤ SB2 ├─┬─┤ SB1 ├──┬─( KM )─┤\n  │  停止    │  启动   │  电机   │\n  │          └─┤  ?  ├──┘        │\n  │             空格             │",
+ filled:"  ├─┤ SB2 ├─┬─┤ SB1 ├──┬─( KM )─┤\n  │  停止    │  启动   │  电机   │\n  │          └─┤ KM  ├──┘        │\n  │           KM常开触点         │",
+ opts:["KM 的常开触点","KM 的常闭触点","再串一个 SB1"],a:0,
+ hint:"KM 得电后，哪个触点会自己闭合？",
+ why:"填 KM 常开触点：KM 一得电它就闭合，把 SB1 短接（并联备用路），松手电流从这条路继续走。用常闭的话 KM 一得电它就断开，根本锁不住。"},
+{ch:2,t:"互锁 · 不能打架",sim:"interlock",
+ teach:"互锁：把对方接触器的常闭触点，串进自己的回路。正转时反转回路被断开，想同时通电？没门。",
+ q:"先正转，再故意按反转试试；停止后，再反转。",
+ hint:"正转运行时，反转按钮按了应该没反应。",
+ why:"互锁保证同一时间只有一个方向。没有互锁，正反转接触器同时吸合会造成电源短路，烧设备甚至起火。"},
+{ch:2,t:"互锁为什么",teach:"正反转电路里，两个接触器接的是同一台电机的三相电，相序相反。两个同时吸合，等于把电源两相直接短接。",
+ q:"如果没有互锁，正转和反转接触器同时吸合，会发生什么？",
+ opts:["电机转得更快","电源短路，烧接触器甚至起火","电机自己停下来"],a:1,
+ hint:"想想两条相序相反的线接在一起。",
+ why:"同时吸合 = 相间短路，电流巨大，轻则跳闸烧触点，重则起火。所以互锁不是可有可无，是保命设计；按钮互锁加接触器互锁，双保险最稳。"},
+/* 第四章 */
+{ch:3,t:"启保停 · 标准回路",teach:"启保停 = 启动 + 保持（自锁）+ 停止。读图顺序：先看停止触点通不通，再看启动和自锁两条并联路，最后看线圈。",
+ q:"读这张图：电机正在转。这时按下停止 SB2，电机为什么停？",
+ ladder:"  ├─┤/SB2├─┬─┤ SB1 ├──┬─( KM )─┤\n  │ 停止常闭 │  启动   │  电机   │\n  │          └─┤ KM  ├──┘        │\n  │           自锁触点           │",
+ opts:["SB2 常闭断开，整条回路断电，KM 失电","SB1 被短路了","电机自己累了"],a:0,
+ hint:"SB2 串在最前面，它一断，后面全没电。",
+ why:"停止触点串在回路最前面，优先级最高：一按全断，KM 失电，自锁触点也跟着断开。想再转，必须重新按启动。"},
+{ch:3,t:"停止为什么用常闭",teach:"安全回路的设计原则：断线、松动、接触不良这些「坏情况」，都要让设备停下来，而不是失控。",
+ q:"停止按钮如果用常开触点，电线被老鼠咬断了，会怎样？",
+ opts:["电机自动停，很安全","按停止没反应，电机停不下来","电机转速变慢"],a:1,
+ hint:"常开断线后，PLC 永远收不到「停止」信号。",
+ why:"常开停止断线 = 停止功能失效，危险。用常闭：平时回路通着，断线和按下效果一样，PLC 立刻停机。这叫「失效安全」。"},
+{ch:3,t:"急停 · 保命按钮",sim:"estop",
+ teach:"急停按钮：红色蘑菇头，按下锁定断开，必须旋转（或拔出）才能复位。它串在控制回路最前面，优先级最高。",
+ q:"电机转着呢。按下急停停机，再试着按启动（看能不能转），最后复位急停再启动。",
+ hint:"急停不复位，按启动也没用。",
+ why:"急停按下后锁定，必须人工复位才能再启动，防止故障没排除就自动重启伤人。记住流程：急停 → 排查 → 复位 → 再启动。"},
+{ch:3,t:"热继电器 FR",teach:"热继电器 FR 保护电机过载：电流太大、时间太长，它的常闭触点就断开。它的触点串在 KM 线圈回路里。",
+ q:"电机堵转了，电流飙升。热继电器 FR 会怎么做？",
+ ladder:"  ├─┤/SB2├─┤/FR ├─┬─┤SB1├─┬─(KM)─┤\n  │ 停止    过载保护 │ 启动 │ 电机 │\n  │                  └─┤KM ├─┘     │",
+ opts:["FR 常闭断开，KM 失电，电机停机保护","FR 让电机转得更有劲","FR 什么都不做"],a:0,
+ hint:"FR 的常闭触点串在回路里，断开会怎样？",
+ why:"过载时 FR 常闭断开，切断 KM 回路，电机停机，避免烧绕组。排除故障、等它冷却复位后，才能重新启动。"},
+/* 第五章 */
+{ch:4,t:"TON 定时器",sim:"ton",
+ teach:"TON 是通电延时定时器：输入接通后开始计时，计满设定时间 PT，输出才接通。输入一断，计时清零。",
+ q:"鸭鸭上色后要晾 3 秒传送带才能动。启动定时器试一遍。",
+ hint:"计时没满之前，传送带不会动。",
+ why:"TON：先计时，后输出。延时启动、晾干等待、星三角切换的延时，用的都是它。"},
+{ch:4,t:"定时器参数",teach:"TON 三个关键量：PT 是设定时间（你要等多久），ET 是已经计了多久，输出 Q 计满才为 1。",
+ q:"要求电机延时 5 秒启动。TON 的 PT 应该设多少？",
+ ladder:"  ├─┤ SB1 ├──[ TON  PT=T#5s ]──┤\n  │  启动      通电延时定时器    │\n  ├─┤ T.Q ├────────────( KM )─┤\n  │ 定时到              电机    │",
+ opts:["T#5s","T#5ms","不用设，自动的"],a:0,
+ hint:"PT 就是你要等的那个时间，注意单位。",
+ why:"PT=T#5s 表示计满 5 秒输出。设成 5ms 的话眨眼就到，等于没延时。写程序时单位看错，是新手最常见的坑。"},
+{ch:4,t:"计数器",sim:"counter",
+ teach:"计数器：每来一个脉冲（传感器闪一下）就加 1，数到设定值就输出。数产品、定量包装都靠它。",
+ q:"传感器每闪一下过一只产品。数满 5 只装箱，你来数。",
+ hint:"点传感器，一只一只数。",
+ why:"计数器数的是「次数」不是「时间」：脉冲来一个加一，到设定值输出装箱信号，再复位清零数下一箱。"},
+{ch:4,t:"边沿触发",sim:"edge",
+ teach:"上升沿触发：只在信号从 0 变 1 的那一瞬间动作一次。按钮一直按着不松，也只算一次。计数、单次动作都靠它防重复。",
+ q:"按一下传感器计数加 1。试着按住不松，看会不会一直加；再松开连按，数到 3。",
+ hint:"按住不松只算 1 次，这就是边沿。",
+ why:"边沿触发只认「变化的那一下」。没有它，按钮按住 1 秒，程序扫描几百次，计数器能一下数到几百，全乱套。"},
+/* 第六章 */
+{ch:5,t:"顺序控制",sim:"sequence",
+ teach:"顺序控制：上一步做完，下一步才允许动。像洗衣机：进水 → 洗涤 → 排水 → 脱水，乱序就出事。实现办法是把上一步的完成信号，串进下一步回路。",
+ q:"产线三步：①上料 ②加工 ③下料。按顺序点，乱点会怎样？",
+ hint:"加工没上料会空转，下料没加工会拿走半成品。",
+ why:"顺序控制靠「上一步完成」信号互锁下一步：没上料不能加工，没加工不能下料。自动产线、机械手、洗衣机，全是这个骨架。"},
+{ch:5,t:"故障排查",sim:"fault",
+ teach:"排查口诀：先看输入，再看输出，最后查回路。I 有信号说明按钮和接线没问题；Q 有输出说明程序没问题；那故障就在输出到负载之间。",
+ q:"按下启动，电机不转。用测量按钮查三处，再判断故障在哪。",
+ hint:"三处都测一遍，信号在哪一步断的，故障就在哪。",
+ why:"I0.0=1 说明按钮好，Q0.0=1 说明程序好，KM 线圈 0V 说明电没送到——故障在 Q 到 KM 之间（保险丝断/接线松）。分段测量，不用瞎猜。"},
+{ch:5,t:"I 和 Q 的地址",teach:"I 是输入（按钮、传感器告诉 PLC），Q 是输出（PLC 命令电机、灯）。地址像门牌号：I0.0 就是 0 号模块的 0 号输入点，接线和程序必须对上。",
+ q:"启动按钮接在 PLC 的 I0.0，程序里却写的是 I0.1。按下按钮会怎样？",
+ ladder:"接线：启动按钮 ──→ I0.0\n程序：梯形图里写的是 I0.1",
+ opts:["照样能启动","没反应，程序在看另一个门牌号","PLC 自动纠正"],a:1,
+ hint:"程序盯着 I0.1，你按的却是 I0.0。",
+ why:"地址对不上 = 信号送错了门。接线、程序、图纸三处地址必须一致，这是调试时第一件要核对的事。"},
+/* 第七章 毕业考 */
+{ch:6,t:"毕业考 · 读图",teach:"毕业考第一题，读完整回路：停止、急停、启动、自锁、过载保护全在里面。慢慢读，从左往右。",
+ q:"电机正在转。突然热继电器 FR 跳了（过载），电机会怎样？之后想重新启动，必须先做什么？",
+ ladder:"  ├─┤/急停├─┤/SB2├─┤/FR├─┬─┤SB1├─┬─(KM)─┤\n  │        停止   过载    │ 启动 │ 电机  │\n  │                       └─┤KM ├─┘      │",
+ opts:["电机停机；排除过载、FR 复位后才能再启动","电机继续转，FR 不影响","电机反转"],
+ a:0,hint:"FR 常闭串在回路里，它一断，KM 就失电。",
+ why:"FR 跳开切断回路，电机停机保护。必须先排除过载原因、等 FR 复位，重新按启动才能转——自锁已经断开，不会自己重启，这正是安全设计。"},
+{ch:6,t:"毕业考 · 设计",teach:"设计题先拆需求：持续运行要自锁，数满自动停要计数器，紧急情况要急停。把功能一个个对上号。",
+ q:"新产线要求：按启动传送带转，数满 20 件自动停，任何时候按急停立刻停。需要哪套组合？",
+ ladder:"要求：启动运行 → 数满20件停\n      急停随时能停",
+ opts:["只要自锁就够了","自锁 + 计数器 + 急停串联","只要定时器"],
+ a:1,hint:"三个要求，分别对应三个功能。",
+ why:"自锁管持续运行，计数器数满 20 件断开回路，急停常闭串在最前面随时切断。拆需求、对功能、搭回路——这就是工程师干活的顺序。"},
+{ch:6,t:"毕业考 · 终极大题",teach:"最后一题，综合判断：顺序、定时、互锁全用上。想清楚每一步的先后和保护，再选答案。",
+ q:"搅拌机工艺：先开进料阀，5 秒后搅拌电机启动；搅拌时进料阀必须关死；按停止全部停。正确设计是？",
+ opts:["进料阀和电机同时启动，省时间",
+       "进料阀先开，TON 计时 5 秒后启动电机，电机运行信号互锁进料阀，停止串联切断全部",
+       "电机先转，进料阀想开就开"],
+ a:1,hint:"顺序靠定时器，防打架靠互锁，停止要能切断全部。",
+ why:"顺序用 TON 延时，防冲突用互锁，总停用串联停止触点。你已经把梯形图、自锁、互锁、启保停、急停、定时、计数、边沿、顺序、故障排查全走了一遍——毕业了！"}];
+
+/* ---------- 进度：星级 + 解锁（存在自己手机里） ---------- */
+const P24_KEY="plc24-factory-v1";
+let p24={stars:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(P24_KEY)||"null");if(s&&s.stars)p24=s}catch(e){}
+function p24Save(){try{localStorage.setItem(P24_KEY,JSON.stringify(p24))}catch(e){}}
+function plc24Reset(){p24={stars:{},name:""};p24Save()}
+function p24Cleared(){return Object.keys(p24.stars).length}
+function p24StarSum(){return Object.values(p24.stars).reduce((a,b)=>a+b,0)}
+function p24Unlocked(i){return i===0||p24.stars[i-1]!==undefined||p24.stars[i]!==undefined}
+function p24Next(){for(let i=0;i<24;i++)if(p24.stars[i]===undefined)return i;return -1}
+function p24Head(){$("p24Stars").textContent="⭐"+p24StarSum()+"/72 · "+p24Cleared()+"/24关"}
+
+/* ---------- 大厅卡片 ---------- */
+function plc24Card(cards){
+  const d=p24Cleared(),s=p24StarSum();
+  const b=document.createElement("button");b.className="card";
+  b.innerHTML=`<div class="scene">${factorySVG()}</div><div class="body">
+    <span class="tag" style="background:#e8a100">PLC 闯关王 · 24 关</span>
+    <h2>亮灯工厂大冒险</h2><p>把最早那个 PLC 小游戏做完了：梯形图、常开常闭、串并联、自锁互锁、启保停、急停、定时计数、故障排查，7 章 24 关打到毕业考拿证书。</p>
+    <div class="bar"><i style="width:${d/24*100}%;background:#e8a100"></i></div>
+    <div class="meta"><span>已过 ${d} / 24 关</span><span>⭐ ${s} / 72</span></div>
+    <div class="play" style="background:#e8a100">${d===0?"开始闯关":d===24?"🏆 已毕业 · 看证书":"继续闯关 →"}</div></div>`;
+  b.onclick=openPlc24;
+  cards.appendChild(b);
+  return d;
+}
+function openPlc24(){
+  $("lobby").classList.add("hidden");$("game").classList.add("hidden");
+  $("plc24").classList.remove("hidden");
+  p24ShowMap();window.scrollTo(0,0);
+}
+$("p24Back").onclick=()=>{$("plc24").classList.add("hidden");$("lobby").classList.remove("hidden");renderLobby();window.scrollTo(0,0)};
+$("p24Atlas").onclick=()=>{$("p24Back").click();setTimeout(()=>$("atlas").scrollIntoView({behavior:"smooth"}),60)};
+
+/* ---------- 章节地图 ---------- */
+function p24ShowMap(){
+  p24Head();
+  $("p24Stage").classList.add("hidden");$("p24Map").classList.remove("hidden");
+  const nxt=p24Next(),d=p24Cleared(),s=p24StarSum();
+  let h=`<div class="p24head"><div class="grow"><h3>🏭 亮灯工厂大冒险 · PLC 24关闯关王</h3>
+    <p>7 章 24 关，一关解锁一关。每关最多 3 星：一次答对 3 星，错一次 2 星，错两次以上 1 星。打完第 24 关领毕业证书。</p></div>
+    <button class="p24go" id="p24Go">${d===24?"🏆 看毕业证书":d===0?"开始第 1 关":"继续第 "+(nxt+1)+" 关 →"}</button></div>`;
+  P24_CH.forEach((c,ci)=>{
+    const lv=P24_LV.map((L,i)=>({L,i})).filter(x=>x.L.ch===ci);
+    h+=`<div class="p24chap"><h3>${c.n}</h3><p>${c.d}</p><div class="p24nodes">`;
+    lv.forEach(({L,i})=>{
+      const st=p24.stars[i],un=p24Unlocked(i);
+      h+=`<button class="p24node${st!==undefined?" done":""}${i===nxt?" now":""}" data-lv="${i}" ${un?"":"disabled"} title="第${i+1}关 ${L.t}">${un?i+1:"🔒"}<small>${st!==undefined?"★★★".slice(0,st):""}</small></button>`;
+    });
+    h+=`</div></div>`;
+  });
+  $("p24Map").innerHTML=h;
+  $("p24Go").onclick=()=>{if(d===24)p24Cert();else p24Level(nxt)};
+  $("p24Map").querySelectorAll(".p24node").forEach(b=>b.onclick=()=>p24Level(+b.dataset.lv));
+}
+
+/* ---------- 关卡 ---------- */
+let p24Cur=0,p24Miss=0,p24Say=0;
+const P24_SAY=["我是灯泡师傅！工厂的灯，一盏一盏点亮。","梯形图不难，从左往右读就行。","答错没事，星星少一颗，知识多一点。","这一关过了，离毕业证书又近一步。"];
+function p24Level(i){
+  p24Cur=i;p24Miss=0;
+  const L=P24_LV[i];
+  $("p24Map").classList.add("hidden");$("p24Stage").classList.remove("hidden");
+  p24Head();
+  const art=$("p24Art");
+  art.querySelectorAll("svg").forEach(x=>x.remove());
+  art.insertAdjacentHTML("afterbegin",factorySVG());
+  $("p24Bubble").textContent=P24_SAY[p24Say++%P24_SAY.length];
+  $("p24Q").innerHTML=`<div class="lv">第 ${i+1} 关 / 共 24 关 · ${P24_CH[L.ch].n} · ${L.t}</div>
+    <div class="teach">📖 <b>小课堂：</b>${L.teach}</div>
+    <h3>${L.q}</h3>
+    ${L.ladder?`<pre class="ladder" id="p24Ladder">${L.ladder}</pre>`:""}
+    <div id="p24Sim"></div><div class="opts" id="p24Opts"></div>
+    <div class="feed" id="p24Feed"></div>
+    <button class="next" id="p24Next">${i===23?"🎓 领毕业证书":"下一关 →"}</button>
+    <div style="text-align:center;margin-top:12px"><button class="reset" id="p24ToMap">← 回章节地图</button></div>`;
+  $("p24ToMap").onclick=()=>{p24ShowMap();window.scrollTo(0,0)};
+  $("p24Next").onclick=()=>{if(i===23)p24Cert();else{p24Level(i+1);window.scrollTo(0,0)}};
+  if(L.sim)p24BuildSim(L.sim,L);
+  else{
+    const box=$("p24Opts");
+    L.opts.forEach((o,k)=>{
+      const b=document.createElement("button");b.className="opt";b.textContent="ABCD"[k]+"．"+o;
+      b.onclick=()=>{
+        if(b.classList.contains("right"))return;
+        if(k===L.a){b.classList.add("right");if(L.filled)$("p24Ladder").textContent=L.filled;p24Win(L)}
+        else{b.classList.add("wrong");b.disabled=true;p24Miss++;
+          p24Feed(false,"再想想。提示："+L.hint)}
+      };
+      box.appendChild(b);
+    });
+  }
+  window.scrollTo(0,0);
+}
+function p24Feed(ok,text){const f=$("p24Feed");f.className="feed "+(ok?"ok":"no");f.innerHTML=text}
+function p24Win(L){
+  const earned=Math.max(1,3-Math.min(p24Miss,2));
+  if((p24.stars[p24Cur]||0)<earned)p24.stars[p24Cur]=earned;
+  p24Save();p24Head();
+  p24Feed(true,"⭐".repeat(earned)+" <b>过关！"+earned+" 星。</b>"+L.why);
+  $("p24Next").classList.add("show");
+  $("p24Bubble").textContent=["太棒了！","就是这样！","灯又亮了一盏！","离毕业更近了！"][p24Cur%4];
+  const c=document.querySelector("#p24Art .critter");
+  if(c){c.classList.remove("bounce");void c.getBoundingClientRect();c.classList.add("bounce")}
+  confetti();
+}
+
+/* ---------- 互动模拟 ---------- */
+function p24Hold(el,down,up){
+  el.style.touchAction="none";
+  el.addEventListener("pointerdown",e=>{e.preventDefault();down()});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>up()));
+}
+function p24BuildSim(kind,L){
+  const box=$("p24Sim");
+  if(kind==="no"||kind==="nc"){
+    const nc=kind==="nc";let pressed=false,didDown=false;
+    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps1">① ${nc?"按停止按钮":"按住启动按钮"}</span><span id="ps2">② 松手看灯</span></div>
+      <div><span class="lamp${nc?" on":""}" id="plamp"><i></i>灯 Q0.0</span></div>
+      <div class="btnrow" style="margin-top:14px"><button class="bigbtn ${nc?"redb":"green"}" id="pbtn">${nc?"SB2<br>停止":"SB1<br>启动"}</button></div>
+      <div class="hint" id="pmsg" style="margin:12px 0 0">${nc?"灯亮着呢，按一下红色停止按钮":"按住绿色按钮别松"}</div></div>`;
+    const paint=()=>{$("plamp").className="lamp"+((nc?!pressed:pressed)?" on":"")};
+    p24Hold($("pbtn"),
+      ()=>{pressed=true;paint();didDown=true;$("ps1").className="hit";
+        $("pmsg").textContent=nc?"灯灭了！常闭触点被按下就断开。现在松手。":"灯亮了！常开触点按下才接通。现在松手。"},
+      ()=>{if(!pressed)return;pressed=false;paint();
+        if(didDown){$("ps2").className="hit";
+          $("pmsg").textContent=nc?"松手灯又亮了。常闭平时通、按下断。":"松手灯就灭。常开平时断、按下通。";
+          setTimeout(()=>p24Win(L),550)}});
+  }
+  if(kind==="series"||kind==="parallel"){
+    const ser=kind==="series";let A=false,B=false,phase=0;
+    box.innerHTML=`<div class="sim"><div class="hint" id="pmsg">${ser?"两个开关都打开，灯才亮":"只打开开关 A，看灯亮不亮"}</div>
+      <div><span class="lamp" id="plamp"><i></i>灯</span></div>
+      <div class="swrow"><button class="sw" id="pswA">开关 A：关</button><button class="sw" id="pswB">开关 B：关</button></div></div>`;
+    const paint=()=>{
+      $("pswA").className="sw"+(A?" on":"");$("pswA").textContent="开关 A："+(A?"开":"关");
+      $("pswB").className="sw"+(B?" on":"");$("pswB").textContent="开关 B："+(B?"开":"关");
+      const on=ser?(A&&B):(A||B);
+      $("plamp").className="lamp"+(on?" on":"");
+      if(ser){
+        if(phase===0&&A&&B){phase=1;$("pmsg").textContent="灯亮了！现在关掉任意一个，看灯灭不灭。"}
+        else if(phase===0&&(A||B))$("pmsg").textContent="只开一个灯不亮，串联两个都要。再打开另一个。";
+        else if(phase===1&&!on){phase=2;$("pmsg").textContent="灭了！串联断一处，整条路都断。";setTimeout(()=>p24Win(L),550)}
+      }else{
+        if(phase===0&&A&&!B){phase=1;$("pmsg").textContent="只开 A 灯就亮！现在关掉 A，只开 B。"}
+        else if(phase===0&&B&&!A){phase=1;$("pmsg").textContent="只开 B 灯也亮！现在关掉 B，只开 A。"}
+        else if(phase===1&&on&&(A!==B)){phase=2;$("pmsg").textContent="换一个开关灯照样亮。并联任意一个就行。";setTimeout(()=>p24Win(L),550)}
+        else if(phase===1&&!on)$("pmsg").textContent="两个都关灯就灭。再打开任意一个。";
+      }
+    };
+    $("pswA").onclick=()=>{A=!A;paint()};
+    $("pswB").onclick=()=>{B=!B;paint()};
+  }
+  if(kind==="selflock"){
+    let on=false,started=false;
+    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps1">① 按启动</span><span id="ps2">② 松手看电机</span><span id="ps3">③ 按停止</span></div>
+      <div><span class="lamp" id="pmotor"><i></i>电机 KM</span><span class="lamp" id="pkm"><i></i>自锁触点</span></div>
+      <div class="belt" id="pbelt"></div>
+      <div class="btnrow" style="margin-top:16px"><button class="bigbtn green" id="psb1">SB1<br>启动</button>
+      <button class="bigbtn redb" id="psb2">SB2<br>停止</button></div>
+      <div class="hint" id="pmsg" style="margin:12px 0 0">先按一下绿色启动按钮</div></div>`;
+    const paint=()=>{$("pmotor").className="lamp"+(on?" on":"");$("pkm").className="lamp"+(on?" on":"");$("pbelt").className="belt"+(on?" run":"")};
+    $("psb1").onclick=()=>{if(on)return;on=true;started=true;paint();$("ps1").className="hit";
+      $("pmsg").textContent="电机转了！你已经松手了它还不停——自锁触点接班了。再按红色停止。";
+      setTimeout(()=>{if(on)$("ps2").className="hit"},700)};
+    $("psb2").onclick=()=>{if(!on)return;on=false;paint();
+      if(started){$("ps2").className="hit";$("ps3").className="hit";
+        $("pmsg").textContent="停了！启动靠按钮，维持靠自锁，停止断回路。";setTimeout(()=>p24Win(L),500)}};
+  }
+  if(kind==="interlock"){
+    let dir=0,tried=false;
+    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps1">① 按正转</span><span id="ps2">② 试着按反转</span><span id="ps3">③ 停止后反转</span></div>
+      <div><span class="lamp" id="pfwd"><i></i>正转 KM1</span><span class="lamp" id="prev"><i></i>反转 KM2</span></div>
+      <div class="btnrow" style="margin-top:14px"><button class="bigbtn green" id="pbf">正转</button>
+      <button class="bigbtn blueb" id="pbr">反转</button><button class="bigbtn redb" id="pbs">停止</button></div>
+      <div class="hint" id="pmsg" style="margin:12px 0 0">先让电机正转起来</div></div>`;
+    const paint=()=>{$("pfwd").className="lamp"+(dir===1?" on":"");$("prev").className="lamp"+(dir===-1?" on":"")};
+    $("pbf").onclick=()=>{if(dir===-1){$("pmsg").textContent="反转运行时，正转被互锁挡住了！先停止。";return}
+      dir=1;paint();$("ps1").className="hit";$("pmsg").textContent="正转中。现在故意按反转，看会发生什么。"};
+    $("pbr").onclick=()=>{if(dir===1){tried=true;$("ps2").className="hit";
+        $("pmsg").textContent="按了没反应！互锁把反转回路断开了。先停止，再反转。";return}
+      if(dir===0){dir=-1;paint();
+        if(tried){$("ps3").className="hit";$("pmsg").textContent="这回反转成功。互锁保证同一时间只有一个方向。";setTimeout(()=>p24Win(L),500)}
+        else $("pmsg").textContent="反转了。先停止，再正转，然后试试互锁。"}};
+    $("pbs").onclick=()=>{dir=0;paint();$("pmsg").textContent=tried?"已停止。现在可以反转了。":"已停止。"};
+  }
+  if(kind==="estop"){
+    let run=true,estop=false,triedStart=false;
+    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps1">① 按急停</span><span id="ps2">② 试着启动</span><span id="ps3">③ 复位急停</span><span id="ps4">④ 再启动</span></div>
+      <div><span class="lamp on" id="pmotor"><i></i>电机</span><span class="lamp" id="pes"><i></i>急停锁定</span></div>
+      <div class="belt run" id="pbelt"></div>
+      <div class="btnrow" style="margin-top:16px"><button class="bigbtn redb" id="pestop">急停</button>
+      <button class="bigbtn amber" id="preset">旋转<br>复位</button>
+      <button class="bigbtn green" id="pstart">启动</button></div>
+      <div class="hint" id="pmsg" style="margin:12px 0 0">电机转着呢，出事了——按急停！</div></div>`;
+    const paint=()=>{$("pmotor").className="lamp"+(run?" on":"");$("pes").className="lamp"+(estop?" on":"");$("pbelt").className="belt"+(run?" run":"")};
+    $("pestop").onclick=()=>{if(estop)return;estop=true;run=false;paint();$("ps1").className="hit";
+      $("pmsg").textContent="停机了，急停锁定。现在试着按启动，看能不能转。"};
+    $("pstart").onclick=()=>{
+      if(estop){triedStart=true;$("ps2").className="hit";
+        $("pmsg").textContent="按了没用！急停不复位，谁也启动不了。先旋转复位。";return}
+      if(run)return;run=true;paint();
+      if(triedStart){$("ps4").className="hit";$("pmsg").textContent="转起来了。流程：急停→排查→复位→再启动。";setTimeout(()=>p24Win(L),550)}
+      else $("pmsg").textContent="电机转着呢，先按急停。"};
+    $("preset").onclick=()=>{if(!estop){$("pmsg").textContent="急停还没按下呢，先按急停。";return}
+      estop=false;paint();$("ps3").className="hit";
+      $("pmsg").textContent=triedStart?"急停复位了。现在按启动。":"复位了。不过先按急停再试启动，完整走一遍流程。"};
+  }
+  if(kind==="ton"){
+    box.innerHTML=`<div class="sim"><div class="hint" id="pmsg">按启动，TON 开始计时 3 秒</div>
+      <div class="count" id="pcd">3.0</div>
+      <div><span class="lamp" id="pbeltLamp"><i></i>传送带</span></div>
+      <div class="btnrow" style="margin-top:12px"><button class="bigbtn amber" id="pgo">启动<br>定时</button></div></div>`;
+    $("pgo").onclick=()=>{
+      $("pgo").disabled=true;$("pgo").style.opacity=.5;let t=3.0;
+      const iv=setInterval(()=>{t=Math.max(0,t-.1);$("pcd").textContent=t.toFixed(1);
+        $("pmsg").textContent="计时中…ET 在涨，PT 没到，输出还是 0";
+        if(t<=0){clearInterval(iv);$("pbeltLamp").className="lamp on";
+          $("pmsg").textContent="时间到！TON 输出接通，传送带动了。";setTimeout(()=>p24Win(L),550)}},100);
+    };
+  }
+  if(kind==="counter"){
+    let n=0;
+    box.innerHTML=`<div class="sim"><div class="hint">产品一只只过来，点传感器数满 5 只装箱</div>
+      <div style="font-size:30px;letter-spacing:4px" id="pitems">📦📦📦📦📦</div>
+      <div class="count"><span id="pcnt">0</span> / 5</div>
+      <div class="btnrow"><button class="bigbtn amber" id="psensor">传感器<br>闪一下</button></div></div>`;
+    $("psensor").onclick=()=>{if(n>=5)return;n++;$("pcnt").textContent=n;
+      $("pitems").textContent="✅".repeat(n)+"📦".repeat(5-n);
+      if(n===5){$("psensor").disabled=true;$("psensor").style.opacity=.5;setTimeout(()=>p24Win(L),450)}};
+  }
+  if(kind==="edge"){
+    let n=0,held=false,holdTimer=null,heldLong=false;
+    box.innerHTML=`<div class="sim"><div class="hint" id="pmsg">按一下传感器，计数加 1。数到 3 过关</div>
+      <div class="count"><span id="pcnt">0</span> / 3</div>
+      <div class="btnrow"><button class="bigbtn amber" id="psensor">传感器<br>按住试试</button></div></div>`;
+    p24Hold($("psensor"),
+      ()=>{if(held||n>=3)return;held=true;n++;$("pcnt").textContent=n;
+        $("pmsg").textContent="加 1 了。别松手，一直按住看它还加不加。";
+        holdTimer=setTimeout(()=>{heldLong=true;
+          if(n<3)$("pmsg").textContent="按住这么久也只加 1 次！这就是上升沿。松开再按。"},1100);
+        if(n>=3){$("psensor").style.opacity=.5;setTimeout(()=>p24Win(L),550)}},
+      ()=>{held=false;clearTimeout(holdTimer);
+        if(n>0&&n<3)$("pmsg").textContent=heldLong?"对，松开再按才算下一次。继续数到 3。":"松开了。再按一次，数到 3。"});
+  }
+  if(kind==="sequence"){
+    let step=0;const names=["上料","加工","下料"];
+    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps0">① 上料</span><span id="ps1">② 加工</span><span id="ps2">③ 下料</span></div>
+      <div class="btnrow"><button class="bigbtn blueb" data-s="2">下料</button>
+      <button class="bigbtn green" data-s="0">上料</button>
+      <button class="bigbtn amber" data-s="1">加工</button></div>
+      <div class="hint" id="pmsg" style="margin:12px 0 0">第一步该点哪个？乱点试试也行</div></div>`;
+    box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+      const s=+b.dataset.s;
+      if(s===step){$("ps"+s).className="hit";step++;
+        if(step>=3){$("pmsg").textContent="三步顺序全对，产线顺畅！";setTimeout(()=>p24Win(L),550)}
+        else $("pmsg").textContent=names[s]+"完成。下一步："+names[step]+"。";
+      }else{p24Miss++;b.classList.add("bounce");setTimeout(()=>b.classList.remove("bounce"),750);
+        $("pmsg").textContent=s<step?"这步已经做过了。下一步是"+names[step]+"。":
+          "不行！"+names[step]+"还没做，"+names[s]+"被顺序互锁挡住了。先"+names[step]+"。"}
+    });
+  }
+  if(kind==="fault"){
+    const reads={i:"测 I0.0：按下启动时 = 1，按钮和接线正常 ✔",
+                 q:"测 Q0.0：= 1，PLC 有输出，程序正常 ✔",
+                 km:"测 KM 线圈电压：0V，电根本没送到线圈 ✘"};
+    let seen={};
+    box.innerHTML=`<div class="sim"><div class="hint">症状：按启动，电机不转。先测量，再下结论</div>
+      <div class="swrow"><button class="sw" data-m="i">测输入 I0.0</button>
+      <button class="sw" data-m="q">测输出 Q0.0</button>
+      <button class="sw" data-m="km">测 KM 线圈电压</button></div>
+      <div class="hint" id="pread" style="margin:14px 0 0;min-height:24px">点上面的测量按钮查信号</div></div>
+      <div class="opts" id="pfaultOpts" style="margin-top:12px"></div>`;
+    box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
+      seen[b.dataset.m]=1;b.classList.add("on");$("pread").textContent=reads[b.dataset.m];
+    });
+    const opts=["启动按钮坏了","PLC 程序写错了","Q0.0 到 KM 线圈之间断线（保险丝断/接线松）"];
+    opts.forEach((o,k)=>{
+      const b=document.createElement("button");b.className="opt";b.textContent="ABCD"[k]+"．故障是："+o;
+      b.onclick=()=>{
+        if(k===2){b.classList.add("right");p24Win(L)}
+        else{b.classList.add("wrong");b.disabled=true;p24Miss++;
+          p24Feed(false,Object.keys(seen).length<3?"先把三处都测一遍再下结论，信号在哪断的故障就在哪。":"再想想：输入正常、输出正常，电却没到线圈，断在哪一段？")}
+      };
+      $("pfaultOpts").appendChild(b);
+    });
+  }
+}
+
+/* ---------- 毕业证书 ---------- */
+function p24Cert(){
+  $("p24Map").classList.add("hidden");$("p24Stage").classList.remove("hidden");
+  p24Head();
+  const art=$("p24Art");
+  art.querySelectorAll("svg").forEach(x=>x.remove());
+  art.insertAdjacentHTML("afterbegin",factorySVG());
+  $("p24Bubble").textContent="24 关全通！工厂的灯全亮啦，毕业！";
+  const s=p24StarSum();
+  const title=s>=64?"PLC 闯关王":s>=52?"亮灯工厂高手":s>=40?"梯形图新星":"亮灯工厂毕业生";
+  const today=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric"});
+  $("p24Q").innerHTML=`<div class="cert"><div class="seal">🏆</div>
+    <h3>亮灯工厂大冒险 · 毕业证书</h3>
+    <p>兹证明</p><div class="who" id="certWho">${p24.name||"（填你的名字）"}</div>
+    <p>已完成《亮灯工厂大冒险 · PLC 24关闯关王》全部 7 章 24 关<br>
+    梯形图 · 常开常闭 · 串并联 · 自锁互锁 · 启保停 · 急停<br>
+    TON 定时 · 计数 · 边沿触发 · 顺序控制 · 故障排查 · 毕业考</p>
+    <p class="stars">⭐ ${s} / 72 星 · 称号：${title}</p>
+    <p>${today} · 灯泡师傅 颁发</p></div>
+    <input class="certName" id="certName" maxlength="12" placeholder="填你的名字，印到证书上" value="${p24.name.replace(/"/g,"&quot;")}" aria-label="证书上的名字">
+    <button class="next show" id="certCopy">📋 复制证书文字</button>
+    <div style="text-align:center;margin-top:12px">
+      <button class="reset" id="certMap">← 回章节地图（可以重刷星星）</button><br>
+      <button class="reset" id="certHome">回大厅玩别的</button></div>`;
+  $("certName").addEventListener("input",e=>{
+    p24.name=e.target.value.trim();p24Save();
+    $("certWho").textContent=p24.name||"（填你的名字）";
+  });
+  $("certCopy").onclick=()=>{
+    const text=`🏆 亮灯工厂大冒险 · 毕业证书\n${p24.name||"我"} 完成了 PLC 24关闯关王全部 7 章 24 关，${s}/72 星，称号：${title}。\n${today}`;
+    const done=()=>{$("certCopy").textContent="✅ 已复制，去粘贴吧"};
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(done).catch(()=>{$("certCopy").textContent=text});
+    else $("certCopy").textContent=text;
+  };
+  $("certMap").onclick=()=>{p24ShowMap();window.scrollTo(0,0)};
+  $("certHome").onclick=()=>$("p24Back").click();
+  confetti();confetti();
+  window.scrollTo(0,0);
+}
+renderLobby();
+</script></body></html>
