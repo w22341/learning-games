@@ -233,12 +233,94 @@ pre.ladder{font-size:13.5px;line-height:1.55;white-space:pre}
 .trayBtn{background:var(--card);border:2.5px solid var(--line);color:var(--ink);border-radius:13px;padding:11px 15px;font-weight:800;font-size:14.5px;cursor:grab;touch-action:manipulation}
 .trayBtn.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,134,255,.3)}
 .trayBtn.used{opacity:.32}
+/* ===== 好玩抽象版：黏土定格 / 果冻按钮 / 喂蛇钻洞 / 夹鸭拔河 / 毛炸小熊 ===== */
+.critter{transform-box:fill-box;transform-origin:50% 90%;animation:clayJitter .85s steps(1,end) infinite}
+@keyframes clayJitter{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(1.6px,-2.2px) rotate(.7deg)}50%{transform:translate(-1.6px,0) rotate(-.7deg)}75%{transform:translate(1px,-1.2px) rotate(.35deg)}100%{transform:translate(0,0) rotate(0deg)}}
+.critter.bounce{animation:bounce .7s ease}
+.critter.squash{animation:squashIt .55s ease}
+@keyframes squashIt{30%{transform:scale(1.18,.72)}55%{transform:scale(.92,1.1)}75%{transform:scale(1.05,.94)}}
+.critter.flat{animation:flatWiggle .65s ease}
+@keyframes flatWiggle{25%{transform:scale(1.25,.45)}55%{transform:scale(1.12,.62)}80%{transform:scale(1.2,.5)}}
+.gear{transform-box:fill-box;transform-origin:center;animation:gearSpin 3.6s steps(10) infinite}
+.gear.rev{animation-direction:reverse}
+@keyframes gearSpin{to{transform:rotate(360deg)}}
+.beltDuckSvg{animation:beltMove 2.6s steps(14) infinite}
+@keyframes beltMove{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
+.jellyGlow{transform-box:fill-box;transform-origin:center;animation:glowPulse 1.7s ease-in-out infinite alternate}
+@keyframes glowPulse{from{opacity:.35;transform:scale(.88)}to{opacity:.8;transform:scale(1.14)}}
+.smokePuff{animation:smokeUp 1.25s ease-out infinite}
+@keyframes smokeUp{0%{transform:translateY(0) scale(.7);opacity:.85}100%{transform:translateY(-26px) scale(1.35);opacity:0}}
+.clampArm{animation:clampBob .7s steps(2,end) infinite alternate}
+@keyframes clampBob{from{transform:translateY(0)}to{transform:translateY(7px)}}
+.tugDuck{transform-box:fill-box;transform-origin:center;animation:tugPull .55s ease-in-out infinite alternate}
+@keyframes tugPull{from{transform:rotate(-3deg) translateX(-2px)}to{transform:rotate(3deg) translateX(2px)}}
+.bigbtn{border-radius:46% 54% 52% 48%/52% 46% 54% 48%;box-shadow:inset -7px -11px 0 rgba(0,0,0,.18),inset 7px 9px 0 rgba(255,255,255,.38),0 7px 0 rgba(0,0,0,.22);transition:transform .08s,border-radius .15s}
+.bigbtn:active{transform:translateY(5px) scale(1.07,.87);border-radius:55% 45% 47% 53%/43% 57% 43% 57%;box-shadow:inset -5px -7px 0 rgba(0,0,0,.18),inset 6px 7px 0 rgba(255,255,255,.38),0 2px 0 rgba(0,0,0,.22)}
+.bigbtn:disabled{opacity:.55;cursor:not-allowed}
+.opt,.seqBtn,.wireBtn,.trayBtn,.sw{border-radius:18px 23px 16px 25px/23px 16px 25px 18px;box-shadow:inset 0 -4px 0 rgba(35,64,110,.13)}
+.opt:active,.seqBtn:active,.wireBtn:active,.trayBtn:active,.sw:active{transform:scale(.98,.94)}
+.lamp i{border-radius:48% 52% 55% 45%/52% 46% 54% 48%;box-shadow:inset -4px -6px 0 rgba(0,0,0,.14),inset 4px 5px 0 rgba(255,255,255,.45)}
+.sim{border-radius:22px 27px 20px 29px/27px 20px 29px 22px}
+.sim.zap{animation:zapShake .45s ease}
+@keyframes zapShake{20%{transform:translateX(-6px) rotate(-.6deg)}45%{transform:translateX(6px) rotate(.6deg)}70%{transform:translateX(-4px)}}
+.stage{overflow:visible}
+.stageArt{border-radius:24px 24px 0 0;overflow:hidden}
+.addrChip{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:12.5px;background:#17233a;color:#7dd3fc;border-radius:9px;padding:4px 10px;margin:0 0 10px}
+.hintRow{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.hintBtn{background:#fff3d6;color:#8a5a00;border:2px solid #ffd166;border-radius:999px;padding:9px 18px;font-weight:800;font-size:14.5px;box-shadow:inset 0 -3px 0 rgba(138,90,0,.2)}
+@media(prefers-color-scheme:dark){.hintBtn{background:#3d3418;color:#ffd166;border-color:#8a6d1a}}
+.hintBtn:disabled{opacity:.55}
+.hintBox{display:none;margin-top:10px;background:var(--bg);border:2px dashed #ffd166;border-radius:15px;padding:12px 15px;line-height:1.65;font-size:15px}
+.hintBox.show{display:block}
+.hintBox b{color:#b97e00}
+.stickyBar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(1060px,100%);z-index:15;display:none;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--card);border-top:2px solid var(--line);box-shadow:0 -10px 28px rgba(35,64,110,.16)}
+.stickyBar.show{display:flex}
+body.hasSticky .wrap{padding-bottom:168px}
+.snakeTrack{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:2px 0 14px;min-height:46px}
+.claySeg{width:34px;height:34px;flex:none;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;display:flex;align-items:center;justify-content:center;font:800 9.5px ui-monospace,Menlo,Consolas,monospace;color:rgba(20,40,25,.75);box-shadow:inset -4px -6px 0 rgba(0,0,0,.16),inset 4px 5px 0 rgba(255,255,255,.42)}
+.claySeg.head{width:46px;height:46px;font-size:17px}
+.claySeg.pop{animation:segPop .45s cubic-bezier(.2,1.7,.4,1)}
+@keyframes segPop{0%{transform:scale(.15) rotate(-14deg)}100%{transform:scale(1) rotate(0)}}
+.claySeg.flatSeg{transform:scaleY(.45)}
+.snakeTrack .trackNote{color:var(--mut);font-size:13px;font-weight:700;margin-left:8px}
+.codeBlocks{display:grid;gap:16px;padding-bottom:8px}
+.codeBlock{position:relative;text-align:left;background:#17233a;color:#c8f7c5;border:3px solid #2b3c57;border-radius:16px 21px 14px 23px;padding:14px 16px 18px;font:600 15.5px/1.55 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 6px 0 rgba(0,0,0,.25),inset 0 -5px 0 rgba(0,0,0,.3);transition:transform .28s,opacity .28s;word-break:break-word}
+.codeBlock:after{content:"";position:absolute;left:28px;bottom:-12px;width:48px;height:16px;background:radial-gradient(ellipse at center,#0d1526 52%,transparent 72%);border-radius:50%}
+.codeBlock:active{transform:scale(.985,.95)}
+.codeBlock.eaten{transform:translateY(-16px) scale(.22) rotate(-7deg);opacity:0}
+.codeBlock.flat{transform:scaleY(.45);background:#3d1a26;color:#ffc2d1;border-color:#ef476f}
+.codeBlock .wormTag{display:none;margin-left:8px;color:#ffd166;font-weight:800}
+.codeBlock.flat .wormTag{display:inline}
+.insertBar{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.insertBar button{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 12px;min-height:40px;font:800 13.5px ui-monospace,Menlo,Consolas,monospace;box-shadow:inset 0 -3px 0 rgba(35,64,110,.13)}
+.insertBar button:active{transform:scale(.95,.9)}
+.insertBar .insertNote{width:100%;color:var(--mut);font-size:12.5px;font-weight:700}
+.duckBelt{position:relative;height:70px;overflow:hidden;margin:8px 0 2px}
+.duckBelt .beltLine{position:absolute;left:0;right:0;bottom:8px;height:15px;background:repeating-linear-gradient(90deg,#64748b 0 22px,#475569 22px 44px);border-radius:8px}
+.duckBelt.run .beltLine{animation:belt .5s linear infinite}
+.beltDuckEl{position:absolute;bottom:20px;width:46px;height:40px;transition:left .55s ease,transform .3s}
+.beltDuckEl svg{width:100%;height:100%;display:block}
+.beltDuckEl.squashEl{transform:scale(1.2,.68)}
+.duckTower{position:absolute;right:8px;bottom:20px;display:flex;flex-direction:column-reverse;align-items:center}
+.duckTower .beltDuckEl{position:static;width:40px;height:34px;margin-top:-9px}
+.tugRow{display:none;align-items:center;justify-content:center;gap:4px;margin:10px 0 2px}
+.tugRow.show{display:flex}
+.tugRow .tugDuckEl{width:58px;height:50px;flex:none;animation:tugPull .55s ease-in-out infinite alternate}
+.tugRow .tugDuckEl svg{width:100%;height:100%;display:block}
+.tugRow .rope{height:7px;flex:1;max-width:190px;background:repeating-linear-gradient(90deg,#b0894f 0 9px,#8a652e 9px 18px);border-radius:4px;transition:transform .3s}
+.streetRow{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+.houseWin{width:27px;height:34px;border-radius:7px 7px 3px 3px;background:#39466e;border:2px solid #222c4a;transition:background .3s,box-shadow .3s;position:relative}
+.houseWin:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(34,44,74,.55)}
+.houseWin.lit{background:#ffe45e;box-shadow:0 0 16px #ffe45e}
+.seqDots{display:flex;gap:7px;justify-content:center;margin-bottom:12px}
+.seqDots span{width:15px;height:15px;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;background:var(--card);border:2.5px solid var(--line);transition:.25s}
+.seqDots span.hit{background:#57b24a;border-color:#57b24a;transform:scale(1.2)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 </style></head><body>
 <div class="wrap">
   <!-- 大厅 -->
   <section id="lobby">
-    <div class="hero"><h1>四款学习游戏</h1><p>不用注册，点开就玩。大厅分两个区：<b>五成基础区</b>每款 16 关打地基，<b>六七成进阶区</b>单独分出来，PLC 扩到 45 关、Python 38 关、电工 32 关，拖梯形图、故障注入、真写代码项目、题库实操全上。剩下三四成靠真设备和真考试，下面写清楚了。元器件图鉴往下翻。</p>
+    <div class="hero"><h1>四款学习游戏</h1><p>不用注册，点开就玩。好玩抽象版：黏土蛇吃代码块、橡皮鸭果冻按钮传送带、小熊夜晚整街亮灯。大厅分两个区：<b>五成基础区</b>每款 16 关打地基，<b>六七成进阶区</b>单独分出来，PLC 扩到 45 关、Python 38 关、电工 32 关，拖梯形图、故障注入、真写代码项目、题库实操全上。剩下三四成靠真设备和真考试，下面写清楚了。元器件图鉴往下翻。</p>
       <div class="total">🏁 已通关 <b id="totalStars">0</b> / 139 关</div>
       <div class="jumpRow"><button class="jump" id="jumpGames">🎮 五成基础区</button><button class="jump" id="jumpAdv">🚀 六七成进阶区 ↓</button><button class="jump main" id="jumpAtlas">🔧 元器件图鉴 · 38 件元器件 ↓</button></div></div>
 
@@ -304,6 +386,7 @@ pre.ladder{font-size:13.5px;line-height:1.55;white-space:pre}
     </div>
   </section>
 </div>
+<div class="stickyBar" id="stickyBar"></div>
 <div class="sheetWrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="元器件详情">
   <div class="sheetBg" id="sheetBg"></div>
   <div class="sheet"><div class="sheetArt" id="sheetArt"><button class="sheetClose" id="sheetClose" aria-label="关闭">✕</button></div>
@@ -313,109 +396,219 @@ pre.ladder{font-size:13.5px;line-height:1.55;white-space:pre}
 
 <script>
 /* ---------- 角色插图（手绘 SVG） ---------- */
-function snakeSVG(mood){return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="黏土蛇和苹果">
-<rect width="400" height="215" fill="#dff3d8"/><circle cx="348" cy="36" r="24" fill="#ffd93d"/>
-<ellipse cx="70" cy="40" rx="42" ry="16" fill="#fff" opacity=".85"/><ellipse cx="300" cy="58" rx="34" ry="13" fill="#fff" opacity=".7"/>
-<rect y="168" width="400" height="47" fill="#a8dd8e"/>
-${[30,90,330,375].map(x=>`<path d="M${x} 172 q3-14 7 0 q4-12 8 0" stroke="#5da244" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")}
-<g class="critter">
-<circle cx="92" cy="160" r="21" fill="#ff8fab"/><circle cx="128" cy="148" r="23" fill="#ffb703"/>
-<circle cx="166" cy="158" r="24" fill="#4cc9f0"/><circle cx="205" cy="146" r="25" fill="#7ac74f"/>
-<circle cx="240" cy="128" r="27" fill="#57b24a"/>
-<circle cx="232" cy="120" r="4.5" fill="#233044"/><circle cx="252" cy="120" r="4.5" fill="#233044"/>
-<circle cx="233.5" cy="118.5" r="1.6" fill="#fff"/><circle cx="253.5" cy="118.5" r="1.6" fill="#fff"/>
-<circle cx="224" cy="133" r="6" fill="#ffb3c1"/><circle cx="260" cy="133" r="6" fill="#ffb3c1"/>
-<path d="M234 136 q8 7 16 0" stroke="#233044" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M266 132 q16 2 20 10 M286 142 l7-5 M286 142 l8 3" stroke="#ef476f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<path d="M222 104 q18-12 36 0" stroke="#3e8e35" stroke-width="5" fill="none" stroke-linecap="round"/>
+/* ---------- 角色插图：黏土定格 / 橡皮鸭果冻工厂 / 小熊夜晚果冻灯 ---------- */
+const SKINS=[
+ {n:"原味黏土蛇",body:["#57b24a","#7ac74f","#4cc9f0","#ffb703","#ff8fab"],head:"#57b24a"},
+ {n:"彩虹黏土蛇",body:["#ef476f","#ffb703","#57b24a","#4cc9f0","#9b5de5"],head:"#ef476f"},
+ {n:"金蛇",body:["#f4c542","#ffd93d","#e8a100","#ffe873","#d9a400"],head:"#f4c542"},
+ {n:"夜光蛇",body:["#00f5d4","#00bbf9","#9b5de5","#f15bb5","#fee440"],head:"#00f5d4"},
+ {n:"钻石蛇",body:["#a8e6ff","#d6f4ff","#8fd3f4","#e6fbff","#b8c7ff"],head:"#a8e6ff"}];
+function pyDone(){try{return doneOf("python").length}catch(e){return 0}}
+function skinOf(){const d=pyDone();return d>=32?SKINS[4]:d>=24?SKINS[3]:d>=16?SKINS[2]:d>=8?SKINS[1]:SKINS[0]}
+function snakeSegCount(){return Math.min(15,5+Math.floor(pyDone()/2))}
+function clayBall(x,y,r,fill,glyph){
+  x=+x;y=+y;r=+r;
+  return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>
+  <path d="M${x-r*.55} ${y+r*.25} a${r*.62} ${r*.62} 0 0 1 ${r*1.1} 0" stroke="rgba(0,0,0,.14)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M${x-r*.38} ${y+r*.48} a${r*.45} ${r*.45} 0 0 1 ${r*.76} 0" stroke="rgba(0,0,0,.11)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="${x-r*.34}" cy="${y-r*.4}" rx="${r*.3}" ry="${r*.18}" fill="rgba(255,255,255,.5)"/>
+  ${glyph?`<text x="${x}" y="${y+3.5}" font-size="${Math.max(8,r*.42)}" font-weight="800" fill="rgba(20,40,25,.72)" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">${glyph}</text>`:""}</g>`;
+}
+function snakeSVG(mood){
+  const skin=skinOf(),n=snakeSegCount()+(mood==="grow"?1:0);
+  const glyphs=["print","=","for","if","[]","def","{}","len","while","return","+","%","in","()","#"];
+  const r=Math.max(13,25-n*.75),x0=58,x1=238;
+  let segs="";
+  for(let i=0;i<n;i++){
+    const t=n===1?0:i/(n-1),x=x0+(x1-x0)*t,y=158-Math.sin(t*Math.PI*2.1)*17-t*22;
+    segs+=clayBall(x.toFixed(1),y.toFixed(1),r.toFixed(1),skin.body[i%skin.body.length],glyphs[i%glyphs.length]);
+  }
+  const hx=272,hy=118;
+  const eyes=mood==="flat"
+    ?`<path d="M${hx-16} ${hy-10} l9 9 M${hx-7} ${hy-10} l-9 9 M${hx+7} ${hy-10} l9 9 M${hx+16} ${hy-10} l-9 9" stroke="#233044" stroke-width="3.4" stroke-linecap="round"/>`
+    :mood==="happy"
+    ?`<path d="M${hx-17} ${hy-4} q6-8 12 0 M${hx+5} ${hy-4} q6-8 12 0" stroke="#233044" stroke-width="3.6" fill="none" stroke-linecap="round"/>`
+    :`<circle cx="${hx-11}" cy="${hy-6}" r="4.6" fill="#233044"/><circle cx="${hx+11}" cy="${hy-6}" r="4.6" fill="#233044"/>
+      <circle cx="${hx-9.5}" cy="${hy-7.5}" r="1.6" fill="#fff"/><circle cx="${hx+12.5}" cy="${hy-7.5}" r="1.6" fill="#fff"/>`;
+  return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="黏土蛇吃代码块">
+<rect width="400" height="215" fill="#dff3d8"/>
+<g class="gear"><circle cx="350" cy="38" r="21" fill="#ffd93d"/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="346" y="6" width="8" height="13" rx="4" fill="#ffb703" transform="rotate(${a} 350 38)"/>`).join("")}<circle cx="350" cy="38" r="7" fill="#ffe873"/></g>
+<g fill="#fff" opacity=".92"><circle cx="62" cy="42" r="17"/><circle cx="86" cy="36" r="21"/><circle cx="112" cy="44" r="15"/><circle cx="268" cy="34" r="13"/><circle cx="288" cy="29" r="16"/><circle cx="306" cy="36" r="11"/></g>
+<path d="M0 178 Q70 152 140 172 T400 166 V215 H0z" fill="#a8dd8e"/>
+<path d="M0 196 Q110 178 220 192 T400 190 V215 H0z" fill="#8fd07a"/>
+${[26,96,330,378].map(x=>`<path d="M${x} 196 q3-15 7 0 q4-13 8 0" stroke="#5da244" stroke-width="3.4" fill="none" stroke-linecap="round"/>`).join("")}
+<circle cx="44" cy="128" r="6" fill="#ff8fab"/><circle cx="368" cy="118" r="6" fill="#ffd166"/><circle cx="140" cy="82" r="5" fill="#4cc9f0"/><circle cx="318" cy="86" r="4.5" fill="#ff8fab"/>
+<g class="critter${mood==="flat"?" flat":""}">
+${segs}
+<circle cx="${hx}" cy="${hy}" r="31" fill="${skin.head}"/>
+<path d="M${hx-20} ${hy+16} a24 24 0 0 0 40 0" stroke="rgba(0,0,0,.14)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="${hx-12}" cy="${hy-16}" rx="10" ry="6" fill="rgba(255,255,255,.5)"/>
+<path d="M${hx-24} ${hy-24} q24-15 48 0" stroke="#3e8e35" stroke-width="6" fill="none" stroke-linecap="round"/>
+${eyes}
+<circle cx="${hx-19}" cy="${hy+7}" r="6.5" fill="#ffb3c1"/><circle cx="${hx+19}" cy="${hy+7}" r="6.5" fill="#ffb3c1"/>
+<path d="M${hx-8} ${hy+11} q8 8 16 0" stroke="#233044" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<path d="M${hx+29} ${hy+8} q17 1 21 10 M${hx+50} ${hy+18} l8-6 M${hx+50} ${hy+18} l9 3" stroke="#ef476f" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+${mood==="worm"?`<g><path d="M${hx+34} ${hy+30} q10-12 20-2 q10 10 20 0" stroke="#9b5de5" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="${hx+72}" cy="${hy+26}" r="2.6" fill="#233044"/></g>`:""}
 </g>
-<g><circle cx="322" cy="152" r="20" fill="#ef476f"/><circle cx="314" cy="144" r="6" fill="#ff8fa3"/>
-<path d="M322 132 q2-10 10-13" stroke="#7a4a21" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M332 120 q14-8 20 2 q-12 8-20-2" fill="#57b24a"/></g>
-<circle cx="60" cy="120" r="5" fill="#ff8fab"/><circle cx="352" cy="108" r="5" fill="#ffd166"/><circle cx="130" cy="86" r="4" fill="#4cc9f0"/>
-</svg>`}
-function duckSVG(){return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="鸭鸭玩具工厂">
+<g><circle cx="352" cy="158" r="21" fill="#ef476f"/><ellipse cx="344" cy="149" rx="7" ry="4.5" fill="#ff8fa3"/>
+<text x="352" y="164" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">{ }</text>
+<path d="M352 137 q2-11 11-14" stroke="#7a4a21" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M363 124 q15-8 21 2 q-13 8-21-2" fill="#57b24a"/></g>
+</svg>`;
+}
+function miniDuck(x,y,s,fill,flip){
+  return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">
+  <ellipse cx="0" cy="0" rx="24" ry="18" fill="${fill||"#ffd93d"}"/>
+  <path d="M-20-4 q-11-2-13-11 q10-1 15 6z" fill="#f4c542"/>
+  <circle cx="17" cy="-15" r="13" fill="${fill||"#ffd93d"}"/>
+  <ellipse cx="29" cy="-12" rx="7.5" ry="4.6" fill="#ff8a3d"/>
+  <circle cx="19" cy="-18" r="2.4" fill="#233044"/>
+  <circle cx="11" cy="-11" r="3.6" fill="#ffb3c1"/>
+  <ellipse cx="-3" cy="1" rx="11" ry="7" fill="#f4c542" transform="rotate(-18 -3 1)"/>
+  <ellipse cx="-7" cy="-8" rx="8" ry="4.4" fill="rgba(255,255,255,.5)"/></g>`;
+}
+function duckSVG(mood){
+  const lift=mood==="clamp"?-20:0;
+  return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="橡皮鸭果冻按钮传送带工厂">
 <rect width="400" height="215" fill="#fff3d6"/>
-<rect x="18" y="26" width="364" height="10" rx="5" fill="#e8c98a"/>
-${[60,140,220,300].map(x=>`<line x1="${x}" y1="36" x2="${x}" y2="54" stroke="#b0894f" stroke-width="3"/><circle cx="${x}" cy="62" r="9" fill="#ffe45e" stroke="#f0b429" stroke-width="3"/>`).join("")}
-<rect x="286" y="86" width="86" height="70" rx="10" fill="#b8c7dd"/><rect x="298" y="98" width="62" height="34" rx="6" fill="#eaf2fb"/>
-<path d="M306 124 l14-14 12 10 16-16" stroke="#3a86ff" stroke-width="4" fill="none" stroke-linecap="round"/>
-<circle cx="306" cy="144" r="6" fill="#e63946"/><circle cx="328" cy="144" r="6" fill="#35b558"/><circle cx="350" cy="144" r="6" fill="#ffb703"/>
-<rect y="168" width="400" height="47" fill="#d9e2ee"/>
-<rect x="24" y="156" width="352" height="16" rx="8" fill="#64748b"/>
-${[50,110,170,230,290,350].map(x=>`<circle cx="${x}" cy="164" r="5" fill="#cbd5e1"/>`).join("")}
-<g class="critter">
-<ellipse cx="168" cy="122" rx="52" ry="42" fill="#ffd93d"/>
-<path d="M120 118 q-22-4-26-22 q20-2 30 12z" fill="#f4c542"/>
-<circle cx="208" cy="88" r="30" fill="#ffd93d"/>
-<path d="M196 62 q4-14 16-16 M208 60 q10-10 20-8" stroke="#f4c542" stroke-width="6" fill="none" stroke-linecap="round"/>
-<ellipse cx="236" cy="96" rx="15" ry="9" fill="#ff8a3d"/>
-<circle cx="212" cy="82" r="4.5" fill="#233044"/><circle cx="213.5" cy="80.5" r="1.6" fill="#fff"/>
-<circle cx="196" cy="96" r="7" fill="#ffb3c1"/>
-<ellipse cx="158" cy="124" rx="24" ry="15" fill="#f4c542" transform="rotate(-18 158 124)"/>
-<path d="M150 160 v8 M186 160 v8" stroke="#ff8a3d" stroke-width="6" stroke-linecap="round"/>
+<g class="gear" opacity=".9"><circle cx="52" cy="52" r="24" fill="#f4c542"/>${[0,60,120,180,240,300].map(a=>`<rect x="47" y="20" width="10" height="14" rx="4" fill="#e8a100" transform="rotate(${a} 52 52)"/>`).join("")}<circle cx="52" cy="52" r="9" fill="#fff3d6"/></g>
+<g class="gear rev" opacity=".85"><circle cx="104" cy="34" r="16" fill="#4cc9f0"/>${[0,60,120,180,240,300].map(a=>`<rect x="100" y="12" width="8" height="11" rx="3.5" fill="#3a86ff" transform="rotate(${a} 104 34)"/>`).join("")}<circle cx="104" cy="34" r="6" fill="#fff3d6"/></g>
+<rect x="292" y="70" width="92" height="86" rx="12" fill="#b8c7dd"/><rect x="304" y="82" width="68" height="36" rx="7" fill="#17233a"/>
+<path d="M312 108 l13-13 11 9 15-15" stroke="#7dd3fc" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M312 96 h52" stroke="#2b3c57" stroke-width="3"/>
+<circle cx="314" cy="136" r="10" fill="#35b558"/><ellipse cx="310" cy="132" rx="4" ry="2.6" fill="rgba(255,255,255,.65)"/>
+<circle cx="342" cy="136" r="10" fill="#e63946"/><ellipse cx="338" cy="132" rx="4" ry="2.6" fill="rgba(255,255,255,.65)"/>
+<circle cx="366" cy="136" r="8" fill="#ffb703"/><ellipse cx="363" cy="133" rx="3.2" ry="2.2" fill="rgba(255,255,255,.65)"/>
+<rect x="150" y="22" width="118" height="12" rx="6" fill="#e8c98a"/>
+${[172,209,246].map(x=>`<line x1="${x}" y1="34" x2="${x}" y2="48" stroke="#b0894f" stroke-width="3"/><circle class="jellyGlow" cx="${x}" cy="56" r="13" fill="#ffe45e" opacity=".5"/><circle cx="${x}" cy="56" r="8" fill="#ffe45e" stroke="#f0b429" stroke-width="3"/>`).join("")}
+<rect y="172" width="400" height="43" fill="#d9e2ee"/>
+<rect x="16" y="158" width="368" height="17" rx="8.5" fill="#64748b"/>
+${[44,104,164,224,284,344].map(x=>`<circle cx="${x}" cy="166.5" r="5.4" fill="#cbd5e1"/>`).join("")}
+<g class="beltDuckSvg">${miniDuck(66,138,.82,"#ffe873")}${miniDuck(330,138,.82,"#ffe873")}</g>
+${mood==="tug"?`<g class="tugDuck">${miniDuck(96,128,1.05,"#ffd93d")}</g>
+<path d="M128 116 Q200 100 272 116" stroke="#b0894f" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="11 8"/>
+<circle cx="200" cy="107" r="8" fill="#e63946"/>
+<g class="tugDuck">${miniDuck(304,128,1.05,"#ffb703",true)}</g>`
+:`<g class="critter${mood==="squash"?" squash":""}" transform="translate(0 ${lift})">
+<ellipse cx="196" cy="126" rx="54" ry="43" fill="#ffd93d"/>
+<path d="M148 120 q-23-4-27-23 q21-2 31 13z" fill="#f4c542"/>
+<path d="M152 152 a52 40 0 0 0 88 0" stroke="rgba(180,120,0,.35)" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="238" cy="90" r="31" fill="#ffd93d"/>
+<path d="M226 64 q4-15 17-17 M238 62 q10-11 21-9" stroke="#f4c542" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="267" cy="98" rx="16" ry="9.5" fill="#ff8a3d"/>
+<circle cx="242" cy="84" r="4.8" fill="#233044"/><circle cx="243.6" cy="82.4" r="1.7" fill="#fff"/>
+<circle cx="226" cy="98" r="7.5" fill="#ffb3c1"/>
+<ellipse cx="186" cy="128" rx="25" ry="16" fill="#f4c542" transform="rotate(-18 186 128)"/>
+<ellipse cx="176" cy="104" rx="17" ry="9" fill="rgba(255,255,255,.5)" transform="rotate(-16 176 104)"/>
+<path d="M178 164 v9 M214 164 v9" stroke="#ff8a3d" stroke-width="6.5" stroke-linecap="round"/>
+${mood==="clamp"?`<path d="M282 74 q7 9 0 14 q-7-5 0-14" fill="#4cc9f0"/><path d="M206 58 q7 9 0 14 q-7-5 0-14" fill="#4cc9f0"/>`:""}
 </g>
-<g opacity=".95"><ellipse cx="66" cy="140" rx="26" ry="20" fill="#ffe873"/><circle cx="86" cy="124" r="15" fill="#ffe873"/>
-<ellipse cx="100" cy="128" rx="8" ry="5" fill="#ff8a3d"/><circle cx="88" cy="121" r="2.6" fill="#233044"/><circle cx="80" cy="129" r="4" fill="#ffb3c1"/></g>
-</svg>`}
-function bearSVG(){return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="小熊电工和街道小城">
-<rect width="400" height="215" fill="#2b3a67"/><circle cx="352" cy="34" r="17" fill="#f6ead2"/><circle cx="344" cy="30" r="14" fill="#2b3a67"/>
-${[[40,30],[90,52],[150,24],[210,44],[280,26],[320,66],[60,84]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#ffe9a8"/>`).join("")}
-<g><rect x="16" y="96" width="62" height="72" fill="#5b6fa6"/><path d="M10 98 L47 70 L84 98z" fill="#e07a5f"/>
-<rect x="30" y="112" width="14" height="16" fill="#ffe45e"/><rect x="52" y="112" width="14" height="16" fill="#39466e"/><rect x="40" y="140" width="16" height="28" fill="#39466e"/></g>
-<g><rect x="300" y="88" width="70" height="80" fill="#7a6ba8"/><path d="M294 90 L335 60 L376 90z" fill="#c95d63"/>
-<rect x="314" y="104" width="15" height="17" fill="#ffe45e"/><rect x="342" y="104" width="15" height="17" fill="#ffe45e"/><rect x="327" y="138" width="17" height="30" fill="#463a63"/></g>
-<rect y="168" width="400" height="47" fill="#46557e"/>
-<path d="M0 190 H400" stroke="#ffe9a8" stroke-width="4" stroke-dasharray="26 20"/>
-<g><line x1="118" y1="168" x2="118" y2="104" stroke="#222c4a" stroke-width="6"/><circle cx="118" cy="96" r="11" fill="#ffe45e"/><circle cx="118" cy="96" r="20" fill="#ffe45e" opacity=".25"/></g>
+${mood==="tower"?`${miniDuck(196,52,.78,"#ffe873")}${miniDuck(196,24,.66,"#ffd93d")}`:""}
+${mood==="clamp"?`<g class="clampArm"><rect x="228" y="-6" width="16" height="58" rx="7" fill="#64748b"/>
+<path d="M212 48 q-16 22-4 42 M260 48 q16 22 4 42" stroke="#475569" stroke-width="10" fill="none" stroke-linecap="round"/>
+<circle cx="236" cy="50" r="11" fill="#94a3b8"/><circle cx="236" cy="50" r="4.5" fill="#475569"/></g>`:""}`}
+</svg>`;
+}
+function bearSVG(mood){
+  const lit=mood==="lit",spiky=mood==="spiky",smoke=mood==="smoke";
+  const win=(x,y,on)=>`<rect x="${x}" y="${y}" width="15" height="18" rx="3" fill="${on?"#ffe45e":"#39466e"}"/>${on?`<circle class="jellyGlow" cx="${x+7.5}" cy="${y+9}" r="15" fill="#ffe45e" opacity=".45"/>`:""}`;
+  const lamp=(x,on)=>`<line x1="${x}" y1="170" x2="${x}" y2="108" stroke="#222c4a" stroke-width="6" stroke-linecap="round"/>
+    ${on?`<circle class="jellyGlow" cx="${x}" cy="98" r="24" fill="#ffe45e" opacity=".5"/><path d="M${x-24} 170 L${x} 104 L${x+24} 170z" fill="#ffe45e" opacity=".13"/>`:""}
+    <circle cx="${x}" cy="98" r="12" fill="${on?"#ffe45e":"#8a97b5"}"/><ellipse cx="${x-4}" cy="93" rx="4.6" ry="3" fill="rgba(255,255,255,.7)"/>`;
+  const spikes=(spiky||smoke)?`<path d="M219 66 L228 84 L244 70 L246 90 L264 82 L256 100 L274 100 L260 114 L276 122 L258 130 L268 146 L248 146 L250 164 L232 152 L219 168 L206 152 L188 164 L190 146 L170 146 L180 130 L162 122 L178 114 L164 100 L182 100 L174 82 L192 90 L194 70 L210 84z" fill="#8a5a38"/>`:"";
+  return `<svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" role="img" aria-label="小熊电工和夜晚街道果冻灯">
+<rect width="400" height="215" fill="#2b3a67"/>
+<circle cx="352" cy="34" r="17" fill="#f6ead2"/><circle cx="344" cy="30" r="14" fill="#2b3a67"/>
+${[[40,30],[90,52],[150,24],[210,44],[280,26],[320,66],[60,84],[130,62]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#ffe9a8"/>`).join("")}
+<g><rect x="14" y="98" width="64" height="72" rx="5" fill="#5b6fa6"/><path d="M8 100 L46 71 L84 100z" fill="#e07a5f"/>
+${win(28,112,lit||true)}${win(52,112,lit)}<rect x="38" y="142" width="17" height="28" rx="3" fill="#39466e"/></g>
+<g><rect x="302" y="90" width="72" height="80" rx="5" fill="#7a6ba8"/><path d="M296 92 L338 61 L380 92z" fill="#c95d63"/>
+${win(316,104,lit||true)}${win(344,104,lit||true)}<rect x="330" y="140" width="18" height="30" rx="3" fill="#463a63"/></g>
+<rect y="170" width="400" height="45" fill="#46557e"/>
+<path d="M0 192 H400" stroke="#ffe9a8" stroke-width="4" stroke-dasharray="26 20"/>
+${lamp(116,lit||true)}${lamp(284,lit)}
 <g class="critter">
-<circle cx="196" cy="92" r="13" fill="#a9744f"/><circle cx="196" cy="92" r="6" fill="#e8c39a"/>
-<circle cx="242" cy="92" r="13" fill="#a9744f"/><circle cx="242" cy="92" r="6" fill="#e8c39a"/>
-<circle cx="219" cy="112" r="31" fill="#b9835a"/>
-<path d="M188 104 a31 31 0 0 1 62 0z" fill="#ffb703"/><rect x="184" y="100" width="70" height="9" rx="4" fill="#f59e0b"/>
-<ellipse cx="219" cy="126" rx="15" ry="11" fill="#e8c39a"/><ellipse cx="219" cy="121" rx="6" ry="4.5" fill="#5b3a24"/>
-<path d="M219 125 v5 M219 130 q-6 6-12 2 M219 130 q6 6 12 2" stroke="#5b3a24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<circle cx="205" cy="112" r="3.6" fill="#2b1c10"/><circle cx="233" cy="112" r="3.6" fill="#2b1c10"/>
-<circle cx="196" cy="122" r="5.5" fill="#ffb3c1" opacity=".8"/><circle cx="242" cy="122" r="5.5" fill="#ffb3c1" opacity=".8"/>
-<path d="M196 140 q23-10 46 0 l6 34 h-58z" fill="#3a86ff"/><rect x="206" y="146" width="26" height="20" rx="4" fill="#2f6fd0"/>
-<path d="M196 146 q-20 8-24 26" stroke="#a9744f" stroke-width="13" fill="none" stroke-linecap="round"/>
-<path d="M242 146 q20 4 28-12" stroke="#a9744f" stroke-width="13" fill="none" stroke-linecap="round"/>
+${spikes}
+<circle cx="195" cy="94" r="13.5" fill="#a9744f"/><circle cx="195" cy="94" r="6.2" fill="#e8c39a"/>
+<circle cx="243" cy="94" r="13.5" fill="#a9744f"/><circle cx="243" cy="94" r="6.2" fill="#e8c39a"/>
+<circle cx="219" cy="114" r="32" fill="#b9835a"/>
+<path d="M187 106 a32 32 0 0 1 64 0z" fill="#ffb703"/><rect x="183" y="102" width="72" height="9.5" rx="4.5" fill="#f59e0b"/>
+<ellipse cx="207" cy="90" rx="11" ry="5.5" fill="rgba(255,255,255,.55)" transform="rotate(-14 207 90)"/>
+<ellipse cx="219" cy="128" rx="15.5" ry="11.5" fill="#e8c39a"/><ellipse cx="219" cy="123" rx="6.2" ry="4.6" fill="#5b3a24"/>
+${spiky||smoke
+  ?`<circle cx="204" cy="114" r="5" fill="#fff"/><circle cx="234" cy="114" r="5" fill="#fff"/><circle cx="204" cy="114" r="2.2" fill="#2b1c10"/><circle cx="234" cy="114" r="2.2" fill="#2b1c10"/>
+    <circle cx="219" cy="136" r="4.6" fill="#5b3a24"/>`
+  :lit
+  ?`<path d="M198 114 q6-7 12 0 M228 114 q6-7 12 0" stroke="#2b1c10" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M219 128 v4 M219 132 q-7 7-13 2 M219 132 q7 7 13 2" stroke="#5b3a24" stroke-width="2.7" fill="none" stroke-linecap="round"/>`
+  :`<circle cx="204" cy="114" r="3.7" fill="#2b1c10"/><circle cx="234" cy="114" r="3.7" fill="#2b1c10"/>
+    <path d="M219 128 v4 M219 132 q-6 6-12 2 M219 132 q6 6 12 2" stroke="#5b3a24" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}
+<circle cx="195" cy="124" r="5.8" fill="#ffb3c1" opacity=".85"/><circle cx="243" cy="124" r="5.8" fill="#ffb3c1" opacity=".85"/>
+<path d="M195 142 q24-11 48 0 l7 36 h-62z" fill="#3a86ff"/><rect x="206" y="148" width="26" height="21" rx="4" fill="#2f6fd0"/>
+<path d="M188 160 h62" stroke="#f59e0b" stroke-width="6"/>
+<path d="M195 148 q-21 8-25 27" stroke="#a9744f" stroke-width="13.5" fill="none" stroke-linecap="round"/>
+<path d="M243 148 q21 ${lit?"-14":"3"} 30 ${lit?"-30":"-13"}" stroke="#a9744f" stroke-width="13.5" fill="none" stroke-linecap="round"/>
 </g>
-<g><rect x="150" y="166" width="44" height="26" rx="6" fill="#e63946"/><rect x="162" y="158" width="20" height="10" rx="5" fill="none" stroke="#b02334" stroke-width="4"/>
-<path d="M172 172 l-5 8 h7 l-4 7 11-10 h-7 l4-5z" fill="#ffe45e"/></g>
-</svg>`}
+${smoke?`<g fill="#cbd5e1"><circle class="smokePuff" cx="206" cy="76" r="9"/><circle class="smokePuff" style="animation-delay:.35s" cx="224" cy="70" r="11"/><circle class="smokePuff" style="animation-delay:.7s" cx="240" cy="78" r="8"/></g>`:""}
+<g><rect x="148" y="168" width="45" height="27" rx="6" fill="#e63946"/><rect x="160" y="160" width="21" height="10" rx="5" fill="none" stroke="#b02334" stroke-width="4"/>
+<path d="M171 174 l-5.5 8.5 h7.5 l-4.5 7.5 11.5-10.5 h-7.5 l4.5-5.5z" fill="#ffe45e"/></g>
+</svg>`;
+}
+function miniDuckEl(fill,flip){
+  return `<svg viewBox="-42 -36 84 62" aria-hidden="true"><g transform="scale(${flip?-1:1} 1)">
+  <ellipse cx="0" cy="4" rx="27" ry="20" fill="${fill||"#ffd93d"}"/>
+  <path d="M-23 0 q-12-2-14-12 q11-1 16 7z" fill="#f4c542"/>
+  <circle cx="19" cy="-14" r="14.5" fill="${fill||"#ffd93d"}"/>
+  <ellipse cx="32" cy="-11" rx="8.5" ry="5" fill="#ff8a3d"/>
+  <circle cx="21" cy="-17" r="2.7" fill="#233044"/>
+  <circle cx="12" cy="-9" r="4" fill="#ffb3c1"/>
+  <ellipse cx="-3" cy="5" rx="12" ry="7.5" fill="#f4c542" transform="rotate(-18 -3 5)"/>
+  <ellipse cx="-8" cy="-5" rx="9" ry="4.8" fill="rgba(255,255,255,.5)"/></g></svg>`;
+}
 
 /* ---------- 题目数据 ---------- */
 const GAMES={
 python:{name:"Python 黏土蛇",sub:"喂不听话的黏土蛇吃苹果，顺手学会输出、变量、循环",tag:"编程入门",color:"#57b24a",art:snakeSVG,
  say:["我叫团团！写对代码，我就吃到苹果。","肚子饿啦，快运行代码喂我。","你写一句，我动一下，来试试。"],
  levels:[
- {t:"第一口苹果 · print",q:"print 是「把东西说出来」。运行这句，屏幕上会出现什么？",code:'<span class="k">print</span>(<span class="s">"你好，苹果！"</span>)',opts:["你好，苹果！","print","什么都不会出现"],a:0,why:"print 后面括号里的文字会被原样显示出来。引号只是告诉电脑「这是文字」，不会一起显示。"},
- {t:"把苹果存起来 · 变量",q:"变量就像贴了标签的盒子。运行后会显示几？",code:'apples = <span class="n">3</span>\n<span class="k">print</span>(apples + <span class="n">2</span>)',opts:["3","5","apples + 2"],a:1,why:"apples 盒子里装着 3，所以 apples + 2 就是 3 + 2 = 5。"},
+ {t:"第一口苹果 · print",sim:"code",q:"print 是「把东西说出来」。写一句代码喂团团，让屏幕显示「你好，苹果！」。",
+  starter:"# 写 print，把「你好，苹果！」说出来\n",expect:"你好，苹果！",need:["print"],
+  why:"print 后面括号里的文字会被原样显示出来。引号只是告诉电脑「这是文字」，不会一起显示。"},
+ {t:"把苹果存起来 · 变量",sim:"code",q:"变量就像贴了标签的盒子。apples 盒子里装着 3，写代码输出 apples 加 2 的结果。",
+  starter:"apples = 3\n# 输出 apples + 2 的结果\n",expect:"5",need:["apples+2","print"],
+  why:"apples 盒子里装着 3，所以 apples + 2 就是 3 + 2 = 5。变量就是给数据起个名字，以后改一处全生效。"},
  {t:"文字和数字不一样",q:"哪一句能让团团吃到 3 个苹果的提示？注意引号！",code:'',opts:['print("我吃了" + 3 + "个苹果")','print("我吃了3个苹果")','print(我吃了3个苹果)'],a:1,why:"文字要放在引号里；文字和数字不能直接用 + 拼。最简单：把整句话都写进引号。"},
- {t:"连吃三口 · for 循环",sim:"loop",q:"for 循环就是「重复做」。点运行，看团团吃几口。",code:'<span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(<span class="n">3</span>):\n    <span class="k">print</span>(<span class="s">"吃一口苹果"</span>)',why:"range(3) 让里面的事重复 3 次，所以「吃一口苹果」会出现 3 遍，团团连吃三口。"},
- {t:"饿了才吃 · if 判断",q:"hungry 是 True（是真的）。运行后会显示什么？",code:'hungry = <span class="k">True</span>\n<span class="k">if</span> hungry:\n    <span class="k">print</span>(<span class="s">"开吃！"</span>)\n<span class="k">else</span>:\n    <span class="k">print</span>(<span class="s">"先睡一觉"</span>)',opts:["开吃！","先睡一觉","两句都显示"],a:0,why:"if 后面的条件是真的，就执行 if 下面缩进的那句；else 是「不然的话」，这次轮不到它。"},
- {t:"一篮子水果 · 列表",q:"列表从 0 开始数。fruits[0] 是哪一个？",code:'fruits = [<span class="s">"苹果"</span>, <span class="s">"香蕉"</span>, <span class="s">"葡萄"</span>]\n<span class="k">print</span>(fruits[<span class="n">0</span>])',opts:["香蕉","苹果","葡萄"],a:1,why:"电脑数数从 0 开始：0 号是苹果，1 号是香蕉，2 号是葡萄。这是最容易记错的一点。"},
- {t:"数到饱 · 累加",q:"total 一开始是 0，每轮加 1，重复 4 轮。最后显示几？",code:'total = <span class="n">0</span>\n<span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(<span class="n">4</span>):\n    total = total + <span class="n">1</span>\n<span class="k">print</span>(total)',opts:["3","4","0"],a:1,why:"total 依次变成 1、2、3、4。循环 4 次，就加了 4 次 1。"},
- {t:"毕业大餐 · 综合",q:"团团想吃 2 个苹果，每个 5 元。一共多少钱？",code:'price = <span class="n">5</span>\ncount = <span class="n">2</span>\n<span class="k">print</span>(price * count)',opts:["7 元","10 元","52 元"],a:1,why:"* 是乘号，5 × 2 = 10。你已经会用变量算账啦，团团吃饱了！"}
+ {t:"连吃三口 · for 循环",sim:"loop",q:"for 循环就是「重复做」。点一次运行，程序自己把三口吃完，看它重复几遍。",code:'<span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(<span class="n">3</span>):\n    <span class="k">print</span>(<span class="s">"吃一口苹果"</span>)',why:"range(3) 让里面的事重复 3 次，所以「吃一口苹果」会出现 3 遍，团团连吃三口。"},
+ {t:"饿了才吃 · if 判断",sim:"code",q:"hungry 是 True（饿了）。用 if / else 写判断：饿了输出「开吃！」，不然输出「先睡一觉」。",
+  starter:"hungry = True\n# 用 if / else 判断并输出\n",expect:"开吃！",need:["if","else"],
+  why:"if 后面的条件是真的，就执行 if 下面缩进的那句；else 是「不然的话」，这次轮不到它。缩进决定哪句归 if 管。"},
+ {t:"一篮子水果 · 列表",sim:"code",q:"列表从 0 开始数。写代码输出 fruits 里 0 号那个水果，喂给团团。",
+  starter:'fruits = ["苹果", "香蕉", "葡萄"]\n# 输出 0 号水果\n',expect:"苹果",need:["fruits[0]"],
+  why:"电脑数数从 0 开始：0 号是苹果，1 号是香蕉，2 号是葡萄。这是最容易记错的一点，写代码时天天碰。"},
+ {t:"数到饱 · 累加",sim:"code",q:"total 一开始是 0。补完循环体，让 total 每轮加 1，重复 4 轮后输出。",
+  starter:"total = 0\nfor i in range(4):\n    # 让 total 每轮加 1\nprint(total)",expect:"4",needAny:["total=total+1","total+=1"],
+  why:"total 依次变成 1、2、3、4。循环 4 次，就加了 4 次 1。累加器先设 0、循环里往上加，是统计的基本套路。"},
+ {t:"毕业大餐 · 综合",sim:"code",q:"团团想吃 2 个苹果，每个 5 元。写代码算总价并输出。",
+  starter:"price = 5\ncount = 2\n# 输出总价：单价乘个数\n",expect:"10",need:["price*count","print"],
+  why:"* 是乘号，5 × 2 = 10。你已经会用变量算账啦，团团吃饱了！入门篇通关，实战篇开始真项目。"}
  ]},
 plc:{name:"PLC 鸭鸭工厂",sub:"当鸭鸭玩具工厂的小师傅，学自锁、互锁、定时、计数",tag:"自动化入门",color:"#e8930c",art:duckSVG,
  say:["我是厂长鸭！程序写对，传送带才转。","按钮别乱按，先想清楚再动手。","鸭鸭出洋相，就是程序在提醒你。"],
  levels:[
  {t:"认识按钮 · 常开常闭",q:"启动按钮平时是断开的，按下才接通。它叫什么触点？",code:'SB1 启动按钮：平时断开，按下接通',opts:["常开触点","常闭触点","短路触点"],a:0,why:"「常开」= 平常开着（断开），动作时闭合。启动按钮用常开，停止和急停一般用常闭，断线也能停机，更安全。"},
- {t:"松手也不停 · 自锁",sim:"selflock",q:"电机要做到：按一下启动就一直转，按停止才停。来操作一遍。",why:"这就是自锁：电机自己的触点并联在启动按钮两边，松手后电流从那条路继续走，所以不会停。"},
- {t:"不能同时转 · 互锁",sim:"interlock",q:"传送带能正转也能反转，但绝不能两个一起通电。试试互锁。",why:"互锁就是把对方的常闭触点串进自己的回路：正转时反转回路被断开，按了也没用，防止短路和打架。"},
+ {t:"松手也不停 · 自锁",sim:"selflock",q:"电机要做到：按一下启动就一直转，按停止才停。来操作一遍。",why:"这就是自锁：KM 自己的常开辅助触点并联在启动按钮 SB1 两边，松手后电流从那条路继续走，所以不会停。停止 SB2 必须用常闭触点串在回路最前面：一按就断、电线断了也自动停机，这才安全。S7-1200 里 SB1 接 I0.0、SB2 接 I0.1、KM 线圈接 Q0.0。"},
+ {t:"不能同时转 · 互锁",sim:"interlock",q:"传送带能正转也能反转，但绝不能两个一起通电。试试互锁。",why:"互锁就是把对方接触器的常闭触点串进自己的回路：正转时反转回路被断开，按了也没用。防的是正反转同时吸合造成相间短路烧设备。现场常用按钮互锁加接触器互锁双保险，S7-1200 里正转 Q0.0、反转 Q0.1 绝不能同时为 1。"},
  {t:"等一等再走 · 定时器",sim:"timer",q:"鸭鸭上色后要等 3 秒晾干，传送带才能动。用定时器试一遍。",why:"TON 是通电延时定时器：信号来了先计时，时间到输出才接通。晾干、延时启动都靠它。"},
  {t:"数鸭子 · 计数器",sim:"counter",q:"每过一只鸭鸭，传感器闪一下。数满 5 只就装箱，你来数。",why:"计数器每收到一个脉冲就加 1，到设定值就输出。数产品、数圈数、定量包装都用它。"},
  {t:"进和出 · 输入输出",q:"按钮、传感器接到 PLC 的哪里？电机、指示灯又接哪里？",code:'按钮 / 传感器 → ？\n电机 / 指示灯 → ？',opts:["按钮接输入 I，电机接输出 Q","按钮接输出 Q，电机接输入 I","都接输入 I"],a:0,why:"I 是 Input（输入）：外界告诉 PLC 的信号。Q 是 Output（输出）：PLC 命令外界干活。记住「I 进 Q 出」。"},
- {t:"保命按钮 · 急停",q:"急停按钮为什么要用常闭触点？",code:'急停：平时接通，按下断开',opts:["好看","电线断了也能自动停机","按起来省力"],a:1,why:"常闭回路一旦断线，PLC 就以为急停被按下，立刻停机。安全回路要做到「坏了也往安全方向坏」。"},
+ {t:"保命按钮 · 急停",q:"急停按钮为什么要用常闭触点？",code:'急停：平时接通，按下断开',opts:["好看","电线断了也能自动停机","按起来省力"],a:1,why:"常闭回路一旦断线，PLC 就以为急停被按下，立刻停机。安全回路要做到「坏了也往安全方向坏」。急停按下后锁定，必须人工旋转复位、排查完故障才能再启动；重要设备急停还要用硬件回路直接切断动力电源，不能只靠 PLC 程序。"},
  {t:"小师傅出师 · 综合",q:"新产线要求：按启动后传送带转，数满 10 只鸭鸭自动停。需要哪几个功能？",code:'要求：启动运行 → 数满 10 只 → 自动停止',opts:["只要自锁","自锁 + 计数器","只要定时器"],a:1,why:"自锁让它持续运行，计数器数满 10 只后断开自锁回路停机。两个功能配合，就是一条真产线的骨架。"}
  ]},
 electric:{name:"电工证小熊小城",sub:"跟小熊电工修好停电的街道，学安全用电和电工常识",tag:"安全用电",color:"#e56b3d",art:bearSVG,
  say:["我是小熊电工！修电之前，先保命。","街道黑了一片，咱们一处一处修好。","记住：不懂的电，不要碰。"],
  levels:[
- {t:"湿手危险",q:"小熊刚洗完手，手上全是水。这时能去按墙上的开关吗？",code:'',opts:["能，开关是塑料的","不能，先把手擦干","戴上湿手套就能"],a:1,why:"水能导电，湿手碰开关，电流更容易窜到身上。先擦干手，是最便宜的保命办法。"},
- {t:"先断电，再动手",sim:"breaker",q:"路灯坏了要换灯泡。动手之前，第一步做什么？你来操作。",why:"顺序记死：先断电，再验电，确认没电了才动手。带电作业是电工的大忌。"},
+ {t:"湿手危险",q:"小熊刚洗完手，手上全是水。这时能去按墙上的开关吗？",code:'',opts:["能，开关是塑料的","不能，先把手擦干","戴上湿手套就能"],a:1,why:"水能导电，湿手碰开关，电流更容易窜到身上。先擦干手，是最便宜的保命办法。记住安全电压：一般场所不超过 36V，潮湿场所、金属容器里要用更低的 12V，电压越低越安全，但也不是绝对没事。"},
+ {t:"先断电，再动手",sim:"breaker",q:"路灯坏了要换灯泡。动手之前，第一步做什么？你来操作。",why:"顺序记死：先断电，再验电，挂「有人工作，禁止合闸」牌，确认没电了才动手。验电有讲究：验电器先在已知带电处自检确认它好用，再逐相验；挂牌上锁是防别人误合闸。带电作业是电工的大忌。"},
  {t:"绝缘工具",q:"修电时应该用哪种螺丝刀？",code:'',opts:["普通金属柄螺丝刀","绝缘柄螺丝刀","随便哪种都行"],a:1,why:"绝缘柄能挡住电流。电工工具要认准绝缘等级，破损的绝缘层等于没有。"},
  {t:"漏电保护器",q:"家里插座回路里，漏电保护器（漏保）是干什么的？",code:'',opts:["省电","漏电时自动跳闸断电","让电压变高"],a:1,why:"只要有电流「漏」到不该去的地方（比如人体），漏保就瞬间跳闸。它是家里最重要的一道保命闸。"},
  {t:"破皮的电线",q:"发现电线外皮破了、露出铜丝，正确做法是？",code:'',opts:["用透明胶带缠一下继续用","断电后换线或请电工处理","绕开走，当没看见"],a:1,why:"普通胶带不是绝缘修复，破皮电线随时可能漏电或短路起火。断电、更换、找专业电工。"},
@@ -427,13 +620,13 @@ electric:{name:"电工证小熊小城",sub:"跟小熊电工修好停电的街道
 
 
 /* ---------- 五成扩展：每款再加 8 关实战（9-16 关） ---------- */
-GAMES.python.sub="16 关：前 8 关入门，后 8 关真写代码判题、小项目、Git 和数据库，往五成打";
+GAMES.python.sub="16 关：黏土蛇吃代码块，吃对伸长吃错拍扁；真写代码判题、小项目、Git 和数据库，往五成打";
 GAMES.python.halfIn="输出、变量、循环、判断、列表、字典、函数、自己写代码过判题、改报错、Git 提交流程、数据库查询概念。";
 GAMES.python.halfOut="在自己电脑装 Python，独立写完几个小项目（记账本、批量改文件名、抓数据），再学文件读写和真实数据库。游戏里的判题是简化版，真电脑上报错更多，学会看报错才是真本事。";
-GAMES.plc.sub="16 关：自锁互锁打底，再走 TIA 仿真、接线图、HMI、变频、Modbus、故障项目，往五成打";
+GAMES.plc.sub="16 关：橡皮鸭果冻按钮传送带，错按夹子吊鸭、互锁拔河；自锁互锁打底，再走 TIA 仿真、变频、Modbus，往五成打";
 GAMES.plc.halfIn="常开常闭、自锁、互锁、定时、计数、TIA Portal 仿真流程、IO 接线图、HMI 变量关联、变频器调速、Modbus 通讯、模拟量换算、故障排查顺序。";
 GAMES.plc.halfOut="真装博途（TIA Portal）写梯形图并仿真，再到真 PLC 上接按钮、传感器、接触器和电机，现场调试排故障。接线手感和安全习惯，游戏给不了。";
-GAMES.electric.sub="16 关：安全用电打底，再练题库计算、验电挂牌、接线、万用表、急救和实操考核流程，往五成打";
+GAMES.electric.sub="16 关：小熊夜晚修果冻灯，误操作毛炸成刺猬，顺序对了整街亮灯；再练验电挂牌、接线、万用表和急救，往五成打";
 GAMES.electric.halfIn="安全用电、电流电压功率计算、断电验电挂牌流程、单控灯接线、万用表测电压、漏保动作电流、触电急救顺序、实操考核全流程。";
 GAMES.electric.halfOut="报名官方低压电工培训，在实操台上真接线、真验电、真用仪表，最后参加理论和实操考试拿证。没拿证之前，不要带电作业。";
 
@@ -511,7 +704,7 @@ GAMES.electric.levels.push(
   why:"1100 ÷ 220 = 5A。欧姆定律 U=IR 和功率 P=UI 是理论考试的常客，算电流是为了选对线径和开关。"},
  {t:"验电实操 · 挂牌上锁",sim:"seq",q:"检修配电箱，动手前的保命流程按顺序点出来。",
   steps:["断开开关，挂「有人工作，禁止合闸」牌并上锁","验电器先在已知带电处试验，确认它好用","逐相验电，确认三相都无电","装设接地线","开始检修作业"],
-  why:"停电、验电、挂牌、接地，顺序不能乱。验电器先自检，是为了防止它本身坏了骗你。"},
+  why:"停电、验电、挂牌、接地，顺序不能乱。验电器先在已知带电处自检，是为了防止它本身坏了骗你；挂牌写清「有人工作，禁止合闸」，有条件再上锁，防别人误送电。"},
  {t:"接线实操 · 单控灯",sim:"wire",q:"一盏灯一个开关，线怎么接才对？把左右配对。",
   pairs:[["火线 L","先接开关进线端"],["开关出线","接灯座中心触点"],["零线 N","接灯座螺口"],["地线 PE","接金属灯壳"]],
   why:"火线进开关：关灯后灯座不带电，换灯泡才安全。火线直进灯座是实操考试的大忌。"},
@@ -550,11 +743,11 @@ GAMES.plc.levels.push(
  {t:"拖梯形图 · 自锁回路",sim:"ladder",q:"把元件拖到梯级空位上，搭出电机自锁回路的串联部分：停止能断、启动能通。",
   slots:[{hint:"空位 1",accept:["SB2 停止 · 常闭 I0.1","SB1 启动 · 常开 I0.0"]},{hint:"空位 2",accept:["SB2 停止 · 常闭 I0.1","SB1 启动 · 常开 I0.0"]}],
   tray:["SB1 启动 · 常开 I0.0","SB2 停止 · 常闭 I0.1","SB2 停止 · 常开","急停灯 · Q0.1"],coil:"( KM 线圈 Q0.0 )",
-  why:"串联回路里停止用常闭、启动用常开，再并联一条 KM 自锁触点支路，松手也不停。停止若用常开，按下去反而接通，永远停不下来。"},
+  why:"串联回路里停止 SB2 用常闭（I0.1）、启动 SB1 用常开（I0.0），再并联一条 KM 自锁触点支路，松手也不停。停止若用常开，按下去反而接通，永远停不下来；停止用常闭还有个好处：电线断了自动停机。"},
  {t:"拖梯形图 · 互锁回路",sim:"ladder",q:"搭正转回路：正转启动，还要被反转接触器互锁挡住，防正反转同时通电。",
   slots:[{hint:"空位 1",accept:["SB1 正转启动 · 常开 I0.0","KM2 反转接触器 · 常闭"]},{hint:"空位 2",accept:["SB1 正转启动 · 常开 I0.0","KM2 反转接触器 · 常闭"]}],
   tray:["SB1 正转启动 · 常开 I0.0","KM2 反转接触器 · 常闭","KM1 正转接触器 · 常闭","KM2 反转接触器 · 常开"],coil:"( KM1 正转线圈 )",
-  why:"互锁就是把对方接触器的常闭触点串进自己回路：反转一吸合，正转回路就被断开。常开互锁是反的，千万别放错。"},
+  why:"互锁就是把对方接触器的常闭触点串进自己回路：反转一吸合，正转回路就被断开，防正反转同时通电造成相间短路。常开互锁是反的，千万别放错；现场再加按钮互锁，双保险。"},
  {t:"拖梯形图 · 定时延时",sim:"ladder",q:"鸭鸭上色后延时 3 秒传送带才动。把传感器和定时器拖进梯级。",
   slots:[{hint:"空位 1 · 信号",accept:["光电传感器 · 常开 I0.2"]},{hint:"空位 2 · 延时",accept:["TON 定时器 · 延时 3s"]}],
   tray:["光电传感器 · 常开 I0.2","TON 定时器 · 延时 3s","CTU 计数器 · 预置 10","传感器 · 常闭"],coil:"( 传送带 Q0.1 )",
@@ -801,7 +994,7 @@ GAMES.electric.levels.push(
  {t:"题库式 · 绝缘防护",q:"低压带电作业（特殊情况必须时），防护哪样是对的？",
   code:"低压：1000V 以下",
   opts:["绝缘手套 + 绝缘鞋 + 绝缘工具，专人监护","戴普通棉手套就行","光脚站地上更稳"],a:0,
-  why:"带电作业是最后手段，必须绝缘防护齐全、专人监护。能断电就断电，这是电工的铁律，考证实操也这么考。"},
+  why:"带电作业是最后手段，必须绝缘防护齐全、专人监护。能断电就断电，这是电工的铁律，考证实操也这么考。安全电压一般不超过 36V，潮湿场所和金属容器内要用 12V。"},
  {t:"故障注入 · 灯不亮",sim:"fault",q:"症状：房间灯不亮，插座有电。先测量，再选故障。",
   reads:["测灯座电压：0V，没电到灯座 ✘","查开关：开关触点烧蚀，接触不良 ✘","换新灯泡试：还是不亮 ✔"],
   readNames:["测灯座电压","查开关","换灯泡试"],
@@ -820,46 +1013,278 @@ GAMES.electric.levels.push(
   why:"这就是实操考试的完整样子：流程、安全、接线、验证、记录，缺一不可。能独立走完，离拿证就差真考场了。"}
 );
 
+/* ---------- 提示三级（只指方向，不报答案）+ PLC 每关 S7-1200 地址 ---------- */
+const HINTS={
+"第一口苹果 · print":["想想哪个词是「把东西说出来」","文字要放在引号里，再交给那个词","结构：词 + 括号 + 引号里的文字"],
+"把苹果存起来 · 变量":["盒子 apples 里装的是几？","输出时要算的是盒子里的数加 2","结构：print(盒子名 + 2)"],
+"文字和数字不一样":["先看引号：哪句的文字被引号包住了？","文字和数字不能直接用 + 拼，要么全写成文字","把整句话当成一段文字，交给 print"],
+"连吃三口 · for 循环":["range 括号里的数，就是重复次数","点一次运行，程序会自己把循环跑完","数一数输出了几行，就知道重复了几次"],
+"饿了才吃 · if 判断":["hungry 是 True，条件成立走哪条路？","if 下面缩进的是条件成立时做的事，else 是不成立时","结构：if 条件: 缩进输出一句，else: 缩进输出另一句"],
+"一篮子水果 · 列表":["电脑数数和人不一样，它从几开始？","方括号里的数是位置编号","结构：print(列表名[编号])，编号想想第一个是几"],
+"数到饱 · 累加":["total 每轮都把自己加 1，重复几轮？","循环体里写 total = total + 1，记得缩进","先数 range 里的次数，再想 total 最后变几"],
+"毕业大餐 · 综合":["总价是单价和个数相乘，还是相加？","乘号在 Python 里是 * 号","结构：print(单价变量 * 个数变量)"],
+"自己写函数 · def":["函数算完要把结果交回去，用哪个词？","return 后面跟要交回的算式","结构：缩进写 return 单价 * 个数"],
+"小项目 · 算平均分":["平均分 = 总分 ÷ 个数","sum 求总和，len 数个数，两个都要用","结构：print(sum(列表) / len(列表))"],
+"字典 · 按名字找东西":["字典用键取值，键是引号里的名字","名字和分数是两个键，分两次输出","结构：student[键]，第二行再加 10"],
+"拼一句话 · f-string":["f-string 在引号前加 f，变量放进大括号","大括号里写变量名，文字照常写","结构：print(f\"{变量}文字{变量}文字\")"],
+"改报错 · 找茬":["for 那行仔细看，末尾少了什么？","print 要在循环里面，得缩进","冒号补上，print 前加 4 个空格"],
+"小项目 · 成绩等级":["先判最高档，再判中间档，最后兜底","86 分落在哪一档的范围里？","结构：if >=90，elif >=60，else 兜底"],
+"Git · 存档你的代码":["先建仓库，才能往里存东西","暂存和存档是两步：先 add 再 commit","最后一步是把存档推到云端"],
+"数据库 · 查数据":["查数据用哪个词开头？删数据是另一个词","WHERE 后面跟筛选条件：分数够格","结构：SELECT 列 FROM 表 WHERE 条件"],
+"while 循环 · 累加":["循环里要做两件事：累加，和让 i 往前走","忘了 i 加 1，条件永远成立，会死循环","两行都缩进：total 加 i，i 加 1"],
+"列表筛选 · 及格名单":["遍历每个分数，够格的才收集","收集用 append，判断用 if","结构：for 循环里套 if，够格就 append"],
+"字典词频 · 数苹果":["字典的键是词，值是出现的次数","见过这个词就加 1，没见过就记 1","结构：if 词 in counts 就加一，否则设为一"],
+"字符串处理 · 拆和拼":["拆开用 split，拼回去用 join","join 写在分隔符的后面，别写反","先 split 成列表，再用短横 join"],
+"函数嵌套 · 套娃调用":["内层函数先算，结果喂给外层","3 翻倍再翻倍，最后再加 1","结构：print(函数(函数(3)) + 1)"],
+"排序 · 谁最高分":["sorted 把列表从小到大排好","排好后最大的在最后一位","下标 -1 取最后一个"],
+"小项目 · 成绩三件套":["最高、最低、平均，三个工具各管一个","max、min、sum 和 len 都要用上","三行 print，一行算一个"],
+"列表收集 · 偶数":["偶数除以 2 余数是几？","% 是取余数，range(1, 11) 是 1 到 10","结构：循环里 if i % 2 == 0 就 append"],
+"异常处理 · try":["危险操作要放进保护网里","失败时走 except，不让程序崩","结构：try 里转数字，except 里提示"],
+"文件读写 · 存档":["先打开，才能写；写完要关","关了文件数据才真正落盘","读的时候重新打开，模式换成 r"],
+"模块 · 借工具":["现成工具要先搬进来，用哪个词？","搬进来后用「模块名.工具名」调用","结构：import 模块，再调用它的函数"],
+"类与对象 · 读代码":["class 是模具，括号里传的是名字","self.name 存的是这个对象自己的名字","调用 quack 时，打印的是谁的名字？"],
+"递归 · 阶乘":["阶乘就是自己乘以比自己小一号的阶乘","n 等于 1 时直接返回 1，这是刹车","结构：return n * 函数(n - 1)"],
+"小项目 · 记账本":["列表里每个字典有一笔 cost","循环把每笔 cost 加到 total","结构：for it in items，total 加 it 的 cost"],
+"小项目 · 猜数字逻辑":["没猜中就继续猜，用 while","!= 是不等于，猜小了就加 1","结构：while 没猜中，guess 加 1"],
+"改报错 · 找茬进阶":["if 那行末尾少了什么符号？","if 下面那行要缩进","冒号加缩进，还是这两个老毛病"],
+"JSON 数据 · 嵌套取值":["一层层往里取：先取键，再取下标","scores 是列表，第二个下标是几？","结构：data[键] 和 data[键][下标]"],
+"小项目 · 通讯录":["直接用方括号查，查不到会报错","get 能带默认值，查不到不崩","结构：contacts.get(名字, 默认值)"],
+"字符串进阶 · 清洗数据":["去两边空格和转大写是两个方法","方法可以连着调用，一个接一个","结构：name.去空格().转大写()"],
+"Git 进阶 · 分支":["先开分支，再在分支上干活","干完切回主线，才能合并","合并完最后推到云端"],
+"数据库进阶 · 分组统计":["每个用户算总消费，要先分组","GROUP BY 分组，SUM 求和","结构：SELECT 用户, SUM(金额) FROM 表 GROUP BY 用户"],
+"综合项目 · 库存管理":["字典的值可以改：先取出来算，再存回去","苹果减 3，香蕉加 5，各写一行","结构：stock[键] = stock[键] ± 数"],
+"认识按钮 · 常开常闭":["平时断开、按下接通，名字里带「开」还是「闭」？","想想停止按钮为什么反过来用","启动用常开，停止和急停用常闭"],
+"松手也不停 · 自锁":["先按启动，松手看电机停不停","维持运行靠的是电机自己的触点","最后按停止，顺序走完就过关"],
+"不能同时转 · 互锁":["正转时故意按反转，看它理不理你","对方的常闭触点串在自己回路里","先停止，才能换方向"],
+"等一等再走 · 定时器":["TON 是通电延时：先计时后输出","计时没满，传送带不能动","等倒计时走完，输出才接通"],
+"数鸭子 · 计数器":["传感器闪一下，就是一个脉冲","数满设定值才装箱","一只一只点，数到 5"],
+"进和出 · 输入输出":["I 是 Input，Q 是 Output","按钮是告诉 PLC 的，电机是听命令的","口诀：I 进 Q 出"],
+"保命按钮 · 急停":["想想电线断了会发生什么","安全回路坏了也要往安全方向坏","常闭回路断线，效果和按下一样"],
+"小师傅出师 · 综合":["持续运行靠一个功能，数满停靠另一个","两个功能要配合，缺一不可","自锁管运行，计数器管停机"],
+"TIA Portal · 仿真流程":["先组态地址，再写程序","先仿真验证，最后才下载","编译改错在仿真之前"],
+"接线图 · IO 配对":["按钮传感器进 I，线圈和灯出 Q","停止和急停是常闭输入","KM 线圈是指令端，接输出"],
+"HMI 触摸屏 · 变量关联":["HMI 按钮不直接控制电机，先写中间位","显示框读的是数值变量","报警条绑故障位"],
+"变频器 · 调速实操":["频率和转速成正比","50Hz 约 1500 转，35Hz 是多少？","拖到 35 附近再确认"],
+"Modbus · 设备通讯":["Modbus 是主站问、从站答","波特率和站地址两边要一致","读寄存器用功能码 03"],
+"模拟量 · 4-20mA 换算":["4mA 是 0 度，20mA 是 100 度","12mA 在量程的什么位置？","正中间就是一半温度"],
+"故障项目 · 变频器过流":["先测三处，再下结论","手盘电机轴的结果最说明问题","机械卡阻时电机堵转，电流飙升"],
+"综合项目 · 分拣线交付":["需求和 IO 表决定一切，先做这个","仿真过了再上现场","HMI 在程序之后、仿真之前"],
+"拖梯形图 · 自锁回路":["停止要能断、启动要能通，各用什么触点？","停止常闭，启动常开","两个都串进回路，顺序可换"],
+"拖梯形图 · 互锁回路":["正转回路里要串谁的常闭？","互锁用对方接触器的常闭触点","常开互锁是反的，别放错"],
+"拖梯形图 · 定时延时":["信号来自传感器，延时靠定时器","等时间用 TON，数个数用计数器","传感器在前，定时器在后"],
+"拖梯形图 · 计数装箱":["脉冲信号进计数器","数满预置值输出装箱信号","计数用 CTU，不用定时器"],
+"接线进阶 · IO 配对":["模拟量、脉冲、通讯各有专用口","编码器要高速计数，普通输入数不了","HMI 走以太网，不占 I/Q 点"],
+"接线进阶 · 电机主回路":["电流从电源出发，先过保护再到电机","接触器管通断，热继管过载","顺序：断路器、接触器、热继、电机"],
+"故障注入 · 传感器常亮":["输入一直为 1，先查接线和传感器","信号线碰到 24V 正极会怎样？","别先怀疑程序"],
+"故障注入 · 电机不转":["Q 有输出但线圈没电，断在中间","查热继有没有跳闸","跳闸是保护动作，先找过载原因"],
+"故障注入 · 通讯中断":["RS485 先查 A/B 线接没接反","再查波特率和站地址","接线、参数、地址，这个顺序查"],
+"模拟量进阶 · 压力换算":["12mA 在 4-20mA 的正中间","量程一半，压力也是一半","1.6MPa 的一半是多少？"],
+"模拟量进阶 · 温度设定":["拖到 180 度附近","设定值、实际值、输出量是 PID 三主角","太高烤糊，太低烘不干"],
+"题库式 · 扫描周期":["PLC 不是只执行一次","读输入、执行程序、刷输出，循环来","理解扫描，才能懂双线圈的怪问题"],
+"题库式 · 边沿触发":["信号一直通着，每个扫描周期都会数","只认 0 变 1 的那一下","一只鸭鸭只能数一次"],
+"实操流程 · 上电调试":["先查线，再送控制电源","先仿真监控，再点动输出","先控制后动力，先点动后连续"],
+"实操流程 · 在线排障":["先看报警，再动手","在线监控看电流卡在哪一级","查信号、查回路、测电压"],
+"接线进阶 · HMI 进阶":["报警绑故障位，趋势开记录","配方是一组参数打包下发","权限分级防误操作"],
+"题库式 · 变频加速过流":["启动瞬间跳，机械没卡，先查参数","加速太快电流冲太猛","保护永远不能关"],
+"故障注入 · 变频过压":["减速时电机变成了发电机","能量回灌母线，电压就冲高","延长减速时间或加制动电阻"],
+"拖梯形图 · 双手启动":["两只手都要占住，才能保命","两个常开按钮串联，少一个不通","脚踏开关不能替代手"],
+"拖梯形图 · 顺序步进":["上一步完成，下一步才允许","防重复触发用常闭","完成传感器在前，防重复在后"],
+"题库式 · 伺服脉冲":["脉冲快慢管速度，多少管距离","定位就是算好频率和个数","再加加减速斜坡防丢步"],
+"接线进阶 · 传感器选型":["西门子常用 PNP，高电平有效","棕正蓝负黑信号","买之前先确认 NPN 还是 PNP"],
+"综合项目 · 水箱液位":["IO 表先行，程序靠上下限","报警加延时防波浪抖动","手动自动切换每个项目都要有"],
+"故障注入 · 液位失控":["程序和接触器都正常，问题在信号源","浮球卡住，高液位信号送不到","先查信号，再查程序"],
+"题库式 · 安全回路":["安全不能只靠软件","硬件直接切断动力电源","双回路防一根线断了就失效"],
+"实操调节 · 皮带速度":["太快来不及分拣，太慢产量低","拖到 30 米每分钟附近","速度和准确率找平衡点"],
+"接线进阶 · PROFINET":["设备靠设备名和 IP 识别","同网段、名字唯一、报文组态对","组网三件套缺一不可"],
+"实操流程 · 故障总排查":["先问操作员，再看报警","先信号后程序，先测量后换件","记录故障原因，方便下次"],
+"综合项目 · 分拣线毕业":["需求确认是第一步","仿真联调在现场接线之前","验收要交图纸和程序备份"],
+"湿手危险":["水能导电，湿手电阻变小","先擦干手再碰开关","安全电压一般不超 36V，潮湿场所更低"],
+"先断电，再动手":["第一步永远是断电","断电后还要验电确认","确认没电了才能换灯泡"],
+"绝缘工具":["工具柄要能挡住电流","认准绝缘等级","破损的绝缘层等于没有"],
+"漏电保护器":["电流漏到不该去的地方它就跳","它是保命闸，不是省电的","家用动作电流 30mA"],
+"破皮的电线":["普通胶带不是绝缘修复","先断电，再换线或找电工","破皮电线会漏电也会起火"],
+"插排别超载":["大功率电器电流叠加","电线承受不住就发热","插排也有额定功率"],
+"接地线":["三孔插座上边那个孔","口诀：左零右火上接地","地线让漏电电流不往人身上走"],
+"有人触电怎么办":["直接用手拉，你也会触电","先断电，再救人","确认安全后拨打 120"],
+"题库式 · 功率算电流":["I = P ÷ U，代入数字","1100 除以 220","算电流是为了选对线径和开关"],
+"验电实操 · 挂牌上锁":["停电、验电、挂牌、接地，顺序不能乱","验电器先在带电处自检","挂牌写「有人工作，禁止合闸」"],
+"接线实操 · 单控灯":["火线先过开关，关灯后灯座不带电","零线接螺口，地线接金属壳","火线直进灯座是实操大忌"],
+"万用表 · 测电压":["测电压要并联，档位选交流电压","红表笔 VΩ 孔，黑表笔 COM 孔","档位在电流档测电压会短路"],
+"触电急救 · 心肺复苏":["先断电保自己，再救人","判断呼吸的同时拨打 120","按压每分钟 100 到 120 次"],
+"题库式 · 绝缘电阻":["摇表输出 500V 直流","带电测绝缘会烧表伤人","测前断电放电，测后也要放电"],
+"题库式 · 漏保选型":["人体触电几十毫安就危险","家用漏保动作电流选小的那个","动作时间不超过 0.1 秒"],
+"综合考核 · 实操全流程":["看图纸、核器件是第一步","断电验电挂牌不能跳","查线测绝缘后才能送电"],
+"题库式 · 三相电压":["线电压是两根火线之间","相电压是火线和零线之间","两者差根号 3 倍"],
+"题库式 · 功率因数":["有功是真干活的，无功来回倒","0.8 是有功占视在功率的比例","低了要用电容柜补偿"],
+"接线实操 · 三相电机":["三根火线接 U V W","地线接外壳接地螺丝","调换任意两根火线就反转"],
+"接线实操 · 星三角启动":["先降压启动，再全压运行","星形接触器和三角形接触器要互锁","时间继电器管切换时机"],
+"实操流程 · 正反转接线":["断电验电挂牌先行","主回路两个接触器相序对调","试机先点动，方向错了立刻停"],
+"故障注入 · 电机缺相":["嗡嗡响不转加发烫，先测三相电压","缺一相电机转不起来","先断电，查熔丝为什么烧"],
+"故障注入 · 漏保乱跳":["漏保乱跳多半是真有漏电","测线路绝缘，看潮湿处","换大漏保是掩盖问题"],
+"题库式 · 保护接地":["保护接地接外壳，保人","工作接地接零线，保系统","接地电阻要定期测"],
+"题库式 · 选线径":["1 平方铜线约载 5 到 8A","10A 电流要留余量","线细了发热起火"],
+"实操流程 · 配电箱安装":["断上级电源，验电挂牌","进线接总开关，分路接各回路","零线排地线排分清颜色"],
+"接线实操 · 双控灯":["两根控制线在两个开关间切换","先分清公共端再接线","火线进开关 1 公共端"],
+"题库式 · 绝缘防护":["带电作业是最后手段","绝缘手套鞋工具加专人监护","能断电就断电，这是铁律"],
+"故障注入 · 灯不亮":["先测电到没到灯座","插座有电，总电源没问题","往前查开关触点"],
+"安全流程 · 电气火灾":["先切断电源，再灭火","水能导电，绝对不能泼","干粉和二氧化碳灭火器不导电"],
+"题库式 · 热继整定":["整定值按电机额定电流调","约 1.0 到 1.05 倍","调太大电机烧了它还不跳"],
+"综合考核 · 正反转实操":["看图纸核器件是第一步","主回路先，控制回路后","送电点动试正反转和互锁"]
+};
+const PLC_ADDR={
+"认识按钮 · 常开常闭":"S7-1200 · SB1 启动→I0.0 · SB2 停止→I0.1",
+"松手也不停 · 自锁":"S7-1200 · SB1→I0.0 · SB2(常闭)→I0.1 · KM→Q0.0",
+"不能同时转 · 互锁":"S7-1200 · 正转→I0.0/Q0.0 · 反转→I0.2/Q0.1",
+"等一等再走 · 定时器":"S7-1200 · 传感器→I0.2 · TON 定时 3s · 传送带→Q0.1",
+"数鸭子 · 计数器":"S7-1200 · 光电传感器→I0.3 · CTU 预置 5 · 装箱灯→Q0.2",
+"进和出 · 输入输出":"S7-1200 · I=输入(按钮/传感器) · Q=输出(电机/灯)",
+"保命按钮 · 急停":"S7-1200 · 急停(常闭)→I0.2 + 硬件安全回路",
+"小师傅出师 · 综合":"S7-1200 · SB1→I0.0 · 计数脉冲→I0.3 · 传送带→Q0.0",
+"TIA Portal · 仿真流程":"S7-1200 · 博途组态→写程序→PLCSIM 仿真→下载",
+"接线图 · IO 配对":"S7-1200 · I0.0/I0.1/I0.2 输入 · Q0.0/Q0.1 输出",
+"HMI 触摸屏 · 变量关联":"S7-1200 · HMI 按钮→M0.0 · 故障位→M1.0 · 温度→MW10",
+"变频器 · 调速实操":"S7-1200 · 启停→Q0.0 · 频率给定走模拟量/通讯",
+"Modbus · 设备通讯":"S7-1200 · CM1241 RS485 · Modbus RTU 主站",
+"模拟量 · 4-20mA 换算":"S7-1200 · AI 通道→IW64 · NORM_X + SCALE_X 换算",
+"故障项目 · 变频器过流":"S7-1200 · 变频故障位→I0.4 · 先断电再排查",
+"综合项目 · 分拣线交付":"S7-1200 · IO 表→接线图→程序→HMI→仿真→现场",
+"拖梯形图 · 自锁回路":"S7-1200 · SB2(常闭 I0.1) 串 SB1(常开 I0.0) → KM Q0.0",
+"拖梯形图 · 互锁回路":"S7-1200 · SB1(I0.0) 串 KM2 常闭 → KM1 正转线圈",
+"拖梯形图 · 定时延时":"S7-1200 · 传感器 I0.2 → TON 3s → 传送带 Q0.1",
+"拖梯形图 · 计数装箱":"S7-1200 · 脉冲 I0.3 → CTU 预置 10 → 装箱灯 Q0.2",
+"接线进阶 · IO 配对":"S7-1200 · AI 模拟量 · HSC 高速计数 · PTO 脉冲输出",
+"接线进阶 · 电机主回路":"S7-1200 · Q0.0 驱动 KM 线圈 · 主回路 QF→KM→FR→M",
+"故障注入 · 传感器常亮":"S7-1200 · 传感器→I0.3 · 输入一直为 1 先查接线",
+"故障注入 · 电机不转":"S7-1200 · Q0.0 有输出 · 查 KM 线圈回路和热继 FR",
+"故障注入 · 通讯中断":"S7-1200 · RS485 A/B 线 · 波特率 9600 · 站地址 1",
+"模拟量进阶 · 压力换算":"S7-1200 · AI→IW66 · 4-20mA 对应 0-1.6MPa",
+"模拟量进阶 · 温度设定":"S7-1200 · 设定值 MW20 · 实际值 MW22 · PID 输出",
+"题库式 · 扫描周期":"S7-1200 · 输入采样→程序执行→输出刷新 循环扫描",
+"题库式 · 边沿触发":"S7-1200 · P_TRIG 上升沿 · 计数脉冲 I0.3",
+"实操流程 · 上电调试":"S7-1200 · 先控制电源 24V · 再点动 Q 点输出",
+"实操流程 · 在线排障":"S7-1200 · 博途在线监控 · 看 I/Q/M 状态",
+"接线进阶 · HMI 进阶":"S7-1200 · 故障位 M1.0 · 趋势 MW10 · 配方参数组",
+"题库式 · 变频加速过流":"S7-1200 · 变频参数:电机额定电流+加速时间",
+"故障注入 · 变频过压":"S7-1200 · 减速时间+制动电阻 · 母线电压报警",
+"拖梯形图 · 双手启动":"S7-1200 · 左手 I0.0 串 右手 I0.1 → 冲压线圈 Q0.0",
+"拖梯形图 · 顺序步进":"S7-1200 · 步1完成 I0.5 · 步2线圈 M2.0 · 防重复 M2.1",
+"题库式 · 伺服脉冲":"S7-1200 · PTO 脉冲输出 · 频率=速度 个数=距离",
+"接线进阶 · 传感器选型":"S7-1200 · PNP 高电平有效 · 棕正蓝负黑信号",
+"综合项目 · 水箱液位":"S7-1200 · 液位 AI · 水泵 Q0.0 · 进水阀 Q0.1 · 报警 Q0.2",
+"故障注入 · 液位失控":"S7-1200 · 高液位浮球→I0.6 · 信号没到先查浮球",
+"题库式 · 安全回路":"S7-1200 · 急停双回路+安全继电器 · PLC 只监测",
+"实操调节 · 皮带速度":"S7-1200 · 速度给定 MW30 · 变频调速",
+"接线进阶 · PROFINET":"S7-1200 · PROFINET 设备名+IP · 同网段组网",
+"实操流程 · 故障总排查":"S7-1200 · 问→看报警→查信号→监控→测电压",
+"综合项目 · 分拣线毕业":"S7-1200 · 需求→IO表→图纸→程序→HMI→仿真→验收"
+};
+Object.keys(GAMES).forEach(k=>GAMES[k].levels.forEach(L=>{
+  if(HINTS[L.t])L.hints=HINTS[L.t];
+  if(k==="plc"&&PLC_ADDR[L.t])L.addr=PLC_ADDR[L.t];
+}));
+function hintsFor(L){
+  if(L.hints)return L.hints;
+  if(L.sim==="seq")return["先想哪一步必须最先发生","每一步都为下一步做准备，顺序别跳","点错了看提示，想想它前面该先做什么"];
+  if(L.sim==="wire")return["先分清每个器件是输入还是输出","信号进 I，命令出 Q，电源别接反","一条一条配，配对的会变绿"];
+  if(L.sim==="ladder")return["想想电流从左母线到线圈要过哪几关","常开常闭别放反，互锁用对方的常闭","放错了点空位拿下来重放"];
+  if(L.sim==="slider")return["题目里给了目标数值，慢慢拖","看下面的换算结果对不对","调到目标附近再点确认"];
+  return["先想这关的知识点叫什么","排除明显不对的，再比较剩下的","想想原理，别靠猜"];
+}
+
 /* ---------- 新模拟引擎：代码判题 / 排序 / 接线 / 滑杆 / 故障 / 拖梯形图 ---------- */
 function escHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function shuffledIdx(n){const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function snakeTrackHtml(note){
+  const skin=skinOf(),n=Math.min(12,snakeSegCount());
+  const glyphs=["print","=","for","if","[]","def","{}","len","while","return","+","%"];
+  let h=`<div class="snakeTrack" id="snakeTrack">`;
+  for(let i=0;i<n;i++)h+=`<span class="claySeg" style="background:${skin.body[i%skin.body.length]}">${glyphs[i%glyphs.length]}</span>`;
+  h+=`<span class="claySeg head" style="background:${skin.head}">团</span><span class="trackNote">${note||("团团 · "+skin.n+" · 吃对代码块就长一节")}</span></div>`;
+  return h;
+}
+function snakeGrow(glyph){
+  const track=$("snakeTrack");if(!track)return;
+  const head=track.querySelector(".head"),skin=skinOf();
+  const seg=document.createElement("span");seg.className="claySeg pop";
+  seg.style.background=skin.body[Math.floor(Math.random()*skin.body.length)];
+  seg.textContent=glyph||"✓";
+  track.insertBefore(seg,head);
+  const segs=track.querySelectorAll(".claySeg:not(.head)");
+  if(segs.length>13)segs[0].remove();
+}
+function snakeFlat(){
+  const track=$("snakeTrack");if(!track)return;
+  track.querySelectorAll(".claySeg").forEach(s=>s.classList.add("flatSeg"));
+  setTimeout(()=>track.querySelectorAll(".claySeg").forEach(s=>s.classList.remove("flatSeg")),750);
+}
 function buildSim2(kind,L){
   const box=$("simBox");
   if(kind==="code"){
-    box.innerHTML=`<div class="taskNote">🎯 <b>目标输出：</b><span style="font-family:ui-monospace,Menlo,Consolas,monospace">${escHtml(L.expect).replace(/\n/g," ⏎ ")}</span><br>在下面真写代码，点运行判题。写错了看提示改，改对才过关。</div>
+    box.innerHTML=`${snakeTrackHtml()}
+      <div class="taskNote">🎯 <b>目标输出：</b><span style="font-family:ui-monospace,Menlo,Consolas,monospace">${escHtml(L.expect).replace(/\n/g," ⏎ ")}</span><br>在下面真写代码喂团团。吃对了它伸长一节，吃错了会被拍扁吐虫子。写错看三级提示改，改对才过关。</div>
       <textarea class="codeEd" id="codeEd" spellcheck="false" aria-label="代码编辑框">${escHtml(L.starter)}</textarea>
-      <button class="runBtn" id="runCode">▶ 运行判题</button>
+      <div class="insertBar" id="insertBar"><span class="insertNote">📱 手机积木插入条：点一下，积木就插进代码里</span></div>
+      <button class="runBtn" id="runCode">▶ 运行喂蛇判题</button>
       <div class="console" id="console"></div>`;
+    const ed=$("codeEd");
+    ["print()","if ","else:","for ","while ","return ","[]","{}",'""'," = "," + "," - "," * "," : ","    ","\n"].forEach(tok=>{
+      const b=document.createElement("button");b.type="button";
+      b.textContent=tok==="\n"?"↵ 换行":tok==="    "?"⇥ 缩进":tok.trim()===""?tok:tok;
+      b.onclick=()=>{
+        const s=ed.selectionStart||ed.value.length,e=ed.selectionEnd||s;
+        let ins=tok,back=0;
+        if(tok==="print()"){ins="print()";back=1}
+        if(tok==='""'){ins='""';back=1}
+        if(tok==="[]"){ins="[]";back=1}
+        if(tok==="{}"){ins="{}";back=1}
+        ed.value=ed.value.slice(0,s)+ins+ed.value.slice(e);
+        ed.focus();const pos=s+ins.length-back;ed.setSelectionRange(pos,pos);
+      };
+      $("insertBar").appendChild(b);
+    });
     $("runCode").onclick=()=>{
       const src=$("codeEd").value,con=$("console");
       con.className="console show";
-      const missing=(L.need||[]).filter(n=>!src.includes(n));
+      const flatSrc=src.replace(/\s+/g,"");
+      const missing=(L.need||[]).filter(n=>!flatSrc.includes(n.replace(/\s+/g,"")));
+      const anyMissing=L.needAny&&!L.needAny.some(n=>flatSrc.includes(n.replace(/\s+/g,"")));
       let out;
       try{out=runPython(src)}
-      catch(e){con.className="console show err";con.textContent="报错了："+e.message+"\n提示："+L.hint;return}
+      catch(e){con.className="console show err";con.textContent="报错了："+e.message;
+        snakeFlat();reactWrong("worm");
+        showFeed(false,"团团被拍扁了，还吐了条虫子。看报错改一改，卡住了点下面的三级提示。");return}
       con.textContent="运行输出：\n"+(out||"（没有输出，记得 print）");
-      if(missing.length){
-        showFeed(false,"输出先不管，这关要求用上：<b>"+missing.map(escHtml).join("、")+"</b>。提示："+L.hint);return;
+      if(missing.length||anyMissing){
+        snakeFlat();reactWrong("flat");
+        showFeed(false,"输出先不管，这关要练的招式还没用上：<b>"+escHtml(missing.join("、")||(L.needAny||[]).join(" 或 "))+"</b>。点三级提示看看方向。");return;
       }
-      if(out.trim()===L.expect.trim()){win(L)}
-      else showFeed(false,"输出和目标不一样，再改改。提示："+L.hint);
+      if(out.trim()===L.expect.trim()){
+        snakeGrow((L.need&&L.need[0])||"✓");
+        $("runCode").disabled=true;
+        setTimeout(()=>win(L),520);
+      }else{
+        snakeFlat();reactWrong("worm");
+        showFeed(false,"输出和目标不一样，团团拍扁吐虫子了。再改改，卡住了点三级提示。");
+      }
     };
   }
   if(kind==="seq"){
     const n=L.steps.length;let step=0;
-    const order=L.steps.map((s,i)=>i).sort((a,b)=>((a*7+3)%n)-((b*7+3)%n));
-    box.innerHTML=`<div class="sim"><div class="seq">${L.steps.map((_,i)=>`<span id="sq${i}">第 ${i+1} 步</span>`).join("")}</div>
+    const order=shuffledIdx(n);
+    box.innerHTML=`<div class="sim"><div class="seqDots">${L.steps.map((_,i)=>`<span id="sq${i}"></span>`).join("")}</div>
       <div class="seqBtns" id="seqBtns"></div>
-      <div class="hint" id="seqMsg" style="margin:12px 0 0">按正确顺序，一步一步点</div></div>`;
+      <div class="hint" id="seqMsg" style="margin:12px 0 0">按正确顺序，一步一步点。没有编号，靠理解排</div></div>`;
     const wrap=$("seqBtns");
     order.forEach(i=>{
       const b=document.createElement("button");b.className="seqBtn";b.textContent=L.steps[i];
       b.onclick=()=>{
         if(b.classList.contains("hit"))return;
-        if(i===step){b.classList.add("hit");b.textContent="✔ "+(step+1)+". "+L.steps[i];
+        if(i===step){b.classList.add("hit");b.textContent="✔ "+L.steps[i];
           $("sq"+step).className="hit";step++;
           if(step>=n){$("seqMsg").textContent="顺序全对！";setTimeout(()=>win(L),500)}
           else $("seqMsg").textContent="对，下一步。";
         }else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");
+          reactWrong();
           $("seqMsg").textContent="这一步还轮不到。想想它前面应该先发生什么。"}
       };
       wrap.appendChild(b);
@@ -867,12 +1292,12 @@ function buildSim2(kind,L){
   }
   if(kind==="wire"){
     const n=L.pairs.length;let sel=-1,done=0;
-    const rights=L.pairs.map((p,i)=>i).sort((a,b)=>((a*5+2)%n)-((b*5+2)%n));
+    const rights=shuffledIdx(n);
     box.innerHTML=`<div class="sim"><div class="wireGrid">
       <div class="wireCol"><h4>器件 / 画面</h4><div class="wireCol" id="wireL"></div></div>
       <div class="wireCol"><h4>接到这里</h4><div class="wireCol" id="wireR"></div></div></div>
       <div class="hint" id="wireMsg" style="margin:12px 0 0">先点左边一个，再点右边它该接的位置</div></div>`;
-    const lb=[],rb=[];
+    const lb=[];
     L.pairs.forEach((p,i)=>{
       const b=document.createElement("button");b.className="wireBtn";b.textContent=p[0];
       b.onclick=()=>{if(b.classList.contains("done"))return;
@@ -890,9 +1315,10 @@ function buildSim2(kind,L){
           if(done>=n){$("wireMsg").textContent="全部接对！";setTimeout(()=>win(L),500)}
           else $("wireMsg").textContent="接对一条，还剩 "+(n-done)+" 条。";
         }else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");
+          reactWrong();
           $("wireMsg").textContent="接错了。想想这个器件是输入还是输出、该进哪条路。"}
       };
-      rb.push(b);$("wireR").appendChild(b);
+      $("wireR").appendChild(b);
     });
   }
   if(kind==="slider"){
@@ -911,7 +1337,7 @@ function buildSim2(kind,L){
     $("slOk").onclick=()=>{
       const v=parseFloat($("sl").value);
       if(Math.abs(v-L.target)<=L.tol)win(L);
-      else showFeed(false,"还差一点：目标是 "+L.target+" "+L.unit+" 左右，你现在是 "+v+" "+L.unit+"。再调调。");
+      else{reactWrong();showFeed(false,"还差一点，你现在是 "+v+" "+L.unit+"。看题目目标再调调。")}
     };
   }
   if(kind==="fault"){
@@ -926,26 +1352,25 @@ function buildSim2(kind,L){
         $("faultRead").textContent=L.reads[i];};
       $("faultBtns").appendChild(b);
     });
-    L.opts.forEach((o,k)=>{
-      const b=document.createElement("button");b.className="opt";b.textContent="ABCD"[k]+"．"+o;
+    shuffledIdx(L.opts.length).forEach(k=>{
+      const b=document.createElement("button");b.className="opt";b.textContent=L.opts[k];
       b.onclick=()=>{
         if(k===L.a){b.classList.add("right");win(L)}
-        else{b.classList.add("wrong");b.disabled=true;
-          showFeed(false,seen<L.reads.length?"先把几处都测一遍再下结论，别猜。":"再想想测量结果指向哪。")}
+        else{b.classList.add("wrong");b.disabled=true;reactWrong();
+          showFeed(false,seen<L.reads.length?"先把几处都测一遍再下结论，别猜。":"再想想测量结果指向哪。点三级提示看看方向。")}
       };
       $("faultOpts").appendChild(b);
     });
   }
   if(kind==="ladder"){
     const placed=L.slots.map(()=>null);let sel=null;
+    const slotHint=sl=>sl.hint.replace(/^空位\s*\d+\s*·?\s*/,"")||"放元件";
     box.innerHTML=`<div class="sim"><div class="hint">把元件拖到梯级空位上，也可以点选元件再点空位。放错了点空位拿下来。</div>
-      <div class="rung"><span class="rail">左母线</span>${L.slots.map((sl,i)=>`<span class="wireLine"></span><button class="slot" data-i="${i}">${sl.hint}</button>`).join("")}<span class="wireLine"></span><span class="coil">${L.coil}</span><span class="rail">右母线</span></div>
+      <div class="rung"><span class="rail">左母线</span>${L.slots.map((sl,i)=>`<span class="wireLine"></span><button class="slot" data-i="${i}">${slotHint(sl)}</button>`).join("")}<span class="wireLine"></span><span class="coil">${L.coil}</span><span class="rail">右母线</span></div>
       <div class="tray" id="tray"></div>
       <div class="hint" id="ladMsg" style="margin:12px 0 0">元件在下面，拖上去或点选</div></div>`;
     const slotEls=[...box.querySelectorAll(".slot")],trayBtns={};
-    const n=L.tray.length;
-    const order=L.tray.map((t,i)=>i).sort((a,b)=>((a*5+2)%n)-((b*5+2)%n));
-    order.forEach(i=>{
+    shuffledIdx(L.tray.length).forEach(i=>{
       const b=document.createElement("button");b.className="trayBtn";b.textContent=L.tray[i];b.draggable=true;
       b.onclick=()=>{if(b.classList.contains("used"))return;
         Object.values(trayBtns).forEach(x=>x.classList.remove("sel"));
@@ -956,7 +1381,7 @@ function buildSim2(kind,L){
       trayBtns[L.tray[i]]=b;$("tray").appendChild(b);
     });
     function refresh(){
-      slotEls.forEach((el,i)=>{el.textContent=placed[i]||L.slots[i].hint;
+      slotEls.forEach((el,i)=>{el.textContent=placed[i]||slotHint(L.slots[i]);
         el.className="slot"+(placed[i]?" filled":"")});
       Object.keys(trayBtns).forEach(k=>trayBtns[k].classList.toggle("used",placed.includes(k)));
     }
@@ -965,6 +1390,7 @@ function buildSim2(kind,L){
       const ok=L.slots.every((sl,i)=>sl.accept.includes(placed[i]));
       if(ok){$("ladMsg").textContent="回路搭对了，电流能通！";setTimeout(()=>win(L),500)}
       else{slotEls.forEach((el,i)=>{if(!L.slots[i].accept.includes(placed[i])){el.classList.remove("bad");void el.offsetWidth;el.classList.add("bad")}});
+        reactWrong();
         $("ladMsg").textContent="有元件放错了（晃的那几个）。想想常开常闭、谁该串进这条回路，点空位拿下来重放。"}
     }
     function place(i,label){
@@ -1331,7 +1757,7 @@ function renderLobby(){
   $("totalStars").textContent=total;
 }
 $("resetBtn").onclick=()=>{prog={};save();if(typeof plc24Reset==="function")plc24Reset();renderLobby();};
-$("backBtn").onclick=()=>{$("game").classList.add("hidden");$("lobby").classList.remove("hidden");renderLobby();window.scrollTo(0,0)};
+$("backBtn").onclick=()=>{clearSticky();$("game").classList.add("hidden");$("lobby").classList.remove("hidden");renderLobby();window.scrollTo(0,0)};
 
 /* ---------- 游戏 ---------- */
 let cur=null,lv=0,sayIdx=0,curZone="basic";
@@ -1356,42 +1782,114 @@ function renderDots(){
   }
   $("gStars").textContent="⭐ "+d.filter(i=>i>=a&&i<b).length+" / "+(b-a);
 }
+let hintTier=0,wrongCount=0,artTimer=null;
+function setArt(mood){
+  const art=$("stageArt");if(!art||!cur)return;
+  art.querySelectorAll("svg").forEach(s=>s.remove());
+  art.insertAdjacentHTML("afterbegin",GAMES[cur].art(mood));
+}
+function clearSticky(){
+  const bar=$("stickyBar");if(bar){bar.innerHTML="";bar.classList.remove("show")}
+  document.body.classList.remove("hasSticky");
+}
+function setSticky(el){
+  const bar=$("stickyBar");if(!bar||!el)return;
+  bar.innerHTML="";bar.appendChild(el);bar.classList.add("show");
+  document.body.classList.add("hasSticky");
+}
+function reactWrong(forceMood){
+  wrongCount++;
+  const sim=document.querySelector("#simBox .sim");
+  if(sim){sim.classList.remove("zap");void sim.offsetWidth;sim.classList.add("zap")}
+  let mood=forceMood;
+  if(!mood){
+    if(cur==="python")mood=wrongCount%2?"flat":"worm";
+    else if(cur==="plc")mood=wrongCount%2?"clamp":"squash";
+    else if(cur==="electric")mood=wrongCount%2?"spiky":"smoke";
+  }
+  if(mood)setArt(mood);
+  const say={flat:"哎呀，拍扁了！再想想，点提示看看。",worm:"呸，吐虫子了！这块不能吃。",clamp:"嘎！夹子把我吊起来了，再想想。",squash:"嘎！压扁了，错按啦。",tug:"拔河输了！互锁不让两个方向一起通电。",spiky:"毛都炸了！先想清楚再动手。",smoke:"毛炸成刺猬还冒烟！顺序错了。"};
+  if(say[mood])$("bubble").textContent=say[mood];
+  const myCur=cur,myLv=lv;
+  clearTimeout(artTimer);
+  artTimer=setTimeout(()=>{if(cur===myCur&&lv===myLv&&!$("nextBtn").classList.contains("show"))setArt()},1100);
+}
 function renderLevel(){
   const g=GAMES[cur],L=g.levels[lv];
+  hintTier=0;wrongCount=0;clearSticky();clearTimeout(artTimer);
   renderDots();
-  const art=$("stageArt");
-  art.querySelectorAll("svg").forEach(s=>s.remove());
-  art.insertAdjacentHTML("afterbegin",g.art());
+  setArt();
   $("bubble").textContent=g.say[sayIdx++%g.say.length];
   const q=$("qbox");
   const [za,zb]=zoneRange(cur,curZone);
   q.innerHTML=`<div class="lv">${curZone==="adv"?"🚀 六七成进阶区":"🎮 五成基础区"} · 第 ${lv+1} 关 / 共 ${g.levels.length} 关${curZone==="basic"?(lv<8?" · 入门篇":" · 实战篇"):""} · ${L.t}</div><h3>${L.q}</h3>
+    ${L.addr?`<span class="addrChip">🔌 ${L.addr}</span><br>`:""}
     ${L.code?`<pre>${L.code}</pre>`:""}
     <div id="simBox"></div><div class="opts" id="opts"></div>
+    <div class="hintRow"><button class="hintBtn" id="hintBtn">💡 提示（共三级，不报答案）</button></div>
+    <div class="hintBox" id="hintBox"></div>
     <div class="feed" id="feed"></div>
     <button class="next" id="nextBtn">${lv===zb-1?(curZone==="adv"?"🏆 完成！看六七成小结":"🏆 完成！看五成小结"):"下一关 →"}</button>`;
   $("nextBtn").onclick=()=>{
+    clearSticky();
     if(lv===zb-1){finishGame()}else{lv++;renderLevel();window.scrollTo(0,0)}
   };
-  if(L.sim){buildSim(L.sim,L)}else{
+  $("hintBtn").onclick=()=>{
+    const hints=hintsFor(L),box=$("hintBox");
+    if(hintTier>=hints.length)return;
+    box.className="hintBox show";
+    box.innerHTML=`<b>提示 ${hintTier+1}/${hints.length}：</b>${hints[hintTier]}`;
+    hintTier++;
+    $("hintBtn").textContent=hintTier>=hints.length?"💡 三级提示看完了，靠你自己啦":"💡 再来一级提示（"+hintTier+"/"+hints.length+"）";
+    if(hintTier>=hints.length)$("hintBtn").disabled=true;
+  };
+  if(L.sim){buildSim(L.sim,L)}else if(cur==="python"){
+    /* 选择题改喂蛇钻洞：代码块喂对伸长，喂错拍扁吐虫子 */
+    $("simBox").innerHTML=snakeTrackHtml("团团张着嘴等投喂：点一块代码喂它，钻进洞里算吃掉");
+    const opts=$("opts");opts.className="codeBlocks";
+    shuffledIdx(L.opts.length).forEach(i=>{
+      const b=document.createElement("button");b.className="codeBlock";
+      b.innerHTML=escHtml(L.opts[i])+'<span class="wormTag">🪱 虫子！</span>';
+      b.onclick=()=>{
+        if(b.classList.contains("eaten")||b.classList.contains("flat"))return;
+        if(i===L.a){
+          b.classList.add("eaten");snakeGrow("✓");
+          opts.querySelectorAll(".codeBlock").forEach(x=>x.disabled=true);
+          setTimeout(()=>win(L),480);
+        }else{
+          b.classList.add("flat");b.disabled=true;
+          snakeFlat();reactWrong("worm");
+          showFeed(false,"这块代码把团团拍扁了，还吐了条虫子。再喂一块，卡住了点三级提示。");
+        }
+      };
+      opts.appendChild(b);
+    });
+  }else{
     const opts=$("opts");
-    L.opts.forEach((o,i)=>{
-      const b=document.createElement("button");b.className="opt";b.textContent="ABCD"[i]+"．"+o;
+    shuffledIdx(L.opts.length).forEach(i=>{
+      const b=document.createElement("button");b.className="opt";b.textContent=L.opts[i];
       b.onclick=()=>{
         if(b.classList.contains("right"))return;
         if(i===L.a){b.classList.add("right");win(L)}
-        else{b.classList.add("wrong");showFeed(false,"再想想。提示："+hintOf(L));b.disabled=true}
+        else{b.classList.add("wrong");b.disabled=true;reactWrong();
+          showFeed(false,"再想想。点下面的三级提示，只指方向不报答案。")}
       };
       opts.appendChild(b);
     });
   }
 }
-function hintOf(L){return L.why.split("。")[0]+"。"}
 function showFeed(ok,text){const f=$("feed");f.className="feed "+(ok?"ok":"no");f.innerHTML=text}
 function win(L){
-  markDone(cur,lv);renderDots();
-  showFeed(true,"⭐ <b>过关！</b>"+L.why);
+  const wasDone=doneOf(cur).includes(lv);
+  markDone(cur,lv);renderDots();clearSticky();clearTimeout(artTimer);
+  let extra="";
+  if(cur==="python"&&!wasDone&&[8,16,24,32].includes(pyDone()))
+    extra=`<br>🎉 <b>解锁新皮肤：${skinOf().n}！</b>团团又长了一节。`;
+  else if(cur==="python")extra="<br>团团吃饱了，身体又长一节。";
+  else if(cur==="electric")extra="<br>整条街的果冻灯都亮起来了！";
+  showFeed(true,"⭐ <b>过关！</b>"+L.why+extra);
   $("nextBtn").classList.add("show");
+  setArt(cur==="python"?"grow":cur==="electric"?"lit":cur==="plc"?"tower":undefined);
   const c=document.querySelector(".critter");if(c){c.classList.remove("bounce");void c.getBoundingClientRect();c.classList.add("bounce")}
   $("bubble").textContent=["太棒了！","就是这样！","你学会啦！","下一关更精彩！"][lv%4];
   confetti();
@@ -1418,83 +1916,171 @@ function buildSim(kind,L){
   if(["code","seq","wire","slider","fault","ladder"].includes(kind)){buildSim2(kind,L);return}
   const box=$("simBox");
   if(kind==="loop"){
-    let n=0;box.innerHTML=`<div class="sim"><div class="hint">点「运行」，看输出几遍</div>
+    let running=false;
+    box.innerHTML=`${snakeTrackHtml("点一次运行，for 循环自己跑完三口")}
+      <div class="sim"><div class="hint">点一次「运行」，看循环自己重复几遍（不用点三次）</div>
       <div class="count" id="out" style="font-size:17px;min-height:84px;line-height:1.7"></div>
       <div class="btnrow"><button class="bigbtn green" id="run">▶<br>运行</button></div></div>`;
     $("run").onclick=()=>{
-      if(n>=3)return;n++;
-      $("out").innerHTML+=`🍎 吃一口苹果（第 ${n} 口）<br>`;
-      const c=document.querySelector(".critter");if(c){c.classList.remove("bounce");void c.getBoundingClientRect();c.classList.add("bounce")}
-      if(n===3){$("run").disabled=true;$("run").style.opacity=.5;setTimeout(()=>win(L),450)}
+      if(running)return;running=true;
+      $("run").disabled=true;
+      let n=0;
+      const tick=()=>{
+        n++;
+        $("out").innerHTML+=`🍎 吃一口苹果（第 ${n} 口）<br>`;
+        snakeGrow("for");
+        const c=document.querySelector(".critter");if(c){c.classList.remove("bounce");void c.getBoundingClientRect();c.classList.add("bounce")}
+        if(n<3)setTimeout(tick,620);
+        else setTimeout(()=>win(L),560);
+      };
+      tick();
     };
   }
   if(kind==="selflock"){
-    let on=false,step=0;
-    box.innerHTML=`<div class="sim"><div class="seq"><span id="s1">① 按启动</span><span id="s2">② 松手看电机</span><span id="s3">③ 按停止</span></div>
-      <div><span class="lamp" id="motor"><i></i>电机</span><span class="lamp" id="km"><i></i>自锁触点</span></div>
-      <div class="belt" id="belt"></div>
-      <div class="btnrow" style="margin-top:16px"><button class="bigbtn green" id="sb1">SB1<br>启动</button>
-      <button class="bigbtn redb" id="sb2">SB2<br>停止</button></div>
-      <div class="hint" id="msg" style="margin:12px 0 0">先按一下绿色启动按钮</div></div>`;
-    const paint=()=>{$("motor").className="lamp"+(on?" on":"");$("km").className="lamp"+(on?" on":"");$("belt").className="belt"+(on?" run":"")};
-    $("sb1").onclick=()=>{if(on)return;on=true;paint();step=1;$("s1").className="hit";
-      $("msg").textContent="电机转起来了！松手了它也不停——自锁触点替你把电路接住了。再按红色停止试试。";setTimeout(()=>{if(on){step=2;$("s2").className="hit"}},700);};
-    $("motor").onclick=()=>{if(step===1){step=2;$("s2").className="hit";$("msg").textContent="对，就是自锁。再按红色停止按钮试试。";}};
-    $("sb2").onclick=()=>{if(!on)return;on=false;paint();
-      if(step>=1){$("s2").className="hit";$("s3").className="hit";$("msg").textContent="停了！启动靠按钮，维持靠自锁，停止断回路。";setTimeout(()=>win(L),500)}};
+    let on=false,started=false,ducks=0,duckTimer=null;
+    box.innerHTML=`<div class="sim"><div class="seqDots"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+      <div><span class="lamp" id="motor"><i></i>电机 KM</span><span class="lamp" id="km"><i></i>自锁触点</span></div>
+      <div class="duckBelt" id="duckBelt"><div class="beltLine"></div><div class="duckTower" id="duckTower"></div></div>
+      <div class="hint" id="msg" style="margin:12px 0 0">果冻按钮在屏幕下方吸着呢。先按绿色启动，松手看电机停不停，再按红色停止。停太晚鸭鸭会堆成塔！</div></div>`;
+    const row=document.createElement("div");row.className="btnrow";
+    row.innerHTML=`<button class="bigbtn green" id="sb1">SB1<br>启动</button><button class="bigbtn redb" id="sb2">SB2<br>停止</button>`;
+    setSticky(row);
+    const paint=()=>{$("motor").className="lamp"+(on?" on":"");$("km").className="lamp"+(on?" on":"");
+      $("duckBelt").className="duckBelt"+(on?" run":"")};
+    const addDuck=()=>{
+      if(!on)return;
+      ducks++;
+      const d=document.createElement("div");d.className="beltDuckEl";
+      d.innerHTML=miniDuckEl(ducks%2?"#ffe873":"#ffd93d");
+      if(ducks<=5){d.style.left=(4+ducks*13)+"%";$("duckBelt").appendChild(d)}
+      else{$("duckTower").appendChild(d);
+        if(ducks===6){setArt("tower");$("msg").textContent="停不下来啦，鸭鸭堆成塔了！自锁就是这么能维持——快按红色停止。"}
+        if(ducks>=9){clearInterval(duckTimer);duckTimer=null}}
+    };
+    $("sb1").onclick=()=>{
+      if(on){reactWrong("clamp");$("msg").textContent="已经在转了，再按启动没用，夹子都把鸭子吊起来了。按停止试试。";return}
+      on=true;started=true;paint();$("s1").className="hit";
+      $("msg").textContent="电机转起来了！你松手了它也不停——KM 自锁触点替你把电路接住了。鸭鸭一只只上带，别堆成塔，按红色停止。";
+      setTimeout(()=>{if(on)$("s2").className="hit"},700);
+      addDuck();duckTimer=setInterval(addDuck,950);
+    };
+    $("sb2").onclick=()=>{
+      if(!on){reactWrong("squash");$("msg").textContent="还没启动呢，停止按了个寂寞。先按绿色启动。";return}
+      on=false;paint();clearInterval(duckTimer);duckTimer=null;
+      if(started){$("s2").className="hit";$("s3").className="hit";
+        $("msg").textContent=ducks>=6?"停了！鸭塔保住了。启动靠按钮，维持靠自锁，停止断回路。":"停了！启动靠按钮，维持靠自锁，停止断回路。";
+        setTimeout(()=>win(L),550)}
+    };
   }
   if(kind==="interlock"){
     let dir=0,tried=false;
-    box.innerHTML=`<div class="sim"><div class="seq"><span id="s1">① 按正转</span><span id="s2">② 试着按反转</span><span id="s3">③ 停止后反转</span></div>
-      <div><span class="lamp" id="fwd"><i></i>正转</span><span class="lamp" id="rev"><i></i>反转</span></div>
-      <div class="btnrow" style="margin-top:14px"><button class="bigbtn green" id="bf">正转</button>
-      <button class="bigbtn blueb" id="br">反转</button><button class="bigbtn redb" id="bs">停止</button></div>
-      <div class="hint" id="msg" style="margin:12px 0 0">先让传送带正转起来</div></div>`;
-    const paint=()=>{$("fwd").className="lamp"+(dir===1?" on":"");$("rev").className="lamp"+(dir===-1?" on":"")};
-    $("bf").onclick=()=>{if(dir===-1){$("msg").textContent="反转运行时，正转被互锁挡住了！先停止。";return}
-      dir=1;paint();$("s1").className="hit";$("msg").textContent="正转中。现在故意按一下反转，看会发生什么。"};
-    $("br").onclick=()=>{if(dir===1){tried=true;$("s2").className="hit";
-        $("msg").textContent="按了没反应！互锁把反转回路断开了。先按停止，再反转。";return}
-      if(dir===0){dir=-1;paint();if(tried){$("s3").className="hit";$("msg").textContent="这回反转成功。互锁保证同一时间只有一个方向。";setTimeout(()=>win(L),500)}
-        else $("msg").textContent="反转了。先停止，再按正转，试试互锁。";}};
-    $("bs").onclick=()=>{dir=0;paint();$("msg").textContent=tried?"已停止。现在可以反转了。":"已停止。"};
+    box.innerHTML=`<div class="sim"><div class="seqDots"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+      <div><span class="lamp" id="fwd"><i></i>正转 KM1</span><span class="lamp" id="rev"><i></i>反转 KM2</span></div>
+      <div class="tugRow" id="tugRow"><div class="tugDuckEl">${miniDuckEl("#ffd93d")}</div><div class="rope" id="rope"></div><div class="tugDuckEl">${miniDuckEl("#ffb703",true)}</div></div>
+      <div class="hint" id="msg" style="margin:12px 0 0">果冻按钮吸在下方。先让传送带正转，再故意按反转，看两只鸭子拔河谁赢。</div></div>`;
+    const row=document.createElement("div");row.className="btnrow";
+    row.innerHTML=`<button class="bigbtn green" id="bf">正转</button><button class="bigbtn blueb" id="br">反转</button><button class="bigbtn redb" id="bs">停止</button>`;
+    setSticky(row);
+    const paint=()=>{$("fwd").className="lamp"+(dir===1?" on":"");$("rev").className="lamp"+(dir===-1?" on":"");
+      const rope=$("rope");if(rope)rope.style.transform="translateX("+(dir*16)+"px)"};
+    const tug=(winner)=>{
+      $("tugRow").classList.add("show");setArt("tug");
+      const rope=$("rope");if(rope)rope.style.transform="translateX("+(winner*26)+"px)";
+    };
+    $("bf").onclick=()=>{
+      if(dir===-1){tug(-1);reactWrong("tug");
+        $("msg").textContent="反转的鸭子拔河赢了，正转被互锁挡住拉不过来！先按停止。";return}
+      if(dir===1){reactWrong("squash");$("msg").textContent="已经在正转了。故意按一下反转试试。";return}
+      dir=1;paint();$("s1").className="hit";
+      $("msg").textContent="正转中。现在故意按反转，看拔河谁赢。";
+    };
+    $("br").onclick=()=>{
+      if(dir===1){tried=true;$("s2").className="hit";tug(1);reactWrong("tug");
+        $("msg").textContent="反转的鸭子被正转拖着走，拔河输了！互锁把反转回路断开了。先按停止，再反转。";return}
+      if(dir===-1){reactWrong("squash");$("msg").textContent="已经在反转了。";return}
+      dir=-1;paint();
+      if(tried){$("s3").className="hit";$("tugRow").classList.remove("show");
+        $("msg").textContent="这回反转成功。互锁保证同一时间只有一个方向，拔河永远只有一个赢家。";
+        setTimeout(()=>win(L),550)}
+      else $("msg").textContent="反转了。先停止，再正转，然后试试互锁拔河。";
+    };
+    $("bs").onclick=()=>{dir=0;paint();$("tugRow").classList.remove("show");setArt();
+      $("msg").textContent=tried?"已停止。现在可以反转了。":"已停止。"};
   }
   if(kind==="timer"){
-    box.innerHTML=`<div class="sim"><div class="hint" id="msg">按启动，定时器开始计时 3 秒</div>
+    box.innerHTML=`<div class="sim"><div class="hint" id="msg">按启动，TON 定时器开始计时 3 秒，鸭鸭晾干了传送带才动</div>
       <div class="count" id="cd">3.0</div>
-      <div><span class="lamp" id="beltLamp"><i></i>传送带</span></div>
-      <div class="btnrow" style="margin-top:12px"><button class="bigbtn amber" id="go">启动<br>定时</button></div></div>`;
+      <div class="duckBelt" id="duckBelt"><div class="beltLine"></div>
+      <div class="beltDuckEl" id="dryDuck" style="left:42%">${miniDuckEl("#ffd93d")}</div></div>
+      <div><span class="lamp" id="beltLamp"><i></i>传送带 Q0.1</span></div></div>`;
+    const row=document.createElement("div");row.className="btnrow";
+    row.innerHTML=`<button class="bigbtn amber" id="go">启动<br>定时</button>`;
+    setSticky(row);
     $("go").onclick=()=>{
-      $("go").disabled=true;$("go").style.opacity=.5;let t=3.0;
+      $("go").disabled=true;let t=3.0;
       const iv=setInterval(()=>{t=Math.max(0,t-.1);$("cd").textContent=t.toFixed(1);
         $("msg").textContent="晾干中…鸭鸭的漆还没干，传送带不能动";
-        if(t<=0){clearInterval(iv);$("beltLamp").className="lamp on";$("msg").textContent="时间到！定时器输出接通，传送带动了。";
-          setTimeout(()=>win(L),550)}},100);
+        const d=$("dryDuck");if(d)d.style.transform="rotate("+((3-t)*4-6)+"deg)";
+        if(t<=0){clearInterval(iv);$("beltLamp").className="lamp on";
+          $("duckBelt").classList.add("run");
+          if(d){d.style.transform="";d.style.left="82%"}
+          $("msg").textContent="时间到！TON 输出接通，传送带带着鸭鸭走了。";
+          setTimeout(()=>win(L),600)}},100);
     };
   }
   if(kind==="counter"){
-    let n=0;box.innerHTML=`<div class="sim"><div class="hint">鸭鸭一只只过来，点传感器数满 5 只装箱</div>
-      <div style="font-size:30px;letter-spacing:4px" id="ducks">🥚🥚🥚🥚🥚</div>
+    let n=0;
+    box.innerHTML=`<div class="sim"><div class="hint">鸭鸭一只只过传送带，点传感器数满 5 只装箱</div>
+      <div class="duckBelt run" id="duckBelt"><div class="beltLine"></div></div>
       <div class="count"><span id="cnt">0</span> / 5</div>
-      <div class="btnrow"><button class="bigbtn amber" id="sensor">传感器<br>闪一下</button></div></div>`;
-    $("sensor").onclick=()=>{if(n>=5)return;n++;$("cnt").textContent=n;
-      $("ducks").textContent="🦆".repeat(n)+"🥚".repeat(5-n);
-      if(n===5){$("sensor").disabled=true;$("sensor").style.opacity=.5;setTimeout(()=>win(L),450)}};
+      <div class="hint" id="msg" style="margin:6px 0 0">传感器按钮吸在下方，闪一下数一只</div></div>`;
+    const row=document.createElement("div");row.className="btnrow";
+    row.innerHTML=`<button class="bigbtn amber" id="sensor">传感器<br>闪一下</button>`;
+    setSticky(row);
+    $("sensor").onclick=()=>{
+      if(n>=5)return;n++;$("cnt").textContent=n;
+      const d=document.createElement("div");d.className="beltDuckEl";
+      d.innerHTML=miniDuckEl(n%2?"#ffe873":"#ffd93d");
+      d.style.left="2%";$("duckBelt").appendChild(d);
+      requestAnimationFrame(()=>{d.style.left=(6+n*15)+"%";d.classList.add("squashEl");
+        setTimeout(()=>d.classList.remove("squashEl"),320)});
+      $("msg").textContent="第 "+n+" 只过传感器，计数器加 1。";
+      if(n===5){$("sensor").disabled=true;
+        $("msg").textContent="数满 5 只，装箱信号输出！";
+        setTimeout(()=>win(L),600)}
+    };
   }
   if(kind==="breaker"){
     let step=0;
-    box.innerHTML=`<div class="sim"><div class="seq"><span id="s1">① 拉下电闸断电</span><span id="s2">② 验电确认</span><span id="s3">③ 换灯泡</span></div>
+    box.innerHTML=`<div class="sim"><div class="seqDots"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+      <div class="streetRow" id="streetRow">${[0,1,2,3,4,5].map(()=>`<span class="houseWin"></span>`).join("")}</div>
       <div><span class="lamp on" id="power"><i></i>路灯电源</span></div>
-      <div class="btnrow" style="margin-top:14px"><button class="bigbtn redb" id="b1">拉闸<br>断电</button>
-      <button class="bigbtn blueb" id="b2">验电笔<br>验电</button><button class="bigbtn green" id="b3">换<br>灯泡</button></div>
-      <div class="hint" id="msg" style="margin:12px 0 0">路灯还通着电呢。第一步该按哪个？</div></div>`;
-    $("b1").onclick=()=>{if(step>0)return;step=1;$("s1").className="hit";$("power").className="lamp";
-      $("msg").textContent="电闸拉下了。别急着上手，先验电确认真的没电。"};
-    $("b2").onclick=()=>{if(step===0){$("msg").textContent="还没断电呢！先拉闸。";return}
-      if(step>1)return;step=2;$("s2").className="hit";$("msg").textContent="验电笔不亮，确认没电。现在可以换灯泡了。"};
-    $("b3").onclick=()=>{if(step<2){$("msg").textContent=step===0?"危险！还通着电，不能碰。先拉闸断电。":"还没验电！万一闸拉错了呢？先验电。";return}
-      step=3;$("s3").className="hit";$("power").className="lamp on";
-      $("msg").textContent="灯亮啦！断电→验电→动手，这个顺序保命。";setTimeout(()=>win(L),550)};
+      <div class="hint" id="msg" style="margin:12px 0 0">路灯还通着电呢，整条街黑着。按钮吸在下方，第一步该按哪个？顺序错了小熊会毛炸冒烟。</div></div>`;
+    const row=document.createElement("div");row.className="btnrow";
+    row.innerHTML=`<button class="bigbtn redb" id="b1">拉闸<br>断电</button><button class="bigbtn blueb" id="b2">验电笔<br>验电</button><button class="bigbtn green" id="b3">换<br>灯泡</button>`;
+    setSticky(row);
+    const lightWindows=k=>{
+      document.querySelectorAll("#streetRow .houseWin").forEach((w,i)=>w.classList.toggle("lit",i<k));
+    };
+    $("b1").onclick=()=>{
+      if(step>0){reactWrong("spiky");$("msg").textContent="闸已经拉下了，别重复拉。下一步验电。";return}
+      step=1;$("s1").className="hit";$("power").className="lamp";lightWindows(1);
+      $("msg").textContent="电闸拉下了，街口亮了一扇窗。别急着上手，先验电确认真的没电，顺便挂上「有人工作，禁止合闸」牌。";
+    };
+    $("b2").onclick=()=>{
+      if(step===0){reactWrong("smoke");
+        $("msg").textContent="还没断电就验电？小熊毛炸冒烟了！先拉闸断电，再验电。";return}
+      if(step>1){reactWrong("spiky");$("msg").textContent="已经验过了，确认没电。换灯泡吧。";return}
+      step=2;$("s2").className="hit";lightWindows(3);
+      $("msg").textContent="验电笔先在带电处自检过、再逐相验，确认没电，牌也挂好了。现在可以换灯泡了。";
+    };
+    $("b3").onclick=()=>{
+      if(step<2){reactWrong(step===0?"smoke":"spiky");
+        $("msg").textContent=step===0?"危险！还通着电就换灯泡，小熊毛炸成刺猬还冒烟！先拉闸断电。":"还没验电就上手？万一闸拉错了呢，小熊毛都炸了。先验电挂牌。";return}
+      step=3;$("s3").className="hit";$("power").className="lamp on";lightWindows(6);
+      $("msg").textContent="灯亮啦，整条街的果冻灯全亮了！断电→验电挂牌→动手，这个顺序保命。";
+      setTimeout(()=>win(L),600);
+    };
   }
 }
 /* ---------- 元器件图鉴：实物风格插图 ---------- */
@@ -1983,7 +2569,7 @@ function plc24Card(cards){
   return d;
 }
 function openPlc24(){
-  $("lobby").classList.add("hidden");$("game").classList.add("hidden");
+  clearSticky();$("lobby").classList.add("hidden");$("game").classList.add("hidden");
   $("plc24").classList.remove("hidden");
   p24ShowMap();window.scrollTo(0,0);
 }
@@ -2037,8 +2623,9 @@ function p24Level(i){
   if(L.sim)p24BuildSim(L.sim,L);
   else{
     const box=$("p24Opts");
-    L.opts.forEach((o,k)=>{
-      const b=document.createElement("button");b.className="opt";b.textContent="ABCD"[k]+"．"+o;
+    shuffledIdx(L.opts.length).forEach(k=>{
+      const o=L.opts[k];
+      const b=document.createElement("button");b.className="opt";b.textContent=o;
       b.onclick=()=>{
         if(b.classList.contains("right"))return;
         if(k===L.a){b.classList.add("right");if(L.filled)$("p24Ladder").textContent=L.filled;p24Win(L)}
@@ -2073,7 +2660,7 @@ function p24BuildSim(kind,L){
   const box=$("p24Sim");
   if(kind==="no"||kind==="nc"){
     const nc=kind==="nc";let pressed=false,didDown=false;
-    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps1">① ${nc?"按停止按钮":"按住启动按钮"}</span><span id="ps2">② 松手看灯</span></div>
+    box.innerHTML=`<div class="sim"><div class="seqDots"><span id="ps1"></span><span id="ps2"></span></div>
       <div><span class="lamp${nc?" on":""}" id="plamp"><i></i>灯 Q0.0</span></div>
       <div class="btnrow" style="margin-top:14px"><button class="bigbtn ${nc?"redb":"green"}" id="pbtn">${nc?"SB2<br>停止":"SB1<br>启动"}</button></div>
       <div class="hint" id="pmsg" style="margin:12px 0 0">${nc?"灯亮着呢，按一下红色停止按钮":"按住绿色按钮别松"}</div></div>`;
@@ -2112,7 +2699,7 @@ function p24BuildSim(kind,L){
   }
   if(kind==="selflock"){
     let on=false,started=false;
-    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps1">① 按启动</span><span id="ps2">② 松手看电机</span><span id="ps3">③ 按停止</span></div>
+    box.innerHTML=`<div class="sim"><div class="seqDots"><span id="ps1"></span><span id="ps2"></span><span id="ps3"></span></div>
       <div><span class="lamp" id="pmotor"><i></i>电机 KM</span><span class="lamp" id="pkm"><i></i>自锁触点</span></div>
       <div class="belt" id="pbelt"></div>
       <div class="btnrow" style="margin-top:16px"><button class="bigbtn green" id="psb1">SB1<br>启动</button>
@@ -2128,7 +2715,7 @@ function p24BuildSim(kind,L){
   }
   if(kind==="interlock"){
     let dir=0,tried=false;
-    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps1">① 按正转</span><span id="ps2">② 试着按反转</span><span id="ps3">③ 停止后反转</span></div>
+    box.innerHTML=`<div class="sim"><div class="seqDots"><span id="ps1"></span><span id="ps2"></span><span id="ps3"></span></div>
       <div><span class="lamp" id="pfwd"><i></i>正转 KM1</span><span class="lamp" id="prev"><i></i>反转 KM2</span></div>
       <div class="btnrow" style="margin-top:14px"><button class="bigbtn green" id="pbf">正转</button>
       <button class="bigbtn blueb" id="pbr">反转</button><button class="bigbtn redb" id="pbs">停止</button></div>
@@ -2145,7 +2732,7 @@ function p24BuildSim(kind,L){
   }
   if(kind==="estop"){
     let run=true,estop=false,triedStart=false;
-    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps1">① 按急停</span><span id="ps2">② 试着启动</span><span id="ps3">③ 复位急停</span><span id="ps4">④ 再启动</span></div>
+    box.innerHTML=`<div class="sim"><div class="seqDots"><span id="ps1"></span><span id="ps2"></span><span id="ps3"></span><span id="ps4"></span></div>
       <div><span class="lamp on" id="pmotor"><i></i>电机</span><span class="lamp" id="pes"><i></i>急停锁定</span></div>
       <div class="belt run" id="pbelt"></div>
       <div class="btnrow" style="margin-top:16px"><button class="bigbtn redb" id="pestop">急停</button>
@@ -2204,7 +2791,7 @@ function p24BuildSim(kind,L){
   }
   if(kind==="sequence"){
     let step=0;const names=["上料","加工","下料"];
-    box.innerHTML=`<div class="sim"><div class="seq"><span id="ps0">① 上料</span><span id="ps1">② 加工</span><span id="ps2">③ 下料</span></div>
+    box.innerHTML=`<div class="sim"><div class="seqDots"><span id="ps0"></span><span id="ps1"></span><span id="ps2"></span></div>
       <div class="btnrow"><button class="bigbtn blueb" data-s="2">下料</button>
       <button class="bigbtn green" data-s="0">上料</button>
       <button class="bigbtn amber" data-s="1">加工</button></div>
@@ -2234,8 +2821,9 @@ function p24BuildSim(kind,L){
       seen[b.dataset.m]=1;b.classList.add("on");$("pread").textContent=reads[b.dataset.m];
     });
     const opts=["启动按钮坏了","PLC 程序写错了","Q0.0 到 KM 线圈之间断线（保险丝断/接线松）"];
-    opts.forEach((o,k)=>{
-      const b=document.createElement("button");b.className="opt";b.textContent="ABCD"[k]+"．故障是："+o;
+    shuffledIdx(opts.length).forEach(k=>{
+      const o=opts[k];
+      const b=document.createElement("button");b.className="opt";b.textContent="故障是："+o;
       b.onclick=()=>{
         if(k===2){b.classList.add("right");p24Win(L)}
         else{b.classList.add("wrong");b.disabled=true;p24Miss++;
